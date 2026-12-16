@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Is it quantum safe? I attacked a Pokémon card with a quantum computer | Hache Cervera</title>
+  <meta name="description" content="People online say Pokémon cards are quantum resistant. I attacked card 15/98 with a real IBM quantum computer and Shor's algorithm: 15 = 3 x 5, card unharmed. What a quantum computer breaks, and five questions to tell whether quantum safe is smoke." />
+  <link rel="canonical" href="https://hache-cervera.github.io/research/is-it-quantum-safe/" />
+  <link rel="alternate" hreflang="en" href="https://hache-cervera.github.io/research/is-it-quantum-safe/" />
+  <link rel="alternate" hreflang="es" href="https://hache-cervera.github.io/research/es/es-quantum-safe/" />
+  <meta property="og:title" content="Is it quantum safe? I attacked a Pokémon card with a quantum computer" />
+  <meta property="og:description" content="Card 15/98 against ibm_kingston, an IBM quantum computer: 15 = 3 x 5 and zero damage to the card. What a quantum computer breaks and how to tell whether quantum safe is smoke." />
+  <meta property="og:image" content="https://hache-cervera.github.io/research/img/qs-og.jpg" />
+  <meta property="og:url" content="https://hache-cervera.github.io/research/is-it-quantum-safe/" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    @font-face { font-family: 'Sora'; font-style: normal; font-weight: 600 800; font-display: swap; src: url('/fonts/sora-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 500; font-display: swap; src: url('/fonts/inter-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  </style>
+  <script>(function () { try { document.documentElement.dataset.theme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) {} })();</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Is it quantum safe? I attacked a Pokémon card with a quantum computer","description":"Card 15/98 against ibm_kingston, an IBM quantum computer: 15 = 3 x 5 and zero damage to the card. What a quantum computer breaks and how to tell whether quantum safe is smoke.","inLanguage":"en","datePublished":"2026-12-16","dateModified":"2026-12-16","image":"https://hache-cervera.github.io/research/img/qs-og.jpg","url":"https://hache-cervera.github.io/research/is-it-quantum-safe/","author":{"@type":"Person","name":"Ada (hache) Cervera","url":"https://hache-cervera.github.io/"}}</script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f5f5;
+      --panel: #0a0a0a;
+      --ink: #0a0a0a;
+      --muted: #6b6b6b;
+      --line: #e5e5e5;
+      --accent: #ff3c00;
+      --accent-hover: #e63500;
+      --accent-soft: #ffe8e1;
+      --seo: #2d5f8a;
+      --seo-w: #e9f0f6;
+      --aeo: #2f7d4f;
+      --aeo-w: #e8f3ec;
+      --geo: #7d4f9e;
+      --geo-w: #f2ebf7;
+      --font-display: 'Sora', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+    :root[data-theme="dark"] {
+      --bg: #0d0d0d;
+      --surface: #1c1c1c;
+      --ink: #f2f2f2;
+      --muted: #9a9a9a;
+      --line: #2a2a2a;
+      --accent-soft: #3a1608;
+      --seo: #7fb3dd;
+      --seo-w: #12202c;
+      --aeo: #7fc79b;
+      --aeo-w: #112318;
+      --geo: #bb96d6;
+      --geo-w: #1e1526;
+    }
+    :root[data-theme="dark"] .grain { mix-blend-mode: screen; opacity: 0.045; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    ::selection { background: var(--accent); color: #fff; }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      pointer-events: none;
+      opacity: 0.028;
+      mix-blend-mode: multiply;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%25" height="100%25" filter="url(%23n)"/></svg>');
+    }
+
+    .glow {
+      position: absolute;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 60, 0, 0.09) 0%, rgba(255, 60, 0, 0) 68%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .deco { position: absolute; background: var(--accent); pointer-events: none; z-index: 0; }
+    @keyframes floaty { 0%, 100% { transform: translateY(0) rotate(8deg); } 50% { transform: translateY(-12px) rotate(14deg); } }
+    .deco { animation: floaty 7s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .deco { animation: none; } }
+
+    .wrap { max-width: 72rem; margin: 0 auto; padding: 0 24px; }
+    @media (min-width: 768px) { .wrap { padding: 0 48px; } }
+    a { color: inherit; }
+
+    /* ---------- Header ---------- */
+    header { padding: 24px 0; border-bottom: 1px solid var(--line); }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .back {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.2s ease;
+    }
+    .back:hover { color: var(--accent); }
+    .back span { color: var(--accent); transition: transform 0.2s ease; display: inline-block; }
+    .back:hover span { transform: translateX(-4px); }
+    .hctrl { display: flex; align-items: center; gap: 16px; }
+    .lang {
+      display: flex;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .lang a { text-decoration: none; color: var(--muted); padding: 4px 2px; border-bottom: 2px solid transparent; }
+    .lang a:hover { color: var(--accent); }
+    .lang a.on { color: var(--ink); border-bottom-color: var(--accent); }
+    .tbtn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      background: none;
+      border: 1px solid var(--line);
+      cursor: pointer;
+      overflow: hidden;
+      transition: border-color 0.25s ease;
+    }
+    .tbtn:hover { border-color: var(--accent); }
+    .tbtn .sky {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.6s cubic-bezier(0.6, 0, 0.25, 1.3);
+    }
+    :root[data-theme="dark"] .tbtn .sky { transform: rotate(-45deg); }
+    .tbtn .core {
+      position: relative;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      transition: transform 0.5s cubic-bezier(0.6, 0, 0.25, 1.3), box-shadow 0.4s ease;
+    }
+    :root[data-theme="dark"] .tbtn .core { transform: scale(1.35); box-shadow: 0 0 12px rgba(255, 60, 0, 0.55); }
+    .tbtn .veil {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 12px;
+      height: 12px;
+      margin: -6px 0 0 -6px;
+      border-radius: 50%;
+      background: var(--bg);
+      transform: translate(15px, -15px);
+      transition: transform 0.5s cubic-bezier(0.6, 0, 0.25, 1.3), background 0.25s ease;
+      z-index: 2;
+    }
+    :root[data-theme="dark"] .tbtn .veil { transform: translate(4px, -4px) scale(1.35); }
+    .tbtn .ray {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 2px;
+      height: 5px;
+      margin: -2.5px 0 0 -1px;
+      border-radius: 1px;
+      background: var(--accent);
+      transform: rotate(var(--r)) translateY(-10px);
+      transition: transform 0.45s ease, opacity 0.35s ease;
+    }
+    :root[data-theme="dark"] .tbtn .ray { transform: rotate(var(--r)) translateY(-4px) scale(0.2); opacity: 0; }
+    @media (prefers-reduced-motion: reduce) { .tbtn .sky, .tbtn .core, .tbtn .veil, .tbtn .ray { transition: none; } }
+
+    /* ---------- Hero ---------- */
+    .hero { position: relative; padding: 80px 24px 56px; }
+    .hero > *:not(.glow):not(.deco) { position: relative; z-index: 1; }
+    @media (min-width: 768px) { .hero { padding: 112px 48px 72px; } }
+    .kicker {
+      font-family: var(--font-display);
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .hero h1 {
+      margin-top: 24px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.2rem, 5.6vw, 4.2rem);
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      word-break: break-word;
+    }
+    .hero h1 em {
+      font-style: italic;
+      background: linear-gradient(100deg, #ff3c00 0%, #ff8a5c 35%, #ff3c00 65%, #ff5a24 100%);
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 4s linear infinite;
+    }
+    @keyframes shimmer { to { background-position: -220% 0; } }
+    .hero .lede { margin-top: 24px; max-width: 44rem; font-size: 1.125rem; color: var(--muted); }
+    .hero .actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .btn {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-decoration: none;
+      padding: 14px 28px;
+      background: var(--accent);
+      color: #fff;
+      transition: background 0.2s ease;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .alt {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-decoration: none;
+      color: var(--muted);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 2px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .alt:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* ---------- Meta grid ---------- */
+    .meta {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+    @media (min-width: 560px) { .meta { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 900px) { .meta { grid-template-columns: repeat(3, 1fr); } }
+    .meta div { padding: 16px 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .meta dt {
+      font-family: var(--font-display);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .meta dd { margin-top: 4px; font-size: 0.9375rem; font-weight: 500; }
+
+    /* ---------- Sections ---------- */
+    /* overflow:hidden keeps the bleeding .glow circles from widening the page */
+    section, .hero { overflow: hidden; }
+    section { position: relative; padding: 64px 0 80px; border-top: 1px solid var(--line); }
+    section .wrap { position: relative; z-index: 1; }
+    .section-label {
+      font-family: var(--font-display);
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    section h2 {
+      margin-top: 24px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .section-intro { margin-top: 16px; max-width: 46rem; color: var(--muted); }
+    section p + p { margin-top: 12px; }
+    .note {
+      margin-top: 24px;
+      max-width: 46rem;
+      padding: 12px 16px;
+      border-left: 2px solid var(--accent);
+      background: var(--surface);
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+    .note strong { color: var(--ink); font-weight: 600; }
+    code {
+      font-family: ui-monospace, 'SF Mono', Consolas, monospace;
+      font-size: 0.8125em;
+      background: var(--surface);
+      padding: 2px 6px;
+      color: var(--accent);
+    }
+
+    /* ---------- Panel quote ---------- */
+    .quote {
+      margin-top: 40px;
+      background: var(--panel);
+      color: #f2f2f2;
+      padding: 32px 28px;
+      border-left: 3px solid var(--accent);
+    }
+    @media (min-width: 768px) { .quote { padding: 40px 44px; } }
+    .quote p { color: rgba(242, 242, 242, 0.82); font-size: 1.0625rem; max-width: 48rem; }
+    .quote strong { color: #fff; font-weight: 600; }
+
+    /* ---------- Stats ---------- */
+    .stats {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+    @media (min-width: 768px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+    .stats div { padding: 24px 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .stats b {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--accent);
+    }
+    .stats span { display: block; margin-top: 8px; font-size: 0.8125rem; color: var(--muted); }
+
+    /* ---------- Sitemap ---------- */
+    .sitemap { margin-top: 40px; display: grid; gap: 12px; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .sitemap { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1000px) { .sitemap { grid-template-columns: repeat(4, 1fr); } }
+    .smap { display: flex; flex-direction: column; gap: 6px; }
+    .smap .top {
+      background: var(--panel);
+      color: #fff;
+      padding: 12px 14px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.8125rem;
+    }
+    .smap .top i { display: block; margin-top: 3px; font-style: normal; font-size: 0.6875rem; font-weight: 400; color: rgba(255, 255, 255, 0.55); }
+    .smap .kid { border: 1px solid var(--line); background: var(--surface); padding: 9px 14px; font-size: 0.8125rem; color: var(--muted); }
+
+    /* ---------- Highlights ---------- */
+    .hl { margin-top: 40px; display: grid; gap: 16px; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .hl { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1000px) { .hl { grid-template-columns: repeat(3, 1fr); } }
+    .hl-item { border: 1px solid var(--line); padding: 24px; transition: border-color 0.3s ease; }
+    .hl-item:hover { border-color: var(--ink); }
+    .hl-item svg { display: block; color: var(--accent); }
+    .hl-item h3 {
+      margin-top: 16px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.125rem;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+    .hl-item p { margin-top: 8px; font-size: 0.875rem; color: var(--muted); }
+
+    /* ---------- Timeline ---------- */
+    .tl { margin-top: 48px; display: grid; gap: 24px; grid-template-columns: 1fr; list-style: none; }
+    @media (min-width: 900px) { .tl { grid-template-columns: repeat(4, 1fr); } }
+    .tl-step { border-top: 2px solid var(--line); padding-top: 16px; }
+    .tl-step.now { border-top-color: var(--accent); }
+    .tl-step b {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .tl-step.now b { color: var(--accent); }
+    .tl-step p { margin-top: 8px; font-size: 0.875rem; color: var(--muted); }
+
+    /* ---------- One article, three surfaces ---------- */
+    .flow { margin-top: 40px; }
+    .flow-src {
+      border: 1px solid var(--ink);
+      background: var(--surface);
+      padding: 16px 24px;
+      text-align: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+    .flow-fan { display: grid; grid-template-columns: repeat(3, 1fr); height: 24px; }
+    .flow-fan span { justify-self: center; width: 1px; background: var(--line); }
+    .flow-outs { display: grid; gap: 16px; grid-template-columns: 1fr; }
+    @media (max-width: 699px) { .flow-fan { display: none; } .flow-outs { margin-top: 16px; } }
+    @media (min-width: 700px) { .flow-outs { grid-template-columns: repeat(3, 1fr); } }
+    .flow-out { border: 1px solid var(--line); border-top: 3px solid; padding: 16px; }
+    .flow-out.o-seo { border-top-color: var(--seo); }
+    .flow-out.o-aeo { border-top-color: var(--aeo); }
+    .flow-out.o-geo { border-top-color: var(--geo); }
+    .flow-out b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1rem; }
+    .flow-out span { display: block; margin-top: 8px; font-size: 0.875rem; color: var(--muted); }
+
+    /* ---------- Layers ---------- */
+    .layers { margin-top: 40px; display: flex; flex-direction: column; gap: 16px; }
+    .layer { padding: 24px 26px; border-left: 3px solid; }
+    .layer.l-seo { background: var(--seo-w); border-color: var(--seo); }
+    .layer.l-aeo { background: var(--aeo-w); border-color: var(--aeo); }
+    .layer.l-geo { background: var(--geo-w); border-color: var(--geo); }
+    .layer .tag {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      color: #fff;
+    }
+    .l-seo .tag { background: var(--seo); }
+    .l-aeo .tag { background: var(--aeo); }
+    .l-geo .tag { background: var(--geo); }
+    :root[data-theme="dark"] .layer .tag { color: #0d0d0d; }
+    .layer h3 {
+      margin-top: 12px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      letter-spacing: -0.02em;
+    }
+    .layer ul { margin-top: 12px; padding-left: 18px; }
+    .layer li { font-size: 0.875rem; color: var(--muted); margin-bottom: 8px; }
+    .layer li:last-child { margin-bottom: 0; }
+    .layer li strong { color: var(--ink); font-weight: 600; }
+
+    /* ---------- Component cards ---------- */
+    .cards { margin-top: 40px; display: grid; gap: 24px; grid-template-columns: 1fr; }
+    @media (min-width: 768px) { .cards { grid-template-columns: 1fr 1fr; } }
+    .card { border: 1px solid var(--line); overflow: hidden; transition: border-color 0.3s ease; }
+    .card:hover { border-color: var(--ink); }
+    .card figure { margin: 0; aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface); border-bottom: 1px solid var(--line); cursor: zoom-in; }
+    .card figure img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform 0.6s ease; }
+    .card:hover figure img { transform: scale(1.03); }
+    .card .body { padding: 22px 24px; }
+    /* Component gallery: let each shot keep its own height instead of cropping it */
+    .cards.gallery { align-items: start; }
+    .cards.gallery figure { aspect-ratio: auto; }
+    .cards.gallery figure img { height: auto; object-fit: contain; }
+    @media (min-width: 900px) { .cards.three { grid-template-columns: repeat(3, 1fr); } }
+    .card h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; letter-spacing: -0.02em; }
+    .card p { margin-top: 8px; font-size: 0.875rem; color: var(--muted); }
+
+    /* ---------- Stack ---------- */
+    .group { margin-top: 32px; }
+    .group h3 {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .tags { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .tags li {
+      list-style: none;
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 5px 12px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+    }
+    .tags li.key { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+    /* ---------- Tables ---------- */
+    /* Migration figures, stated as figures. */
+    .figs { margin-top: 40px; display: grid; grid-template-columns: repeat(2, 1fr); border: 1px solid var(--line); }
+    @media (min-width: 760px) { .figs { grid-template-columns: repeat(5, 1fr); } }
+    .figs div { padding: 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .figs b {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .figs span { display: block; margin-top: 8px; font-size: 0.75rem; line-height: 1.35; color: var(--muted); }
+
+    .tbl { margin-top: 40px; border: 1px solid var(--line); overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.875rem; min-width: 34rem; }
+    th {
+      background: var(--surface);
+      padding: 12px 18px;
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 1px solid var(--line);
+    }
+    td { padding: 14px 18px; border-bottom: 1px solid var(--line); color: var(--muted); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    td strong { color: var(--ink); font-weight: 600; }
+    td:first-child { white-space: nowrap; }
+
+    /* ---------- CTA + footer ---------- */
+    .cta { position: relative; background: var(--panel); color: #f2f2f2; border-top: none; overflow: hidden; }
+    .cta .kicker { color: var(--accent); }
+    .cta h2 { color: #fff; }
+    .cta p { margin-top: 16px; max-width: 40rem; color: rgba(242, 242, 242, 0.7); }
+    .cta .actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .cta .alt { color: rgba(242, 242, 242, 0.7); border-color: rgba(242, 242, 242, 0.25); }
+    .cta .alt:hover { color: var(--accent); border-color: var(--accent); }
+    footer { padding: 40px 0; border-top: 1px solid var(--line); }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 0.8125rem; color: var(--muted); }
+    footer .path { font-family: var(--font-display); }
+    footer .path span { color: var(--accent); }
+
+    /* ---------- Reveal + lightbox ---------- */
+    .rv { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .rv.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(8, 8, 8, 0.94);
+      padding: 32px 16px;
+    }
+    .lightbox.on { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .lightbox .close {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 2rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .lightbox .close:hover { color: var(--accent); }
+  
+    /* brand orange #ff3c00 reaches 3.56:1 on white; small text and buttons use a darker shade in light theme */
+    html:not([data-theme='dark']) .kicker, html:not([data-theme='dark']) .section-label, html:not([data-theme='dark']) main a:not(.btn):not(.alt), html:not([data-theme='dark']) code { color: #c22e00; }
+    html:not([data-theme='dark']) .btn { background: #c22e00; border-color: #c22e00; }
+    html .cta .kicker { color: var(--accent); }
+  
+    .slides { margin-top: 40px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (min-width: 760px) { .slides { grid-template-columns: repeat(4, 1fr); } }
+    .slides button { padding: 0; border: 1px solid var(--line); background: none; cursor: zoom-in; display: block; }
+    .slides img { display: block; width: 100%; height: auto; }
+    .tbl table { font-size: 0.8125rem; }
+    .tbl caption { text-align: left; padding: 12px 16px; font-size: 0.8125rem; color: var(--muted); caption-side: bottom; }
+    .tbl td.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .tbl td.bad { color: #c22e00; font-weight: 600; }
+    [data-theme='dark'] .tbl td.bad { color: var(--accent); }
+    .list { margin-top: 24px; max-width: 46rem; padding-left: 1.2rem; }
+    .list li { margin-top: 12px; color: var(--muted); }
+    .prose { margin-top: 16px; max-width: 46rem; color: var(--muted); }
+    code { font-size: 0.875em; }
+    html:not([data-theme='dark']) .kicker, html:not([data-theme='dark']) .section-label, html:not([data-theme='dark']) code { color: #c22e00; }
+    html:not([data-theme='dark']) .btn { background: #c22e00; border-color: #c22e00; }
+    html .cta .kicker { color: var(--accent); }
+    /* readability: larger body text on every study */
+    body { font-size: 1.125rem; line-height: 1.6; }
+    .prose, .section-intro, .list li { font-size: 1.125rem; line-height: 1.65; }
+    .section-intro, .prose { max-width: 44rem; }
+    .lede { font-size: 1.25rem; line-height: 1.55; }
+    .note { font-size: 1rem; line-height: 1.6; }
+    table, .tbl table { font-size: 1rem; }
+    th { font-size: 0.75rem; }
+    td { line-height: 1.55; }
+    .tbl caption { font-size: 0.9375rem; }
+    .figs span, .stats span { font-size: 0.9375rem; }
+    .meta dd { font-size: 1.0625rem; }
+    .hl-item p, .card p, .tl-step p, .layer li, .flow-out span { font-size: 1rem; }
+    footer .wrap { font-size: 0.9375rem; }
+    /* hache: cat mark (signature) and profile links */
+    .hleft { display: flex; align-items: center; gap: 16px; min-width: 0; }
+    .mark { display: inline-flex; flex: none; color: var(--ink); line-height: 0; }
+    .mark svg { width: 30px; height: auto; }
+    .mark:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .cat .acc { fill: var(--accent); }
+    footer .sign svg { display: inline-block; width: 18px; height: auto; margin-right: 10px; vertical-align: -2px; }
+    footer .social { display: flex; flex-wrap: wrap; gap: 18px; }
+    footer .social a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+    footer .social a:hover { color: var(--ink); }
+    .subh { margin-top: 48px; font-family: var(--font-display); font-weight: 700; font-size: 1.375rem; letter-spacing: -0.02em; max-width: 46rem; }
+    /* a11y (WCAG 1.4.3): white on #ff3c00 is 3.56:1, so buttons use the darker shade in both themes */
+    html[data-theme='dark'] .btn { background: #c22e00; border-color: #c22e00; color: #fff; }
+    html[data-theme='dark'] .btn:hover { background: #a82800; border-color: #a82800; }
+    /* mobile tables: cards instead of horizontal scroll (WCAG 1.4.10 allows scroll for data tables, but cards read better) */
+    @media (max-width: 699px) {
+      .tbl.fit table { min-width: 0; }
+      .tbl.stack { border: 0; overflow: visible; }
+      .tbl.stack table { min-width: 0; }
+      .tbl.stack thead { display: none; }
+      .tbl.stack tr { display: block; border: 1px solid var(--line); margin-bottom: 12px; }
+      .tbl.stack th[scope="row"], .tbl.stack td { display: block; width: auto; border: 0; text-align: left; white-space: normal; }
+      .tbl.stack th[scope="row"] { padding: 12px 16px 6px; }
+      .tbl.stack td { padding: 0 16px 14px; }
+      .tbl.stack td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 2px; font-family: var(--font-display); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+      .tbl.stack.grid tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tbl.stack.grid th[scope="row"] { grid-column: 1 / -1; }
+      .tbl.stack.grid td { padding: 4px 12px 12px 16px; min-width: 0; overflow-wrap: anywhere; }
+      .tbl.stack.grid td[data-label]::before { letter-spacing: 0.04em; overflow-wrap: normal; }
+    }
+    @media (min-width: 480px) and (max-width: 699px) {
+      .tbl.stack.grid tr { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .tbl.stack code { overflow-wrap: anywhere; white-space: normal; }
+    }
+  </style>
+  <script src="/consent.js" defer></script>
+  <script src="/stats.js" defer></script>
+  <style>
+    /* Solid accent, no gradients: nothing gets clipped at the edges */
+    .glow { display: none !important; }
+    h1 em { background: none !important; color: var(--accent) !important; -webkit-text-fill-color: currentColor; animation: none !important; padding-right: 0.12em; }
+  </style>
+  <style>
+    /* Charts and diagrams: flat bars on theme tokens, no gradients */
+    .viz { margin-top: 32px; border: 1px solid var(--line); padding: 24px; }
+    .viz + .viz { margin-top: 16px; }
+    .viz h3 { font-family: var(--font-display); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+    .viz .cap { margin-top: 6px; font-size: 0.875rem; color: var(--muted); max-width: 46rem; }
+    .bars { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 12px; }
+    .bars li { display: grid; grid-template-columns: minmax(7rem, 14rem) minmax(0, 1fr) 5.5rem; gap: 12px; align-items: center; font-size: 0.875rem; }
+    .bars .lab { min-width: 0; }
+    .bars .track { position: relative; height: 14px; background: var(--surface); }
+    .bars .fill { position: absolute; top: 0; bottom: 0; left: 0; background: var(--ink); }
+    .bars .fill.acc { background: var(--accent); }
+    .bars .fill.in { background: var(--accent); }
+    .bars .v { text-align: right; font-family: var(--font-display); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .bars li.zero .v { color: var(--accent); }
+    .bars li.zero .track { outline: 1px dashed var(--accent); outline-offset: -1px; background: transparent; }
+    .bars .limit { position: absolute; top: -6px; bottom: -6px; border-left: 2px solid var(--accent); }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; font-size: 0.8125rem; color: var(--muted); }
+    .legend span { display: inline-flex; align-items: center; gap: 8px; }
+    .legend i { display: inline-block; width: 12px; height: 12px; background: var(--ink); }
+    .legend i.acc { background: var(--accent); }
+    .legend i.line { width: 2px; height: 14px; background: var(--accent); }
+    .legend i.dash { background: transparent; outline: 1px dashed var(--accent); outline-offset: -1px; }
+    .stackbar { display: flex; height: 40px; margin-top: 20px; gap: 2px; }
+    .stackbar span { background: var(--surface); min-width: 6px; }
+    .stackbar span.big { background: var(--ink); }
+    .stackbar span.acc { background: var(--accent); }
+    .stacklab { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: 0.8125rem; color: var(--muted); }
+    .stacklab b { color: var(--ink); font-family: var(--font-display); }
+    .fmap { margin-top: 32px; display: grid; gap: 0; border-top: 1px solid var(--line); }
+    .fmap .row { display: grid; grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 1fr); gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--line); align-items: start; }
+    .fmap .row.head { padding: 12px 0; font-family: var(--font-display); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .fmap .f { font-family: var(--font-display); font-weight: 600; }
+    .fmap .f small { display: block; margin-top: 6px; }
+    .fmap p { font-size: 0.9375rem; }
+    .fmap p + p { margin-top: 6px; }
+    .fmap code { font-size: 0.8125rem; }
+    .chip { display: inline-block; padding: 2px 8px; font-family: var(--font-display); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; border: 1px solid var(--ink); color: var(--ink); }
+    .chip.part { border-color: var(--accent); color: var(--accent); }
+    .chip.none { background: var(--ink); color: var(--bg); }
+    .chip.tool { background: var(--accent-soft); border-color: var(--accent-soft); color: var(--ink); }
+    .ba { margin-top: 32px; display: grid; gap: 16px; grid-template-columns: 1fr; }
+    @media (min-width: 760px) { .ba { grid-template-columns: 1fr 1fr; } }
+    .ba > div { border: 1px solid var(--line); padding: 24px; min-width: 0; }
+    .ba h3 { font-family: var(--font-display); font-size: 1rem; font-weight: 600; }
+    .ba .pair { display: flex; align-items: baseline; gap: 12px; margin-top: 16px; flex-wrap: wrap; font-family: var(--font-display); font-variant-numeric: tabular-nums; }
+    .ba .pair b { font-size: 2rem; line-height: 1; }
+    .ba .pair .to { color: var(--muted); }
+    .ba .pair .bad { color: var(--accent); }
+    .ba p { margin-top: 12px; font-size: 0.9375rem; }
+    .ba .verdict { margin-top: 16px; display: inline-block; }
+    .ba ul { margin: 14px 0 0; padding-left: 1.2rem; display: grid; gap: 8px; list-style: disc; }
+    .ba ul li { margin: 0; font-size: 0.9375rem; line-height: 1.5; color: var(--ink); }
+    .ba .verdict { margin-top: 20px; }
+    .viz + .note, .viz + .prose, .fmap + .prose, .ba + .cards, .ba + .prose { margin-top: 24px; }
+    .cards + .ba, .tbl + .cards, .flow + .cards { margin-top: 32px; }
+    .prose strong, .section-intro strong { color: var(--ink); }
+    @media (max-width: 640px) {
+      .viz { padding: 18px; }
+      .bars li { grid-template-columns: minmax(0, 1fr) auto; row-gap: 6px; }
+      .bars .track { grid-column: 1 / -1; grid-row: 2; }
+      .fmap .row { grid-template-columns: 1fr; gap: 8px; }
+      .fmap .row.head { display: none; }
+    }
+  
+    .days { display: grid; grid-template-columns: repeat(30, 1fr); gap: 3px; margin-top: 16px; max-width: 40rem; }
+    .days i { display: block; aspect-ratio: 1; background: var(--muted); opacity: 0.45; }
+    .one { display: flex; align-items: center; gap: 12px; margin-top: 20px; font-size: 0.9375rem; }
+    .one i { display: block; width: calc(40rem / 30 - 3px); max-width: 18px; min-width: 8px; aspect-ratio: 1; background: var(--accent); }
+    .pw { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.875em; background: var(--surface); padding: 1px 6px; white-space: nowrap; text-transform: none; letter-spacing: 0; font-weight: 500; }
+    .pw.fell { background: var(--accent); color: #fff; }
+    .pws { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pws .pw { white-space: normal; overflow-wrap: anywhere; }
+    th .pw { font-size: 0.8125rem; }
+</style>
+  <style>
+    /* article v2: hierarchy, components, tables */
+    .prose, .list li { color: color-mix(in srgb, var(--ink) 80%, var(--bg)); }
+    .prose strong, .list li strong { color: var(--ink); }
+    section h2 { max-width: 44rem; }
+    h3.sub { margin-top: 56px; font-family: var(--font-display); font-weight: 700; font-size: 1.375rem; letter-spacing: -0.02em; line-height: 1.25; max-width: 46rem; }
+    h3.sub + .prose { margin-top: 12px; }
+    .toc { margin-top: 40px; display: grid; grid-template-columns: 1fr; list-style: none; border-top: 1px solid var(--line); }
+    @media (min-width: 640px) { .toc { grid-template-columns: 1fr 1fr; column-gap: 32px; } }
+    @media (min-width: 1000px) { .toc { grid-template-columns: repeat(3, 1fr); } }
+    .toc li { border-bottom: 1px solid var(--line); }
+    .toc a { display: flex; gap: 12px; align-items: baseline; padding: 12px 0; text-decoration: none; font-family: var(--font-display); font-weight: 600; font-size: 1rem; color: var(--ink) !important; transition: color 0.2s ease; }
+    .toc a span { min-width: 1.75rem; font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .toc a:hover { color: var(--accent) !important; }
+    .steps { list-style: none; margin-top: 40px; display: grid; gap: 28px 24px; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1100px) { .steps { grid-template-columns: repeat(5, 1fr); gap: 20px; } }
+    .steps li { border-top: 2px solid var(--line); padding-top: 16px; min-width: 0; }
+    .steps li.key { border-top-color: var(--accent); }
+    .steps b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 2.5rem; line-height: 1; letter-spacing: -0.04em; color: var(--muted); }
+    .steps li.key b { color: var(--accent); }
+    .steps h3 { margin-top: 12px; font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; line-height: 1.3; }
+    .steps p { margin-top: 8px; font-size: 1rem; line-height: 1.55; color: var(--muted); }
+    .steps p strong { color: var(--ink); }
+    .steps code { overflow-wrap: anywhere; word-break: break-all; }
+    .ba > div.hot { border-color: var(--accent); border-top: 3px solid var(--accent); }
+    .ba > div:not(.hot) ul li { color: var(--muted); }
+    .ba .chip { margin-bottom: 12px; }
+    .pipe { list-style: none; margin-top: 40px; display: grid; gap: 12px; grid-template-columns: 1fr; }
+    @media (min-width: 700px) { .pipe { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1100px) { .pipe { grid-template-columns: repeat(5, 1fr); } }
+    .pipe li { border: 1px solid var(--line); padding: 20px; min-width: 0; }
+    .pipe li:last-child { background: var(--surface); }
+    .pipe .ph { display: block; font-family: var(--font-display); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+    html:not([data-theme='dark']) .pipe .ph { color: #c22e00; }
+    .pipe h3 { margin-top: 10px; font-family: var(--font-display); font-size: 1.125rem; font-weight: 700; letter-spacing: -0.01em; }
+    .pipe p { margin-top: 8px; font-size: 0.9375rem; line-height: 1.5; color: var(--muted); }
+    .pipe p strong { color: var(--ink); }
+    .figs.three { grid-template-columns: 1fr; }
+    @media (min-width: 760px) { .figs.three { grid-template-columns: repeat(3, 1fr); } }
+    .figs.three div:first-child b { color: var(--accent); }
+    .prefixes { margin-top: 20px; display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--line); }
+    @media (min-width: 760px) { .prefixes { grid-template-columns: 1fr 1fr; column-gap: 32px; } }
+    .prefixes > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+    .prefixes dt { font-family: var(--font-display); font-weight: 600; font-size: 0.875rem; }
+    .prefixes dd { font-size: 1rem; color: var(--muted); }
+    .tl.five { margin-top: 24px; }
+    @media (min-width: 900px) { .tl.five { grid-template-columns: repeat(5, 1fr); } }
+    .tl-step p strong { display: block; font-family: var(--font-display); font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: var(--ink); }
+    .tl-step.now p strong { color: var(--accent); }
+    .cols2 { margin-top: 32px; display: grid; gap: 16px; grid-template-columns: 1fr; }
+    @media (min-width: 900px) { .cols2 { grid-template-columns: 1fr 1fr; } }
+    .cols2 > div { border: 1px solid var(--line); padding: 28px; min-width: 0; }
+    .cols2 > div:first-child { border-top: 3px solid var(--accent); }
+    .cols2 h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; }
+    .cols2 .list { margin-top: 8px; }
+    .cols2 .list li { font-size: 1rem; }
+    @media (max-width: 640px) { .cols2 > div { padding: 20px; } }
+    /* tables: dark header, readable row labels, zebra rows */
+    .tbl { margin-top: 32px; }
+    .tbl thead th { background: var(--panel); color: #f2f2f2; padding: 14px 18px; border-bottom: 0; letter-spacing: 0.08em; }
+    :root[data-theme='dark'] .tbl thead th { background: var(--surface); color: var(--ink); }
+    .tbl tbody th[scope='row'] { text-transform: none; letter-spacing: -0.01em; font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--ink); background: transparent; padding: 16px 18px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
+    .tbl td { color: var(--ink); padding: 16px 18px; }
+    .tbl tbody tr:nth-child(even) > * { background: var(--surface); }
+    .tbl tbody tr:last-child > * { border-bottom: 0; }
+    .tbl td.n { font-family: var(--font-display); font-weight: 600; }
+    @media (max-width: 699px) {
+      .tbl.stack tbody tr:nth-child(even) > * { background: transparent; }
+      .tbl.stack tr { border-left: 3px solid var(--ink); }
+      .tbl.stack th[scope='row'] { font-size: 1.0625rem; }
+    }
+  </style>
+  <style>
+    /* this page only: rhythm boxes, captions, skip link and focus rings for the zoomable photos */
+    .beat { margin-top: 24px; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; max-width: 40rem; list-style: none; }
+    .beat li { border: 1px solid var(--line); padding: 10px 4px 12px; text-align: center; min-width: 0; }
+    .beat li.rst { border-color: var(--accent); border-top-width: 3px; }
+    .beat small { display: block; font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .beat b { display: block; margin-top: 4px; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.25rem, 3vw, 1.75rem); line-height: 1; font-variant-numeric: tabular-nums; }
+    .beat li.rst b { color: var(--accent); }
+    html:not([data-theme='dark']) .beat li.rst b { color: #c22e00; }
+    .cards.gallery .card figure img { object-position: center; }
+    .card .body small { display: block; margin-top: 10px; font-size: 0.875rem; color: var(--muted); }
+    .skip { position: absolute; left: 16px; top: -64px; z-index: 70; padding: 10px 16px; background: var(--panel); color: #fff; font-family: var(--font-display); font-weight: 600; font-size: 0.875rem; text-decoration: none; }
+    .skip:focus { top: 16px; }
+    .card figure:focus-visible, .tbl:focus-visible, .lightbox .close:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .viz .limit.ink, .legend i.ink { border-color: var(--ink); background: var(--ink); }
+    .cmd { margin-top: 20px; max-width: 46rem; background: var(--panel); color: #f2f2f2; padding: 18px 20px; font-family: ui-monospace, 'SF Mono', Consolas, monospace; font-size: 0.9375rem; line-height: 1.7; overflow-x: auto; white-space: pre; }
+    :root[data-theme='dark'] .cmd { background: var(--surface); color: var(--ink); }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+  <header>
+    <div class="wrap">
+      <div class="hleft"><a class="mark" href="/" aria-label="Ada (hache) Cervera, home"><svg class="cat" viewBox="0 0 18 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1 0h1v1h-1zM16 0h1v1h-1zM1 1h2v1h-2zM15 1h2v1h-2zM1 2h3v1h-3zM14 2h3v1h-3zM1 3h4v1h-4zM13 3h4v1h-4zM1 4h16v1h-16zM0 5h18v1h-18zM0 6h3v1h-3zM4 6h14v1h-14zM0 7h4v1h-4zM5 7h13v1h-13zM0 8h5v1h-5zM6 8h12v1h-12zM0 9h4v1h-4zM5 9h13v1h-13zM0 10h3v1h-3zM4 10h7v1h-7zM15 10h3v1h-3zM0 11h8v1h-8zM10 11h8v1h-8zM0 12h7v1h-7zM8 12h2v1h-2zM11 12h7v1h-7zM0 13h8v1h-8zM10 13h8v1h-8zM1 14h16v1h-16zM2 15h14v1h-14zM3 16h12v1h-12z"/><path class="acc" d="M11 10h4v1h-4z"/></svg></a><a class="back" href="../"><span>&larr;</span> All research</a></div>
+      <div class="hctrl">
+        <nav class="lang" aria-label="Language">
+          <a class="on" aria-current="page" href="./">EN</a>
+          <a href="../es/es-quantum-safe/" hreflang="es">ES</a>
+        </nav>
+        <button class="tbtn" id="modeToggle" type="button" aria-label="Switch between light and dark mode">
+          <span class="sky" aria-hidden="true"><span class="ray" style="--r:0deg"></span><span class="ray" style="--r:45deg"></span><span class="ray" style="--r:90deg"></span><span class="ray" style="--r:135deg"></span><span class="ray" style="--r:180deg"></span><span class="ray" style="--r:225deg"></span><span class="ray" style="--r:270deg"></span><span class="ray" style="--r:315deg"></span><span class="core"></span><span class="veil"></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <div class="hero wrap">
+      <p class="kicker">/ Research / Post-quantum cryptography / December 2026</p>
+      <h1>Is it quantum safe? I attacked a Pokémon card with a <em>quantum computer</em></h1>
+      <p class="lede">With Bitcoin falling and quantum computers all over the news, people online started joking that Pokémon cards are "quantum resistant". So I took my Deerling 15/98 and sent an IBM quantum computer after it. <strong>It split 15 into 3 x 5 with Shor's algorithm, and the card came out without a scratch.</strong> This page explains how it works, where the trick is, and what a powerful quantum computer would break.</p>
+      <dl class="meta"><div><dt>Card</dt><dd>Deerling 15/98, Emerging Powers, reverse holo (Spanish edition)</dd></div><div><dt>Machine</dt><dd>ibm_kingston, on IBM's free plan</dd></div><div><dt>Circuit</dt><dd>12 qubits; 155 two-qubit gates on the machine</dd></div><div><dt>Repetitions</dt><dd>1,024 shots</dd></div><div><dt>Run</dt><dd>16 Dec 2026, 10:43 to 10:44</dd></div><div><dt>Data</dt><dd><a href="../data/shor_carta_15.py">Script</a> and <a href="../data/resultado_20261216_104458.txt">full result</a> (in Spanish)</dd></div></dl>
+      <p class="note"><strong>This is a toy demonstration of the method.</strong> The circuit is built by hand for 15 and works for no other number (section 06 explains why). It breaks nothing in use today, and neither does the official IBM tutorial it is based on.</p>
+    </div>
+
+    <section id="highlights">
+      <div class="wrap">
+        <p class="section-label">/ Summary</p>
+        <h2>The numbers</h2>
+        <div class="figs"><div><b>15 = 3 x 5</b><span>what ibm_kingston found</span></div><div><b>74.7%</b><span>of the 1,024 measurements landed on the right answer</span></div><div><b>1.6%</b><span>is what pure chance would give</span></div><div><b>2 / 617</b><span>digits in 15 against an RSA-2048 key</span></div><div><b>0</b><span>damage to the card</span></div></div>
+        <nav aria-label="Contents"><ol class="toc"><li><a href="#meme"><span>01</span>The meme</a></li><li><a href="#rsa"><span>02</span>Splitting is attacking</a></li><li><a href="#experiment"><span>03</span>The experiment</a></li><li><a href="#shor"><span>04</span>Shor without magic</a></li><li><a href="#results"><span>05</span>Results</a></li><li><a href="#trick"><span>06</span>The trick</a></li><li><a href="#mewtwo"><span>07</span>Round 2: Mewtwo</a></li><li><a href="#water"><span>08</span>Round 3: water</a></li><li><a href="#types"><span>09</span>What quantum breaks</a></li><li><a href="#smoke"><span>10</span>Quantum or smoke?</a></li><li><a href="#harvest"><span>11</span>Harvest now</a></li><li><a href="#replicate"><span>12</span>Try it yourself</a></li></ol></nav>
+      </div>
+    </section>
+
+    <section id="meme">
+      <div class="wrap">
+        <p class="section-label">/ 01 / The meme</p>
+        <h2>Bitcoin drops and Pokémon cards become "quantum resistant"</h2>
+        <p class="prose">In early December 2026, Bitcoin lost <strong>more than 14% in a week</strong>, and Fortune covered it with the old fear of quantum computers back in the spotlight. On 2 December, the NSA, CISA and the US Office of the National Cyber Director (ONCD) issued a joint statement about recent discoveries, disclosed by AI companies, that affect some of the cryptography in use. According to the statement, they "do not present an immediate and widespread threat". In a separate release, the NSA urged the people who run national security systems to "immediately accelerate" their move to quantum-resistant encryption.</p>
+        <p class="prose">On 30 November, Anthropic had published four theoretical papers on lattice cryptography, the maths behind ML-KEM and ML-DSA, the post-quantum standards. <strong>Conflict of interest:</strong> Anthropic makes Claude, the AI I work with, so I don't cite it as an authority here. Neither The Record nor Tenable can confirm that the agencies' warning refers to those papers. Tenable says the result is correct but "galactic", with no practical effect on ML-KEM and ML-DSA as deployed today.</p>
+        <p class="prose">Meanwhile, social media and crypto blogs ran with the joke that Pokémon cards are "quantum resistant". AirdropAlert, for one, calls them "one of the most quantum-resistant assets". <strong>That's true, in the silliest possible way.</strong> A quantum computer attacks maths, and a piece of cardboard has no encryption to break. I collect cards, so I took it personally and decided to test it.</p>
+      </div>
+    </section>
+
+    <section id="rsa">
+      <div class="wrap">
+        <p class="section-label">/ 02 / Splitting is attacking</p>
+        <h2>Why splitting a number in two is attacking a lock</h2>
+        <p class="prose">Think of paint. Mixing blue and yellow into green takes a second, but splitting a tin of green back into the exact blue and yellow that made it is close to impossible. <strong>RSA, one of the locks of the internet, works the same way with numbers.</strong> Multiplying two primes is easy, and splitting the result back into them is very hard.</p>
+        <div class="ba">
+          <div>
+            <p class="chip">Easy</p>
+            <h3>Multiply</h3>
+            <p class="pair"><b>3 x 5</b><span class="to">=</span><b>15</b></p>
+            <p>15 is the public lock. Anyone can see it and use it to lock a message.</p>
+          </div>
+          <div class="hot">
+            <p class="chip part">Hard</p>
+            <h3>Split</h3>
+            <p class="pair"><b>15</b><span class="to">=</span><b class="bad">? x ?</b></p>
+            <p>3 and 5 are the key. Whoever knows them can open it. Anyone can split 15 in their head; with a 617-digit number, as in RSA-2048, no known ordinary computer can do it in useful time.</p>
+          </div>
+        </div>
+        <p class="prose">That is the weak spot a quantum computer goes for. With Shor's algorithm, a large quantum computer without errors could split those huge numbers. Today's machines get as far as 15.</p>
+      </div>
+    </section>
+
+    <section id="experiment">
+      <div class="wrap">
+        <p class="section-label">/ 03 / The experiment</p>
+        <h2>How to attack a cardboard card</h2>
+        <p class="prose">You can't hack cardboard, so I attacked the card's number instead. The card is <strong>15/98</strong>, and 15 happens to be the number used to demonstrate Shor, because it is the smallest product of two different odd primes. IBM's tutorial factors 15 on one of its machines and cites work that has tried 15, 21 and 35 on IBM hardware.</p>
+        <ol class="steps">
+          <li><b aria-hidden="true">1</b><h3>Pick the number</h3><p>The 15 from 15/98. The 98 plays no part.</p></li>
+          <li><b aria-hidden="true">2</b><h3>Dry run on the laptop</h3><p>First on a simulator without noise, then with noise models of three IBM machines. As a control, I fed it random results and <strong>the script marks them as a failure.</strong></p></li>
+          <li><b aria-hidden="true">3</b><h3>Free IBM account</h3><p>The Open Plan gives <strong>10 minutes of runtime a month</strong>. The script only uses that plan and stops any job after 60 seconds.</p></li>
+          <li class="key"><b aria-hidden="true">4</b><h3>Send it to the machine</h3><p>The script picked the least busy one, <strong>ibm_kingston</strong>. Sent at 10:43, result at 10:44, queue included.</p></li>
+          <li><b aria-hidden="true">5</b><h3>Read the result</h3><p>The quantum computer returns measurements. Getting 3 and 5 out of them is ordinary maths, done on the laptop.</p></li>
+        </ol>
+        <div class="cards gallery">
+          <div class="card"><figure><img src="../img/qs-15.webp" width="450" height="210" loading="lazy" alt="Close-up of the bottom corner of the Deerling card, showing the number 15/98." data-zoom /></figure><div class="body"><h3>The target: 15/98</h3><p>Deerling, from the Emerging Powers expansion, Spanish edition.</p></div></div>
+          <div class="card"><figure><img src="../img/qs-terminal.webp" width="830" height="145" loading="lazy" alt="Terminal with the command py shor_carta_15.py --real. The output, in Spanish, says the chosen machine is ibm_kingston, the circuit has 155 two-qubit gates, gives the job ID and says the job is queued." data-zoom /></figure><div class="body"><h3>Sending the job</h3><p>Once translated to ibm_kingston's wiring, the circuit has <strong>155 two-qubit gates</strong>.</p><small>The only thing removed from the screenshot is the library's WARNING lines.</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="shor">
+      <div class="wrap">
+        <p class="section-label">/ 04 / Shor without magic</p>
+        <h2>Shor looks for a rhythm</h2>
+        <p class="prose">Shor doesn't try divisors one by one. It takes a number, here 2, keeps multiplying it by itself and keeps the remainder after dividing by 15. <strong>A repeating rhythm comes out</strong>:</p>
+        <ol class="beat" aria-label="Powers of 2 modulo 15: 1, 2, 4, 8, 1, 2, 4, 8">
+          <li class="rst"><small>2⁰</small><b>1</b></li><li><small>2¹</small><b>2</b></li><li><small>2²</small><b>4</b></li><li><small>2³</small><b>8</b></li><li class="rst"><small>2⁴</small><b>1</b></li><li><small>2⁵</small><b>2</b></li><li><small>2⁶</small><b>4</b></li><li><small>2⁷</small><b>8</b></li>
+        </ol>
+        <p class="prose">The rhythm repeats <strong>every 4 steps</strong>, and that 4 gives the factors. Half the rhythm is 2, and 2² = 4. The neighbours of 4 are <strong>3 and 5</strong>. For a big number it works the same way, with a greatest common divisor between each neighbour and the number (gcd(3, 15) = 3 and gcd(5, 15) = 5).</p>
+        <h3 class="sub">What the quantum part does</h3>
+        <p class="prose">For 15 you can see the rhythm at a glance. For a 617-digit number the rhythm can be so long that an ordinary computer would never finish going through it. <strong>The quantum computer only looks for the rhythm</strong>, like finding the beat of a song by hearing all of it at once instead of note by note. An ordinary computer does everything else.</p>
+        <ul class="list"><li><strong>12 qubits.</strong> 8 act as a ruler that measures the rhythm, and 4 as memory, holding a number from 0 to 15.</li><li><strong>Spinning coins.</strong> A Hadamard gate leaves each ruler qubit like a spinning coin, heads and tails at once, so the ruler covers every step in one go.</li><li><strong>The multiplications.</strong> The memory starts at 1 and is multiplied by 2 and by 4 (modulo 15), depending on what the ruler says.</li><li><strong>The inverse Fourier transform</strong> turns the rhythm into peaks. The ruler has 256 possible readings; with a rhythm of 4, the peaks fall every 256 / 4 = 64, at <strong>0, 64, 128 and 192</strong>.</li><li><strong>Measure.</strong> The coins land and you get one reading. This repeats 1,024 times, because each run comes out a bit random.</li></ul>
+        <p class="note"><strong>From peak to rhythm.</strong> A reading of 64 is 64 / 256 = 1/4, and the denominator, 4, is the rhythm. This part runs on the laptop with continued fractions. The script only accepts the attack if one of the four most frequent readings gives the rhythm and the signal is more than 3 times chance. Searching all of them would be cheating, because one would hit by luck even if the machine returned nothing but noise.</p>
+      </div>
+    </section>
+
+    <section id="results">
+      <div class="wrap">
+        <p class="section-label">/ 05 / Results</p>
+        <h2>100% on the simulator, 74.7% on the real machine</h2>
+        <p class="prose">On the laptop simulator, without noise, every measurement lands on the four peaks. On ibm_kingston, <strong>765 out of 1,024</strong> do. Both find the rhythm 4 and get 15 = 3 x 5.</p>
+        <div class="tbl stack" tabindex="0" role="region" aria-label="Simulator against the real machine"><table><thead><tr><th scope="col">Measure</th><th scope="col">Simulator (laptop, 6 Dec 2026)</th><th scope="col">ibm_kingston (16 Dec 2026)</th></tr></thead><tbody>
+          <tr><th scope="row">On the 4 peaks (0, 64, 128, 192)</th><td class="n" data-label="Simulator">100% (221 / 274 / 263 / 266)</td><td class="n" data-label="ibm_kingston"><strong>74.7%</strong> (765: 224 / 160 / 215 / 166)</td></tr>
+          <tr><th scope="row">8 positions or less from a peak</th><td class="n" data-label="Simulator">0%</td><td class="n" data-label="ibm_kingston">17.6% (180)</td></tr>
+          <tr><th scope="row">Noise far from everything</th><td class="n" data-label="Simulator">0%</td><td class="n" data-label="ibm_kingston">7.7% (79)</td></tr>
+          <tr><th scope="row">Different readings seen</th><td class="n" data-label="Simulator">4 of 256</td><td class="n" data-label="ibm_kingston">99 of 256</td></tr>
+          <tr><th scope="row">By chance, on the peaks</th><td class="n" data-label="Simulator">1.6% (4 of 256)</td><td class="n" data-label="ibm_kingston">1.6%</td></tr>
+          <tr><th scope="row">Rhythm and result</th><td class="n" data-label="Simulator">4; 15 = 3 x 5</td><td class="n" data-label="ibm_kingston"><strong>4; 15 = 3 x 5</strong></td></tr>
+        </tbody></table></div>
+        <div class="viz" role="figure" aria-label="Where the 1,024 measurements on ibm_kingston landed: 74.7% on the peaks, 17.6% within 8 positions of a peak, 7.7% far from everything. By pure chance, 1.6% would land on the peaks.">
+          <h3>Where the 1,024 measurements on ibm_kingston landed</h3>
+          <p class="cap">The line marks what would land on the peaks by pure chance: 1.6%.</p>
+          <ul class="bars" aria-hidden="true">
+            <li><span class="lab">On the peaks</span><span class="track"><span class="fill acc" style="width:74.7%"></span><span class="limit ink" style="left:1.6%"></span></span><span class="v">74.7% (765)</span></li>
+            <li><span class="lab">Next to a peak</span><span class="track"><span class="fill" style="width:17.6%"></span></span><span class="v">17.6% (180)</span></li>
+            <li><span class="lab">Far from everything</span><span class="track"><span class="fill" style="width:7.7%"></span></span><span class="v">7.7% (79)</span></li>
+          </ul>
+          <div class="legend" aria-hidden="true"><span><i class="acc"></i>Right answer</span><span><i></i>Noise</span><span><i class="line ink"></i>Chance on the peaks</span></div>
+        </div>
+        <div class="viz" role="figure" aria-label="Measurements on each peak: 0, 224; 128, 215; 192, 166; 64, 160.">
+          <h3>Measurements on each peak</h3>
+          <p class="cap">Out of 1,024. Without noise, each peak would get about 256.</p>
+          <ul class="bars" aria-hidden="true">
+            <li><span class="lab">0</span><span class="track"><span class="fill acc" style="width:87.5%"></span></span><span class="v">224</span></li>
+            <li><span class="lab">128</span><span class="track"><span class="fill acc" style="width:84%"></span></span><span class="v">215</span></li>
+            <li><span class="lab">192</span><span class="track"><span class="fill acc" style="width:64.8%"></span></span><span class="v">166</span></li>
+            <li><span class="lab">64</span><span class="track"><span class="fill acc" style="width:62.5%"></span></span><span class="v">160</span></li>
+          </ul>
+        </div>
+        <h3 class="sub">What the noise is</h3>
+        <p class="prose">The machine hits the answer <strong>about 48 times more often than chance</strong> (74.7% against 1.6%). Today's qubits make mistakes. A gate comes out slightly off, or a qubit loses its state too early. Of the 259 measurements that missed, <strong>144 are a right answer with one bit flipped</strong>, like the 1 or the 2 next to the 0. Think of a blurry photo, where you can tell what's in it but the edges are smeared.</p>
+        <p class="prose">For 15 that is plenty. A 617-digit number would need <strong>millions of qubits that don't make mistakes</strong> and a far longer circuit.</p>
+        <p class="note"><strong>Before spending IBM minutes</strong>, I tested it on the laptop with the noise models IBM publishes for its machines. While writing this page I repeated it with the script's own method (20 translations of the circuit, keeping the shortest) and 1,024 shots. On the peaks I got 83% with FakeMarrakesh, 66% with FakeTorino, 77% with FakeFez and 78% with the ibm_kingston model, against 74.7% on the real machine. The figures shift a little on each run, depending on which translation wins. Random results give less than 2%, and the script marks them as a failure.</p>
+        <div class="cards gallery">
+          <div class="card"><figure><img src="../img/qs-portada.webp" width="1600" height="834" loading="lazy" alt="Photo of the laptop screen with the attack's terminal output and the Deerling 15/98 card overlaid on the right. The output, in Spanish: attack on card 15, machine ibm_kingston, 16/12/2026 10:44. Most frequent readings: 0 with 224, 128 with 215, 192 with 166, 64 with 160, 1 with 15 and 2 with 14. On the expected peaks: 74.7% (chance would be 1.6%). Rhythm found: 4. 15 = 3 x 5. Damage to the card: 0." data-zoom /></figure><div class="body"><h3>What ibm_kingston returned</h3><p>The full result, with all 99 readings, is in the <a href="../data/resultado_20261216_104458.txt">results file</a> (in Spanish).</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="trick">
+      <div class="wrap">
+        <p class="section-label">/ 06 / The trick</p>
+        <h2>The circuit already knows it's 15</h2>
+        <div class="quote"><p><strong>This circuit only works for 15.</strong> The multiplication by 2 modulo 15 is solved by hand, with bit swaps, because its behaviour is already known. For any other number you would have to build the full multiplication, the circuit would grow enormously, and today it would return only noise.</p></div>
+        <p class="prose">With 4 bits, multiplying by 2 and keeping the remainder of 15 is the same as <strong>rotating the bits by one position</strong>. 1 (0001) becomes 2 (0010), then 4 (0100), then 8 (1000), and back to 1. Three <code>cswap</code> gates do it, swapping two qubits when the ruler says so. Multiplying by 4 is two rotations. The script flags it with a comment, "LA TRAMPA" (the trick).</p>
+        <p class="prose">IBM's official tutorial builds it the same way, with swaps picked by inspection because 15 fits in 4 qubits, and warns that in general this approach may not scale. According to that tutorial, breaking RSA-2048 would take <strong>millions of qubits</strong> and a circuit depth on the order of <strong>a billion</strong>.</p>
+      </div>
+    </section>
+
+    <section id="mewtwo">
+      <div class="wrap">
+        <p class="section-label">/ 07 / Round 2</p>
+        <h2>Round 2: Mewtwo, number 157</h2>
+        <p class="prose">The 30th Celebration Mewtwo ex is card <strong>157/128</strong>. 157 is prime, so no two numbers greater than 1 multiply to it, and Shor has nothing to split. It survives without a fight.</p>
+        <p class="note"><strong>Careful, this doesn't make a prime number safer.</strong> RSA uses primes on purpose. The key is two huge primes and the lock is their product. Shor attacks the product. Checking whether a number is prime is fast, even for a laptop.</p>
+        <div class="cards gallery">
+          <div class="card"><figure><img src="../img/qs-mewtwo.webp" width="900" height="880" loading="lazy" alt="A hand holds the Mewtwo ex card in a hard sleeve in front of a laptop. The word relax is typed in the terminal." data-zoom /></figure><div class="body"><h3>Mewtwo ex, 30th Celebration</h3><p>In front of the laptop, with "relax" typed in the terminal.</p></div></div>
+          <div class="card"><figure><img src="../img/qs-157.webp" width="620" height="380" loading="lazy" alt="Close-up of the bottom corner of the Mewtwo ex card, showing 157/128." data-zoom /></figure><div class="body"><h3>157/128</h3><p>A prime. Nothing to split.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="water">
+      <div class="wrap">
+        <p class="section-label">/ 08 / Round 3</p>
+        <h2>Round 3: Deerling against a glass of water. GOTCHA!!</h2>
+        <p class="prose">The quantum computer left the card alone; what knocks it out is a glass of water. <strong>Both images below are AI edits</strong> of a photo of mine. The card is fine.</p>
+        <div class="cards gallery">
+          <div class="card"><figure><img src="../img/qs-vaso-ia.webp" width="1086" height="1448" loading="lazy" alt="AI edit: the Deerling card inside a glass of water on a wooden table." data-zoom /></figure><div class="body"><h3>Before</h3><p>AI edit.</p></div></div>
+          <div class="card"><figure><img src="../img/qs-despues-ia.webp" width="1086" height="1448" loading="lazy" alt="AI edit: the Deerling card soaked and crumpled on a table." data-zoom /></figure><div class="body"><h3>After</h3><p>AI edit. K.O.</p></div></div>
+        </div>
+        <h3 class="sub">The risks a card does face</h3>
+        <ul class="list"><li><strong>Counterfeits.</strong> In its 2025 fraud report, PSA says it intercepted fraudulent collectibles (cards and tickets) with an estimated market value of <strong>$200 million</strong>, and the counterfeit Pokémon cards it received went up <strong>125%</strong> in a year.</li><li><strong>Fake grading slabs.</strong> Dexerto reported on 10 November 2026 that AliExpress sells custom PSA-style labels and cases, and that some carry real certificate numbers.</li><li><strong>Tokenised cards.</strong> Platforms like Courtyard (on Polygon) or Collector Crypt (on Solana) keep the physical card in a vault and sell its ownership on a blockchain. There the token does depend on signatures a powerful quantum computer could break. Solana uses Ed25519 signatures and is targeting <strong>31 March 2027</strong> to protect assets on its mainnet with post-quantum cryptography; it says assets are safe today against known attacks.</li></ul>
+        <p class="note">None of this is investment advice, for cards or for tokens.</p>
+      </div>
+    </section>
+
+    <section id="types">
+      <div class="wrap">
+        <p class="section-label">/ 09 / What quantum breaks</p>
+        <h2>The quantum computer's type chart</h2>
+        <p class="prose">A powerful quantum computer doesn't break all cryptography. <strong>Shor breaks public-key cryptography</strong>, the kind that agrees keys and signs. Against symmetric encryption and hashes there is another algorithm, Grover, which only speeds the attack up a little. That is why AES with 256-bit keys is recommended.</p>
+        <div class="tbl stack" tabindex="0" role="region" aria-label="The quantum computer's type chart"><table><thead><tr><th scope="col">Quantum attacks</th><th scope="col">Where it's used</th><th scope="col">Result</th></tr></thead><tbody>
+          <tr><th scope="row">RSA and elliptic curves</th><td data-label="Where it's used">Key agreement and signatures in TLS (HTTPS), SSH and VPNs</td><td data-label="Result"><strong>Super effective</strong>, once a powerful one exists (Shor)</td></tr>
+          <tr><th scope="row">AES-256, ChaCha20 and hashes</th><td data-label="Where it's used">Encrypting data once the key is agreed; SHA-256, bcrypt, Argon2</td><td data-label="Result"><strong>Not very effective</strong>. Grover only pushes a little; hence AES-256</td></tr>
+          <tr><th scope="row">ML-KEM and ML-DSA</th><td data-label="Where it's used">Post-quantum cryptography, NIST standard from 2024</td><td data-label="Result"><strong>No known practical attack</strong></td></tr>
+          <tr><th scope="row">Cardboard</th><td data-label="Where it's used">Pokémon cards</td><td data-label="Result"><strong>Doesn't affect it</strong></td></tr>
+        </tbody></table></div>
+        <h3 class="sub">Four misconceptions</h3>
+        <ul class="list"><li><strong>Nobody has broken RSA-2048.</strong> Demonstrations like this one split two-digit numbers.</li><li><strong>Not all cryptography falls.</strong> Only public-key; symmetric encryption and hashes hold up with long keys.</li><li><strong>Post-quantum doesn't mean using a quantum computer.</strong> These are ordinary algorithms that run on your phone, designed so a quantum computer can't break them.</li><li><strong>The HTTPS padlock doesn't mean post-quantum.</strong> It shows the connection is encrypted and says nothing about the algorithm.</li></ul>
+      </div>
+    </section>
+
+    <section id="smoke">
+      <div class="wrap">
+        <p class="section-label">/ 10 / Quantum or smoke?</p>
+        <h2>Five questions to tell whether "quantum safe" is smoke</h2>
+        <p class="prose">When a product is sold as "quantum safe" or "quantum resistant", these five questions separate serious work from a brochure.</p>
+        <ol class="pipe">
+          <li><span class="ph">Question 1</span><h3>Does it name the algorithm?</h3><p>Good sign: it names <strong>ML-KEM, ML-DSA or SLH-DSA</strong>.</p></li>
+          <li><span class="ph">Question 2</span><h3>Standard or in-house?</h3><p>Good sign: it is a <strong>NIST standard</strong>. Secret, home-made encryption is a bad sign.</p></li>
+          <li><span class="ph">Question 3</span><h3>Is it hybrid?</h3><p>Good sign: it combines a classical and a post-quantum algorithm. In TLS this is <strong>X25519MLKEM768</strong>.</p></li>
+          <li><span class="ph">Question 4</span><h3>What does it protect?</h3><p>Good sign: it says whether it covers <strong>key agreement, signatures or both</strong>.</p></li>
+          <li><span class="ph">Question 5</span><h3>Can you check it?</h3><p>Good sign: <strong>open source or a published audit</strong>.</p></li>
+        </ol>
+        <p class="prose">Chrome, Signal and OpenSSH already turned on post-quantum key agreement by default, and the people using them didn't have to change a thing.</p>
+      </div>
+    </section>
+
+    <section id="harvest">
+      <div class="wrap">
+        <p class="section-label">/ 11 / Harvest now</p>
+        <h2>There is no machine today. The risk is "harvest now, decrypt later"</h2>
+        <div class="figs three"><div><b>2</b><span>digits in 15</span></div><div><b>617</b><span>digits in an RSA-2048 key</span></div><div><b>0</b><span>machines that can split it today</span></div></div>
+        <p class="prose">There is still no machine that can split a 617-digit number. But someone can <strong>record encrypted traffic today and keep it</strong> until one exists. That is called "harvest now, decrypt later". It is why key agreement is the first thing being migrated, since what gets encrypted today has to stay locked ten years from now.</p>
+        <p class="note"><strong>Next in the series:</strong> "A day in my life, what could be read in 2035?". Coming soon.</p>
+      </div>
+    </section>
+
+    <section id="replicate">
+      <div class="wrap">
+        <p class="section-label">/ 12 / Try it yourself</p>
+        <h2>How to repeat the attack on your computer</h2>
+        <p class="prose">You need Python, a free IBM Quantum account and the <a href="../data/shor_carta_15.py">shor_carta_15.py script</a> (comments and output are in Spanish). I used Qiskit 2.6.3 and qiskit-ibm-runtime 0.52.1 with Python 3.14 on Windows.</p>
+        <pre class="cmd">pip install qiskit qiskit-ibm-runtime
+py shor_carta_15.py                  # dry run on the laptop, no minutes spent
+py shor_carta_15.py --guardar        # saves your IBM API key, once
+py shor_carta_15.py --real           # to the least busy machine on the free plan
+py shor_carta_15.py --recuperar ID   # fetches a job you already sent</pre>
+        <ul class="list"><li><strong>Start with the dry run.</strong> It costs nothing and checks everything is installed.</li><li><strong>The API key is a password.</strong> The script asks for it without showing it and stores it on your computer. Keep it out of screenshots, and delete it in IBM when you're done.</li><li><strong>The real job uses a few seconds</strong> of the plan's 10 minutes a month. The queue is what takes longest, and it depends on how busy the machines are.</li></ul>
+      </div>
+    </section>
+
+    <section id="method">
+      <div class="wrap">
+        <p class="section-label">/ Method and sources</p>
+        <h2>Limits of the experiment</h2>
+        <ul class="list"><li><strong>One run</strong> on the real machine, 1,024 shots. Another run, another day or another machine would give slightly different percentages.</li><li><strong>The circuit is built for 15</strong> and proves nothing about bigger numbers.</li><li><strong>"Next to a peak"</strong> means readings 8 positions or less from 0, 64, 128 or 192. "Far from everything" is the rest.</li><li><strong>Chance</strong> is 4 right readings out of 256 possible: 1.6%.</li><li><strong>The noise-model figures</strong> come from a repeat run on the laptop on 16 Dec 2026, with Qiskit Aer; the ibm_kingston figure comes from the real machine.</li><li><strong>The context figures</strong> (Bitcoin, statements, fraud, Solana) come from the sources below.</li></ul>
+        <h3 class="sub">Sources</h3>
+        <ul class="list">
+          <li><a href="https://fortune.com/2026/12/04/bitcoin-zcash-surges-quantum-resistant-upgrade/">Fortune, 4 Dec 2026: Bitcoin, Zcash and the NSA</a></li>
+          <li><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/">Joint statement from ONCD, NSA and CISA, 2 Dec 2026</a></li>
+          <li><a href="https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance">The Record: the CISA, ONCD and NSA statements</a></li>
+          <li><a href="https://www.tenable.com/blog/anthropics-lattice-cryptography-papers-what-they-mean-for-post-quantum-security">Tenable: what the lattice papers mean</a></li>
+          <li><a href="https://airdropalert.com/blogs/privacy-coins-2026-and-quantum-resistant-crypto/">AirdropAlert: "quantum-resistant" assets</a></li>
+          <li><a href="https://quantum.cloud.ibm.com/docs/en/tutorials/shors-algorithm">IBM Quantum: Shor's algorithm tutorial</a></li>
+          <li><a href="https://www.ibm.com/quantum/products">IBM Quantum: Open Plan</a></li>
+          <li><a href="https://iopscience.iop.org/article/10.1088/1361-6404/ad32dc">European Journal of Physics: Factoring 15 with a remote quantum computer</a></li>
+          <li><a href="https://sportscollectorsdigest.com/fraud-counterfeit-trading-cards-rampant-in-hobby-psa-report-shows">Sports Collectors Digest: PSA's fraud report</a></li>
+          <li><a href="https://www.dexerto.com/pokemon/pokemon-collectors-fear-fake-psa-slabs-after-aliexpress-sells-custom-labels-and-cases-for-any-card-3427092/">Dexerto, 10 Nov 2026: PSA-style labels on AliExpress</a></li>
+          <li><a href="https://solana.com/news/solana-is-going-post-quantum">Solana: going post-quantum</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image">
+    <button class="close" type="button" aria-label="Close">&times;</button>
+    <img alt="" />
+  </div>
+<section class="cta" id="contact">
+    <div class="wrap">
+      <p class="kicker">/ Next</p>
+      <h2>I test things before I write about them.</h2>
+      <p>Every figure on this page comes from the machine's result, which you can download, or from the linked sources. If you want to know which parts of your site or infrastructure depend on RSA or elliptic curves, get in touch.</p>
+      <div class="actions">
+        <a class="btn" href="mailto:hi.hache.cervera@gmail.com?subject=Post-quantum">Email me</a>
+        <a class="alt" href="../">See all research</a>
+      </div>
+    </div>
+  </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p class="sign"><svg class="cat" viewBox="0 0 18 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1 0h1v1h-1zM16 0h1v1h-1zM1 1h2v1h-2zM15 1h2v1h-2zM1 2h3v1h-3zM14 2h3v1h-3zM1 3h4v1h-4zM13 3h4v1h-4zM1 4h16v1h-16zM0 5h18v1h-18zM0 6h3v1h-3zM4 6h14v1h-14zM0 7h4v1h-4zM5 7h13v1h-13zM0 8h5v1h-5zM6 8h12v1h-12zM0 9h4v1h-4zM5 9h13v1h-13zM0 10h3v1h-3zM4 10h7v1h-7zM15 10h3v1h-3zM0 11h8v1h-8zM10 11h8v1h-8zM0 12h7v1h-7zM8 12h2v1h-2zM11 12h7v1h-7zM0 13h8v1h-8zM10 13h8v1h-8zM1 14h16v1h-16zM2 15h14v1h-14zM3 16h12v1h-12z"/><path class="acc" d="M11 10h4v1h-4z"/></svg>&copy; 2026 Ada (hache) Cervera. Built by hand in Valencia. <a href="#" data-cookies>Cookies</a></p>
+      <p class="path">Infrastructure <span>&rarr;</span> CMS <span>&rarr;</span> Search <span>&rarr;</span> Operations</p>
+      <p class="social"><a href="https://github.com/hache-cervera">GitHub</a><a href="https://www.npmjs.com/~hache-cervera">npm</a><a href="https://www.linkedin.com/in/hache-cervera">LinkedIn</a></p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      function track(n, p) { if (window.gtag) window.gtag('event', n, p || {}); }
+      document.getElementById('modeToggle').addEventListener('click', function () {
+        var t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = t; try { localStorage.setItem('theme', t); } catch (e) {}
+      });
+      var box = document.getElementById('lightbox'), boxImg = box.querySelector('img'), last = null;
+      document.querySelectorAll('[data-zoom]').forEach(function (img) {
+        var fig = img.parentElement;
+        fig.tabIndex = 0; fig.setAttribute('role', 'button'); fig.setAttribute('aria-label', 'Enlarge image: ' + img.alt);
+        fig.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fig.click(); } });
+        fig.addEventListener('click', function () {
+          last = fig; boxImg.src = img.src; boxImg.alt = img.alt; box.classList.add('on'); box.querySelector('.close').focus();
+          track('image_open', { page: 'quantum-safe-en', image: img.getAttribute('src') });
+        });
+      });
+      function closeBox() { box.classList.remove('on'); boxImg.removeAttribute('src'); if (last) last.focus(); }
+      box.querySelector('.close').addEventListener('click', closeBox);
+      box.addEventListener('click', function (e) { if (e.target === box) closeBox(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('on')) closeBox(); });
+      document.querySelectorAll('a[href$=".py"], a[href$=".txt"]').forEach(function (a) { a.addEventListener('click', function () { track('data_download', { file: a.getAttribute('href') }); }); });
+    })();
+  </script>
+</body>
+</html>

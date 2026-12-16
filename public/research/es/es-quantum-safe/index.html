@@ -7,6 +7,7 @@
   <meta name="description" content="En redes dicen que las cartas Pokémon son quantum resistant. Ataqué la carta 15/98 con un ordenador cuántico real de IBM y el algoritmo de Shor: 15 = 3 x 5, carta intacta. Qué rompe un cuántico y cinco preguntas para saber si algo quantum safe es humo." />
   <link rel="canonical" href="https://hache-cervera.github.io/research/es/es-quantum-safe/" />
   <link rel="alternate" hreflang="es" href="https://hache-cervera.github.io/research/es/es-quantum-safe/" />
+  <link rel="alternate" hreflang="en" href="https://hache-cervera.github.io/research/is-it-quantum-safe/" />
   <meta property="og:title" content="¿Es quantum safe? Ataqué una carta Pokémon con un ordenador cuántico" />
   <meta property="og:description" content="La carta 15/98 contra ibm_kingston, un ordenador cuántico de IBM: 15 = 3 x 5 y daño a la carta 0. Qué rompe un cuántico y cómo saber si algo quantum safe es humo." />
   <meta property="og:image" content="https://hache-cervera.github.io/research/img/qs-og.jpg" />
@@ -813,7 +814,7 @@
       <div class="hleft"><a class="mark" href="/es/" aria-label="Ada (hache) Cervera, inicio"><svg class="cat" viewBox="0 0 18 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1 0h1v1h-1zM16 0h1v1h-1zM1 1h2v1h-2zM15 1h2v1h-2zM1 2h3v1h-3zM14 2h3v1h-3zM1 3h4v1h-4zM13 3h4v1h-4zM1 4h16v1h-16zM0 5h18v1h-18zM0 6h3v1h-3zM4 6h14v1h-14zM0 7h4v1h-4zM5 7h13v1h-13zM0 8h5v1h-5zM6 8h12v1h-12zM0 9h4v1h-4zM5 9h13v1h-13zM0 10h3v1h-3zM4 10h7v1h-7zM15 10h3v1h-3zM0 11h8v1h-8zM10 11h8v1h-8zM0 12h7v1h-7zM8 12h2v1h-2zM11 12h7v1h-7zM0 13h8v1h-8zM10 13h8v1h-8zM1 14h16v1h-16zM2 15h14v1h-14zM3 16h12v1h-12z"/><path class="acc" d="M11 10h4v1h-4z"/></svg></a><a class="back" href="../"><span>&larr;</span> Todas las investigaciones</a></div>
       <div class="hctrl">
         <nav class="lang" aria-label="Language">
-          <a href="../../" hreflang="en">EN</a>
+          <a href="../../is-it-quantum-safe/" hreflang="en">EN</a>
           <a class="on" aria-current="page" href="./">ES</a>
         </nav>
         <button class="tbtn" id="modeToggle" type="button" aria-label="Cambiar entre modo claro y oscuro">
@@ -895,7 +896,7 @@
     <section id="shor">
       <div class="wrap">
         <p class="section-label">/ 04 / Shor sin magia</p>
-        <h2>Cómo funciona Shor: buscar un ritmo</h2>
+        <h2>Shor busca un ritmo</h2>
         <p class="prose">Shor no va probando divisores uno a uno. Coge un número, aquí el 2, lo multiplica por sí mismo una y otra vez y se queda con el resto de dividir entre 15. <strong>Sale un ritmo que se repite</strong>:</p>
         <ol class="beat" aria-label="Potencias de 2 módulo 15: 1, 2, 4, 8, 1, 2, 4, 8">
           <li class="rst"><small>2⁰</small><b>1</b></li><li><small>2¹</small><b>2</b></li><li><small>2²</small><b>4</b></li><li><small>2³</small><b>8</b></li><li class="rst"><small>2⁴</small><b>1</b></li><li><small>2⁵</small><b>2</b></li><li><small>2⁶</small><b>4</b></li><li><small>2⁷</small><b>8</b></li>
@@ -1049,7 +1050,7 @@ py shor_carta_15.py --recuperar ID   # recupera un trabajo ya enviado</pre>
       <div class="wrap">
         <p class="section-label">/ Método y fuentes</p>
         <h2>Límites del experimento</h2>
-        <ul class="list"><li><strong>Una sola ejecución</strong> en la máquina real, de 1.024 disparos. Otra ejecución, otro día u otra máquina darían porcentajes algo distintos.</li><li><strong>El circuito está hecho para el 15</strong> y no demuestra nada sobre números más grandes.</li><li><strong>"Al lado de un pico"</strong> son las lecturas a 8 posiciones o menos de 0, 64, 128 o 192. "Lejos de todo", el resto.</li><li><strong>El azar</strong> es 4 lecturas buenas de 256 posibles: 1,6%.</li><li><strong>Las cifras con modelos de ruido</strong> son de una repetición en el portátil del 16 dic 2026, con Qiskit Aer; la de ibm_kingston, de la máquina real.</li><li><strong>Los datos de contexto</strong> (Bitcoin, comunicados, fraude, Solana) salen de las fuentes de abajo, no de este experimento.</li></ul>
+        <ul class="list"><li><strong>Una sola ejecución</strong> en la máquina real, de 1.024 disparos. Otra ejecución, otro día u otra máquina darían porcentajes algo distintos.</li><li><strong>El circuito está hecho para el 15</strong> y no demuestra nada sobre números más grandes.</li><li><strong>"Al lado de un pico"</strong> son las lecturas a 8 posiciones o menos de 0, 64, 128 o 192. "Lejos de todo", el resto.</li><li><strong>El azar</strong> es 4 lecturas buenas de 256 posibles: 1,6%.</li><li><strong>Las cifras con modelos de ruido</strong> son de una repetición en el portátil del 16 dic 2026, con Qiskit Aer; la de ibm_kingston, de la máquina real.</li><li><strong>Los datos de contexto</strong> (Bitcoin, comunicados, fraude, Solana) salen de las fuentes de abajo.</li></ul>
         <h3 class="sub">Fuentes</h3>
         <ul class="list">
           <li><a href="https://fortune.com/2026/12/04/bitcoin-zcash-surges-quantum-resistant-upgrade/">Fortune, 4 dic 2026: Bitcoin, Zcash y la NSA</a></li>
@@ -1061,7 +1062,7 @@ py shor_carta_15.py --recuperar ID   # recupera un trabajo ya enviado</pre>
           <li><a href="https://www.ibm.com/quantum/products">IBM Quantum: Open Plan</a></li>
           <li><a href="https://iopscience.iop.org/article/10.1088/1361-6404/ad32dc">European Journal of Physics: factorizar el 15 con un ordenador cuántico remoto</a></li>
           <li><a href="https://sportscollectorsdigest.com/fraud-counterfeit-trading-cards-rampant-in-hobby-psa-report-shows">Sports Collectors Digest: informe de fraude de PSA</a></li>
-          <li><a href="https://www.dexerto.com/pokemon/pokemon-collectors-fear-fake-psa-slabs-after-aliexpress-sells-custom-labels-and-cases-for-any-card-3427092/">Dexerto, 10 nov 2026: etiquetas PSA falsas en AliExpress</a></li>
+          <li><a href="https://www.dexerto.com/pokemon/pokemon-collectors-fear-fake-psa-slabs-after-aliexpress-sells-custom-labels-and-cases-for-any-card-3427092/">Dexerto, 10 nov 2026: etiquetas con estilo de PSA en AliExpress</a></li>
           <li><a href="https://solana.com/news/solana-is-going-post-quantum">Solana: el paso a la criptografía poscuántica</a></li>
         </ul>
       </div>

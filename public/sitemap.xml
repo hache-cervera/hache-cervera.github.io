@@ -11,8 +11,16 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://hache-cervera.github.io/es/"/>
   </url>
   <url>
+    <loc>https://hache-cervera.github.io/research/is-it-quantum-safe/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hache-cervera.github.io/research/is-it-quantum-safe/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hache-cervera.github.io/research/es/es-quantum-safe/"/>
+  </url>
+  <url>
     <loc>https://hache-cervera.github.io/research/es/es-quantum-safe/</loc>
     <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hache-cervera.github.io/research/is-it-quantum-safe/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hache-cervera.github.io/research/es/es-quantum-safe/"/>
   </url>
   <url>
     <loc>https://hache-cervera.github.io/research/how-websites-store-your-password/</loc>
