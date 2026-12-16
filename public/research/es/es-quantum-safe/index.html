@@ -787,7 +787,7 @@
     }
   </style>
   <style>
-    /* quantum-safe: the 2, 4, 8 rhythm and photo captions */
+    /* this page only: rhythm boxes, captions, skip link and focus rings for the zoomable photos */
     .beat { margin-top: 24px; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; max-width: 40rem; list-style: none; }
     .beat li { border: 1px solid var(--line); padding: 10px 4px 12px; text-align: center; min-width: 0; }
     .beat li.rst { border-color: var(--accent); border-top-width: 3px; }
@@ -797,11 +797,16 @@
     html:not([data-theme='dark']) .beat li.rst b { color: #c22e00; }
     .cards.gallery .card figure img { object-position: center; }
     .card .body small { display: block; margin-top: 10px; font-size: 0.875rem; color: var(--muted); }
+    .skip { position: absolute; left: 16px; top: -64px; z-index: 70; padding: 10px 16px; background: var(--panel); color: #fff; font-family: var(--font-display); font-weight: 600; font-size: 0.875rem; text-decoration: none; }
+    .skip:focus { top: 16px; }
+    .card figure:focus-visible, .tbl:focus-visible, .lightbox .close:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .viz .limit.ink, .legend i.ink { border-color: var(--ink); background: var(--ink); }
     .cmd { margin-top: 20px; max-width: 46rem; background: var(--panel); color: #f2f2f2; padding: 18px 20px; font-family: ui-monospace, 'SF Mono', Consolas, monospace; font-size: 0.9375rem; line-height: 1.7; overflow-x: auto; white-space: pre; }
     :root[data-theme='dark'] .cmd { background: var(--surface); color: var(--ink); }
   </style>
 </head>
 <body>
+  <a class="skip" href="#main">Saltar al contenido</a>
   <div class="grain" aria-hidden="true"></div>
   <header>
     <div class="wrap">
@@ -817,11 +822,11 @@
       </div>
     </div>
   </header>
-  <main>
+  <main id="main">
     <div class="hero wrap">
       <p class="kicker">/ Investigación / Criptografía poscuántica / Diciembre 2026</p>
       <h1>¿Es quantum safe? Ataqué una carta Pokémon con un <em>ordenador cuántico</em></h1>
-      <p class="lede">Con Bitcoin cayendo por miedo al ordenador cuántico, en redes se bromea con que las cartas Pokémon son "quantum resistant". Así que cogí mi Deerling 15/98 y le mandé un ordenador cuántico de IBM: <strong>partió el 15 en 3 x 5 con el algoritmo de Shor y la carta salió intacta.</strong> Aquí cuento cómo se hace, por qué funciona, dónde está la trampa y qué rompería un cuántico potente.</p>
+      <p class="lede">Con Bitcoin cayendo y el ordenador cuántico en todas las noticias, en redes se bromea con que las cartas Pokémon son "quantum resistant". Así que cogí mi Deerling 15/98 y le mandé un ordenador cuántico de IBM: <strong>partió el 15 en 3 x 5 con el algoritmo de Shor y la carta salió intacta.</strong> Aquí cuento cómo se hace, por qué funciona, dónde está la trampa y qué rompería un cuántico potente.</p>
       <dl class="meta"><div><dt>Carta</dt><dd>Deerling 15/98, Emerging Powers, reverse holo</dd></div><div><dt>Máquina</dt><dd>ibm_kingston, de IBM, con el plan gratuito</dd></div><div><dt>Circuito</dt><dd>12 qubits; 155 puertas de dos qubits en la máquina</dd></div><div><dt>Repeticiones</dt><dd>1.024 disparos</dd></div><div><dt>Ejecutado</dt><dd>16 dic 2026, 10:43 a 10:44</dd></div><div><dt>Datos</dt><dd><a href="../../data/shor_carta_15.py">Script</a> y <a href="../../data/resultado_20261216_104458.txt">resultado completo</a></dd></div></dl>
       <p class="note"><strong>Es una demostración del método, de juguete.</strong> El circuito está hecho a mano para el 15 y no sirve para ningún otro número (lo explico en el apartado 06). No rompe nada que se use hoy, igual que el tutorial oficial de IBM en el que se basa.</p>
     </div>
@@ -839,9 +844,9 @@
       <div class="wrap">
         <p class="section-label">/ 01 / El meme</p>
         <h2>Bitcoin cae y las cartas Pokémon se vuelven "quantum resistant"</h2>
-        <p class="prose">A principios de diciembre de 2026, Bitcoin perdió <strong>más de un 14% en una semana</strong>, según Fortune, por miedo a que un ordenador cuántico rompa la criptografía que lo protege. El 2 de diciembre, la NSA, la CISA y la Oficina del Director Nacional de Ciberseguridad de EE. UU. (ONCD) publicaron un comunicado conjunto según el cual los avances recientes "no presentan una amenaza inmediata y generalizada". Según Fortune, la NSA pide "acelerar de inmediato".</p>
-        <p class="prose">Parte del revuelo salió de unos papers sobre criptografía de retículos publicados por Anthropic. <strong>Aviso de conflicto de interés:</strong> Anthropic es la empresa que hace Claude, la IA con la que trabajo, así que aquí no la cito como autoridad. Según el análisis de Tenable, lo que describen es un ataque teórico, sin uso práctico contra ML-KEM y ML-DSA, los estándares poscuánticos.</p>
-        <p class="prose">Mientras tanto, en Threads y en blogs de cripto empezó la broma: compra cartas Pokémon, que son "quantum resistant". <strong>Es cierto, por la vía tonta.</strong> Un ordenador cuántico ataca matemáticas, y un cartón no tiene ningún cifrado que romper. Como colecciono cartas, me lo tomé como algo personal y quise comprobarlo.</p>
+        <p class="prose">A principios de diciembre de 2026, Bitcoin perdió <strong>más de un 14% en una semana</strong>, y Fortune lo cuenta con el miedo al ordenador cuántico otra vez en primer plano. El 2 de diciembre, la NSA, la CISA y la Oficina del Director Nacional de Ciberseguridad de EE. UU. (ONCD) publicaron un comunicado conjunto sobre descubrimientos recientes, dados a conocer por empresas de IA, que afectan a parte de la criptografía en uso. Según el comunicado, "no presentan una amenaza inmediata y generalizada". En una nota aparte, la NSA pidió a quienes gestionan sistemas de seguridad nacional "acelerar de inmediato" el paso a cifrado resistente a cuánticos.</p>
+        <p class="prose">El 30 de noviembre, Anthropic había publicado cuatro papers teóricos sobre criptografía de retículos, la base de ML-KEM y ML-DSA, los estándares poscuánticos. <strong>Aviso de conflicto de interés:</strong> Anthropic es la empresa que hace Claude, la IA con la que trabajo, así que aquí no la cito como autoridad. Ni The Record ni Tenable pueden confirmar que el aviso de las agencias se refiera a esos papers. Según Tenable, el resultado es correcto pero "galáctico", sin efecto práctico sobre ML-KEM y ML-DSA tal como se usan hoy.</p>
+        <p class="prose">Mientras tanto, en redes y en blogs de cripto circula la broma de que las cartas Pokémon son "quantum resistant". AirdropAlert, por ejemplo, las llama "uno de los activos más quantum-resistant". <strong>Es cierto, por la vía tonta.</strong> Un ordenador cuántico ataca matemáticas, y un cartón no tiene ningún cifrado que romper. Como colecciono cartas, me lo tomé como algo personal y quise comprobarlo.</p>
       </div>
     </section>
 
@@ -849,13 +854,13 @@
       <div class="wrap">
         <p class="section-label">/ 02 / Partir es atacar</p>
         <h2>Por qué partir un número en dos es atacar un candado</h2>
-        <p class="prose">Piensa en pintura. Mezclar azul y amarillo para sacar verde cuesta un segundo. Separar un bote de verde en el azul y el amarillo exactos que lo formaron cuesta muchísimo más. <strong>RSA, uno de los candados de internet, funciona igual con números.</strong> Multiplicar dos primos es fácil, y partir el resultado para volver a ellos es muy difícil.</p>
+        <p class="prose">Piensa en pintura. Mezclar azul y amarillo para sacar verde cuesta un segundo, pero separar un bote de verde en el azul y el amarillo exactos que lo formaron es casi imposible. <strong>RSA, uno de los candados de internet, funciona igual con números.</strong> Multiplicar dos primos es fácil, y partir el resultado para volver a ellos es muy difícil.</p>
         <div class="ba">
           <div>
             <p class="chip">Fácil</p>
             <h3>Multiplicar</h3>
             <p class="pair"><b>3 x 5</b><span class="to">=</span><b>15</b></p>
-            <p>El 15 es el candado público: cualquiera puede verlo y usarlo para cerrar un mensaje.</p>
+            <p>El 15 es el candado público. Cualquiera puede verlo y usarlo para cerrar un mensaje.</p>
           </div>
           <div class="hot">
             <p class="chip part">Difícil</p>
@@ -872,17 +877,17 @@
       <div class="wrap">
         <p class="section-label">/ 03 / El experimento</p>
         <h2>Cómo se ataca una carta de cartón</h2>
-        <p class="prose">Un cartón no se puede hackear, así que hice como que atacaba su número. La carta es la <strong>15/98</strong>, y el 15 es justo el número con el que se demuestra Shor: es el producto más pequeño de dos primos impares distintos. El tutorial de IBM factoriza el 15, y pruebas independientes en máquinas IBM Heron encuentran que la señal cuántica útil se pierde a partir de ahí.</p>
+        <p class="prose">Un cartón no se puede hackear, así que hice como que atacaba su número. La carta es la <strong>15/98</strong>, y el 15 es justo el número con el que se demuestra Shor, porque es el producto más pequeño de dos primos impares distintos. El tutorial de IBM factoriza el 15 en una de sus máquinas y cita trabajos que han probado el 15, el 21 y el 35 en hardware de IBM.</p>
         <ol class="steps">
           <li><b aria-hidden="true">1</b><h3>Elegir el número</h3><p>El 15 de 15/98. El 98 no entra en juego.</p></li>
-          <li><b aria-hidden="true">2</b><h3>Ensayo en el portátil</h3><p>Primero en un simulador sin ruido y luego con modelos de ruido de tres máquinas de IBM. Como control, un resultado al azar: <strong>el script lo marca como fallo.</strong></p></li>
+          <li><b aria-hidden="true">2</b><h3>Ensayo en el portátil</h3><p>Primero en un simulador sin ruido y luego con modelos de ruido de tres máquinas de IBM. Como control, le di resultados al azar y <strong>el script los marca como fallo.</strong></p></li>
           <li><b aria-hidden="true">3</b><h3>Cuenta gratis en IBM</h3><p>El Open Plan da <strong>10 minutos de cálculo al mes</strong>. El script solo usa ese plan y corta cualquier trabajo a los 60 segundos.</p></li>
-          <li class="key"><b aria-hidden="true">4</b><h3>Enviar a la máquina</h3><p>El script elige la menos ocupada: <strong>ibm_kingston</strong>. Enviado a las 10:43; un minuto de cola; resultado a las 10:44.</p></li>
+          <li class="key"><b aria-hidden="true">4</b><h3>Enviar a la máquina</h3><p>El script eligió la menos ocupada, <strong>ibm_kingston</strong>. Enviado a las 10:43 y resultado a las 10:44, con la cola incluida.</p></li>
           <li><b aria-hidden="true">5</b><h3>Leer el resultado</h3><p>El cuántico da medidas. Sacar el 3 y el 5 de ellas ya es cálculo normal, en el portátil.</p></li>
         </ol>
         <div class="cards gallery">
           <div class="card"><figure><img src="../../img/qs-15.webp" width="450" height="210" loading="lazy" alt="Zoom de la esquina inferior de la carta Deerling, donde se lee el número 15/98." data-zoom /></figure><div class="body"><h3>El objetivo: 15/98</h3><p>Deerling, de la expansión Emerging Powers, en español.</p></div></div>
-          <div class="card"><figure><img src="../../img/qs-terminal.webp" width="830" height="145" loading="lazy" alt="Terminal con el comando py shor_carta_15.py --real. Responde: Máquina elegida: ibm_kingston. Puertas de dos qubits: 155. Enviado, con el ID del trabajo, y En cola." data-zoom /></figure><div class="body"><h3>El envío</h3><p>Tras traducirlo a los cables de ibm_kingston, el circuito queda en <strong>155 puertas de dos qubits</strong>.</p><small>Captura recortada: solo se quitaron las líneas de aviso (WARNING) de la librería.</small></div></div>
+          <div class="card"><figure><img src="../../img/qs-terminal.webp" width="830" height="145" loading="lazy" alt="Terminal con el comando py shor_carta_15.py --real. Responde: Máquina elegida: ibm_kingston. Puertas de dos qubits: 155. Enviado, con el ID del trabajo, y En cola." data-zoom /></figure><div class="body"><h3>El envío</h3><p>Tras traducirlo a los cables de ibm_kingston, el circuito queda en <strong>155 puertas de dos qubits</strong>.</p><small>En la captura solo se quitaron las líneas de aviso (WARNING) de la librería.</small></div></div>
         </div>
       </div>
     </section>
@@ -895,11 +900,11 @@
         <ol class="beat" aria-label="Potencias de 2 módulo 15: 1, 2, 4, 8, 1, 2, 4, 8">
           <li class="rst"><small>2⁰</small><b>1</b></li><li><small>2¹</small><b>2</b></li><li><small>2²</small><b>4</b></li><li><small>2³</small><b>8</b></li><li class="rst"><small>2⁴</small><b>1</b></li><li><small>2⁵</small><b>2</b></li><li><small>2⁶</small><b>4</b></li><li><small>2⁷</small><b>8</b></li>
         </ol>
-        <p class="prose">El ritmo se repite <strong>cada 4 pasos</strong>. Con ese 4 salen los factores: la mitad del ritmo es 2, y 2² = 4. Los vecinos del 4 son <strong>el 3 y el 5</strong>. Para un número grande se hace igual, con una cuenta de máximo común divisor entre cada vecino y el número: mcd(3, 15) = 3 y mcd(5, 15) = 5.</p>
+        <p class="prose">El ritmo se repite <strong>cada 4 pasos</strong>. Con ese 4 salen los factores. La mitad del ritmo es 2, y 2² = 4. Los vecinos del 4 son <strong>el 3 y el 5</strong>. Para un número grande se hace igual, con una cuenta de máximo común divisor entre cada vecino y el número (mcd(3, 15) = 3 y mcd(5, 15) = 5).</p>
         <h3 class="sub">Qué parte hace el cuántico</h3>
         <p class="prose">Para el 15, el ritmo se ve a simple vista. Para un número de 617 cifras, el ritmo puede ser tan largo que un ordenador normal no terminaría nunca de recorrerlo. <strong>El cuántico solo busca el ritmo</strong>, como quien saca el compás de una canción oyéndola entera de golpe en vez de nota a nota. Todo lo demás lo hace un ordenador normal.</p>
-        <ul class="list"><li><strong>12 qubits.</strong> 8 hacen de regla para medir el ritmo, y 4 de memoria, que guarda un número del 0 al 15.</li><li><strong>Monedas girando.</strong> Una puerta Hadamard deja cada qubit de la regla como una moneda girando, en cara y cruz a la vez. Así la regla cubre todos los pasos de golpe.</li><li><strong>Las multiplicaciones.</strong> La memoria empieza en 1 y se multiplica por 2 y por 4 (módulo 15), según lo que marque la regla.</li><li><strong>La transformada de Fourier inversa</strong> convierte el ritmo en picos. La regla tiene 256 lecturas posibles; con un ritmo de 4, los picos caen cada 256 / 4 = 64: en <strong>0, 64, 128 y 192</strong>.</li><li><strong>Medir.</strong> Las monedas caen y sale una lectura. Se repite 1.024 veces, porque cada vez sale un poco al azar.</li></ul>
-        <p class="note"><strong>Del pico al ritmo.</strong> Una lectura de 64 es 64 / 256 = 1/4; el denominador, 4, es el ritmo. Esta parte se hace con fracciones continuas en el portátil. El script solo da el ataque por bueno si una de las cuatro medidas más repetidas da el ritmo y la señal supera 3 veces el azar. Buscar entre todas sería hacer trampa: alguna acertaría de chiripa aunque la máquina solo diera ruido.</p>
+        <ul class="list"><li><strong>12 qubits.</strong> 8 hacen de regla para medir el ritmo, y 4 de memoria, que guarda un número del 0 al 15.</li><li><strong>Monedas girando.</strong> Una puerta Hadamard deja cada qubit de la regla como una moneda girando, en cara y cruz a la vez. Así la regla cubre todos los pasos de golpe.</li><li><strong>Las multiplicaciones.</strong> La memoria empieza en 1 y se multiplica por 2 y por 4 (módulo 15), según lo que marque la regla.</li><li><strong>La transformada de Fourier inversa</strong> convierte el ritmo en picos. La regla tiene 256 lecturas posibles; con un ritmo de 4, los picos caen cada 256 / 4 = 64, es decir, en <strong>0, 64, 128 y 192</strong>.</li><li><strong>Medir.</strong> Las monedas caen y sale una lectura. Se repite 1.024 veces, porque cada vez sale un poco al azar.</li></ul>
+        <p class="note"><strong>Del pico al ritmo.</strong> Una lectura de 64 es 64 / 256 = 1/4; el denominador, 4, es el ritmo. Esta parte se hace con fracciones continuas en el portátil. El script solo da el ataque por bueno si una de las cuatro medidas más repetidas da el ritmo y la señal supera 3 veces el azar. Buscar entre todas sería hacer trampa, porque alguna acertaría de chiripa aunque la máquina solo diera ruido.</p>
       </div>
     </section>
 
@@ -920,11 +925,11 @@
           <h3>Dónde cayeron las 1.024 medidas en ibm_kingston</h3>
           <p class="cap">La línea marca lo que caería en los picos por puro azar: 1,6%.</p>
           <ul class="bars" aria-hidden="true">
-            <li><span class="lab">En los picos</span><span class="track"><span class="fill acc" style="width:74.7%"></span><span class="limit" style="left:1.6%"></span></span><span class="v">74,7% (765)</span></li>
+            <li><span class="lab">En los picos</span><span class="track"><span class="fill acc" style="width:74.7%"></span><span class="limit ink" style="left:1.6%"></span></span><span class="v">74,7% (765)</span></li>
             <li><span class="lab">Al lado de un pico</span><span class="track"><span class="fill" style="width:17.6%"></span></span><span class="v">17,6% (180)</span></li>
             <li><span class="lab">Lejos de todo</span><span class="track"><span class="fill" style="width:7.7%"></span></span><span class="v">7,7% (79)</span></li>
           </ul>
-          <div class="legend" aria-hidden="true"><span><i class="acc"></i>Respuesta buena</span><span><i></i>Ruido</span><span><i class="line"></i>Azar en los picos</span></div>
+          <div class="legend" aria-hidden="true"><span><i class="acc"></i>Respuesta buena</span><span><i></i>Ruido</span><span><i class="line ink"></i>Azar en los picos</span></div>
         </div>
         <div class="viz" role="figure" aria-label="Medidas en cada pico: 0, 224; 128, 215; 192, 166; 64, 160.">
           <h3>Medidas en cada pico</h3>
@@ -939,7 +944,7 @@
         <h3 class="sub">Qué es el ruido</h3>
         <p class="prose">La máquina acierta <strong>unas 48 veces más que el azar</strong> (74,7% frente a 1,6%). Los qubits de hoy se equivocan. Una puerta sale un poco torcida o un qubit pierde su estado antes de tiempo. De las 259 medidas que fallaron, <strong>144 son una respuesta buena con un solo bit cambiado</strong>, como el 1 o el 2 al lado del 0. Es como una foto movida, que deja ver qué hay pero con el borde corrido.</p>
         <p class="prose">Para el 15 sobra. Para un número de 617 cifras harían falta <strong>millones de qubits que no se equivoquen</strong> y un circuito muchísimo más largo.</p>
-        <p class="note"><strong>Antes de gastar minutos de IBM</strong>, lo probé en el portátil con los modelos de ruido de tres máquinas suyas. En los picos cayeron el 77,1% (FakeMarrakesh), el 67,3% (FakeTorino) y el 78,8% (FakeFez). Con resultados al azar salía el 1,5% y el script lo daba por fallo.</p>
+        <p class="note"><strong>Antes de gastar minutos de IBM</strong>, lo probé en el portátil con los modelos de ruido que IBM publica de sus máquinas. Al escribir el artículo lo repetí con el mismo método del script (20 traducciones del circuito, se queda la más corta) y 1.024 disparos. En los picos cayeron el 83% con FakeMarrakesh, el 66% con FakeTorino, el 77% con FakeFez y el 78% con el modelo de ibm_kingston, frente al 74,7% de la máquina real. Las cifras cambian algo en cada repetición, según qué traducción gane. Con resultados al azar sale menos del 2% y el script lo da por fallo.</p>
         <div class="cards gallery">
           <div class="card"><figure><img src="../../img/qs-portada.webp" width="1600" height="834" loading="lazy" alt="Foto de la pantalla del portátil con la terminal del ataque y la carta Deerling 15/98 superpuesta a la derecha. Resultado: ataque a la carta 15, máquina ibm_kingston, 16/12/2026 10:44. Lo que más salió: 0 con 224, 128 con 215, 192 con 166, 64 con 160, 1 con 15 y 2 con 14. En los picos esperados: 74.7% (al azar sería 1.6%). Ritmo encontrado: 4. 15 = 3 x 5. Daño a la carta: 0." data-zoom /></figure><div class="body"><h3>Lo que devolvió ibm_kingston</h3><p>El resultado completo, con las 99 lecturas, está en el <a href="../../data/resultado_20261216_104458.txt">archivo de resultados</a>.</p></div></div>
         </div>
@@ -949,10 +954,10 @@
     <section id="trick">
       <div class="wrap">
         <p class="section-label">/ 06 / La trampa</p>
-        <h2>La trampa: el circuito ya sabe que es el 15</h2>
+        <h2>El circuito ya sabe que es el 15</h2>
         <div class="quote"><p><strong>Este circuito solo sirve para el 15.</strong> La multiplicación por 2 módulo 15 está resuelta a mano, con intercambios de bits, porque ya se sabe cómo se comporta. Para un número cualquiera habría que montar la multiplicación completa, el circuito crecería muchísimo y hoy solo daría ruido.</p></div>
-        <p class="prose">Multiplicar por 2 y quedarse con el resto de 15 equivale, con 4 bits, a <strong>girar los bits una posición</strong>: 1 (0001) pasa a 2 (0010), luego a 4 (0100), a 8 (1000) y vuelve a 1. Eso se hace con tres puertas <code>cswap</code>, que intercambian dos qubits si la regla lo indica. Multiplicar por 4 son dos giros. En el script lo pone en un comentario: "LA TRAMPA".</p>
-        <p class="prose">Es lo mismo que hace el tutorial oficial de IBM, que avisa de que el atajo solo vale para el 15. Según ese tutorial, romper RSA-2048 necesitaría <strong>millones de qubits</strong> y un circuito con una profundidad de unos <strong>mil millones</strong> de pasos. El experimento demuestra el método y nada más.</p>
+        <p class="prose">Multiplicar por 2 y quedarse con el resto de 15 equivale, con 4 bits, a <strong>girar los bits una posición</strong>. El 1 (0001) pasa a 2 (0010), luego a 4 (0100), a 8 (1000) y vuelve a 1. Eso se hace con tres puertas <code>cswap</code>, que intercambian dos qubits si la regla lo indica. Multiplicar por 4 son dos giros. El script lo marca con un comentario, "LA TRAMPA".</p>
+        <p class="prose">El tutorial oficial de IBM lo construye igual, con intercambios elegidos a ojo porque el 15 cabe en 4 qubits, y avisa de que en general no es un método que escale. Según ese tutorial, romper RSA-2048 necesitaría <strong>millones de qubits</strong> y un circuito con una profundidad de unos <strong>mil millones</strong> de pasos.</p>
       </div>
     </section>
 
@@ -960,8 +965,8 @@
       <div class="wrap">
         <p class="section-label">/ 07 / Ronda 2</p>
         <h2>Ronda 2: Mewtwo, número 157</h2>
-        <p class="prose">El Mewtwo ex de 30th Celebration es la carta <strong>157/128</strong>. El 157 es primo: no hay dos números que multiplicados lo den, así que Shor no tiene nada que partir. Se salva sin pelear.</p>
-        <p class="note"><strong>Ojo, esto no hace más seguro a un número primo.</strong> RSA usa primos a propósito: la llave son dos primos enormes y el candado es su producto. Lo que ataca Shor es el producto. Comprobar que un número es primo es rápido incluso para un portátil.</p>
+        <p class="prose">El Mewtwo ex de 30th Celebration es la carta <strong>157/128</strong>. El 157 es primo, así que no hay dos números mayores que 1 que multiplicados lo den y Shor no tiene nada que partir. Se salva sin pelear.</p>
+        <p class="note"><strong>Ojo, esto no hace más seguro a un número primo.</strong> RSA usa primos a propósito. La llave son dos primos enormes y el candado es su producto. Lo que ataca Shor es el producto. Comprobar que un número es primo es rápido incluso para un portátil.</p>
         <div class="cards gallery">
           <div class="card"><figure><img src="../../img/qs-mewtwo.webp" width="900" height="880" loading="lazy" alt="Una mano sujeta la carta Mewtwo ex en una funda rígida delante de un portátil. En la terminal está escrita la palabra relax." data-zoom /></figure><div class="body"><h3>Mewtwo ex, 30th Celebration</h3><p>Delante del portátil, con "relax" escrito en la terminal.</p></div></div>
           <div class="card"><figure><img src="../../img/qs-157.webp" width="620" height="380" loading="lazy" alt="Zoom de la esquina inferior de la carta Mewtwo ex, donde se lee 157/128." data-zoom /></figure><div class="body"><h3>157/128</h3><p>Un primo. Nada que partir.</p></div></div>
@@ -973,13 +978,13 @@
       <div class="wrap">
         <p class="section-label">/ 08 / Ronda 3</p>
         <h2>Ronda 3: Deerling contra un vaso de agua. GOTCHA!!</h2>
-        <p class="prose">El ordenador cuántico no le hizo nada a la carta. Un vaso de agua, sí. <strong>Las dos imágenes de abajo son un montaje con IA</strong> a partir de una foto mía: la carta está bien.</p>
+        <p class="prose">Al ordenador cuántico la carta le dio igual; lo que la deja K.O. es un vaso de agua. <strong>Las dos imágenes de abajo son un montaje con IA</strong> a partir de una foto mía. La carta está bien.</p>
         <div class="cards gallery">
           <div class="card"><figure><img src="../../img/qs-vaso-ia.webp" width="1086" height="1448" loading="lazy" alt="Montaje con IA: la carta Deerling metida en un vaso de agua sobre una mesa de madera." data-zoom /></figure><div class="body"><h3>Antes</h3><p>Montaje con IA.</p></div></div>
           <div class="card"><figure><img src="../../img/qs-despues-ia.webp" width="1086" height="1448" loading="lazy" alt="Montaje con IA: la carta Deerling empapada y arrugada sobre una mesa." data-zoom /></figure><div class="body"><h3>Después</h3><p>Montaje con IA. K.O.</p></div></div>
         </div>
         <h3 class="sub">Los riesgos que sí tiene una carta</h3>
-        <ul class="list"><li><strong>Las falsificaciones.</strong> El informe de fraude de PSA de 2025 habla de <strong>más de 200 millones de dólares</strong> en falsificaciones interceptadas y de una subida del 125% en cartas Pokémon falsas.</li><li><strong>Las cajas de gradeo falsas.</strong> Dexerto contó el 10 de noviembre de 2026 que en AliExpress se venden etiquetas de PSA falsas con números de certificado reales.</li><li><strong>Las cartas tokenizadas.</strong> Plataformas como Courtyard (en Polygon) o Collector Crypt (en Solana) guardan la carta física en una cámara y venden su propiedad en una blockchain. Ahí el token sí depende de firmas que un cuántico potente podría romper. Solana usa firmas Ed25519 y se ha puesto como objetivo el <strong>31 de marzo de 2027</strong> para proteger los activos de su red principal con criptografía poscuántica; dice que hoy son seguros frente a los ataques conocidos.</li></ul>
+        <ul class="list"><li><strong>Las falsificaciones.</strong> Según su informe de fraude de 2025, PSA interceptó coleccionables fraudulentos (cartas y entradas) por un valor de mercado estimado de <strong>200 millones de dólares</strong>, y las cartas Pokémon falsas que le llegaron subieron un <strong>125%</strong> en un año.</li><li><strong>Las cajas de gradeo falsas.</strong> Dexerto contó el 10 de noviembre de 2026 que en AliExpress se venden etiquetas y cajas personalizadas con el estilo de PSA, y que algunas llevan números de certificado reales.</li><li><strong>Las cartas tokenizadas.</strong> Plataformas como Courtyard (en Polygon) o Collector Crypt (en Solana) guardan la carta física en una cámara y venden su propiedad en una blockchain. Ahí el token sí depende de firmas que un cuántico potente podría romper. Solana usa firmas Ed25519 y se ha puesto como objetivo el <strong>31 de marzo de 2027</strong> para proteger los activos de su red principal con criptografía poscuántica; dice que hoy son seguros frente a los ataques conocidos.</li></ul>
         <p class="note">Nada de esto es una recomendación de inversión, ni en cartas ni en tokens.</p>
       </div>
     </section>
@@ -996,7 +1001,7 @@
           <tr><th scope="row">Cartón</th><td data-label="Dónde se usa">Cartas Pokémon</td><td data-label="Resultado"><strong>No le afecta</strong></td></tr>
         </tbody></table></div>
         <h3 class="sub">Cuatro malentendidos</h3>
-        <ul class="list"><li><strong>Nadie ha roto RSA-2048.</strong> Las demostraciones como esta parten números de dos cifras.</li><li><strong>No cae toda la criptografía.</strong> Solo la de clave pública; el cifrado simétrico y los hashes aguantan con claves largas.</li><li><strong>Poscuántico no significa usar un ordenador cuántico.</strong> Son algoritmos normales, que corren en tu móvil, diseñados para que un cuántico no los rompa.</li><li><strong>El candado de HTTPS no significa poscuántico.</strong> Indica que la conexión va cifrada, no con qué.</li></ul>
+        <ul class="list"><li><strong>Nadie ha roto RSA-2048.</strong> Las demostraciones como esta parten números de dos cifras.</li><li><strong>No cae toda la criptografía.</strong> Solo la de clave pública; el cifrado simétrico y los hashes aguantan con claves largas.</li><li><strong>Poscuántico no significa usar un ordenador cuántico.</strong> Son algoritmos normales, que corren en tu móvil, diseñados para que un cuántico no los rompa.</li><li><strong>El candado de HTTPS no significa poscuántico.</strong> Indica que la conexión va cifrada, pero no dice con qué algoritmo.</li></ul>
       </div>
     </section>
 
@@ -1012,7 +1017,7 @@
           <li><span class="ph">Pregunta 4</span><h3>¿Qué parte protege?</h3><p>Buena señal: dice si es el <strong>acuerdo de claves, las firmas o ambos</strong>.</p></li>
           <li><span class="ph">Pregunta 5</span><h3>¿Se puede comprobar?</h3><p>Buena señal: <strong>código abierto o una auditoría</strong> publicada.</p></li>
         </ol>
-        <p class="prose">Lo serio suele llegar sin ruido. Chrome, Signal y OpenSSH ya activaron el acuerdo de claves poscuántico por defecto, sin que quien los usa tenga que tocar nada.</p>
+        <p class="prose">Chrome, Signal y OpenSSH ya activaron el acuerdo de claves poscuántico por defecto, sin que quien los usa tenga que tocar nada.</p>
       </div>
     </section>
 
@@ -1044,19 +1049,17 @@ py shor_carta_15.py --recuperar ID   # recupera un trabajo ya enviado</pre>
       <div class="wrap">
         <p class="section-label">/ Método y fuentes</p>
         <h2>Límites del experimento</h2>
-        <ul class="list"><li><strong>Una sola ejecución</strong> en la máquina real, de 1.024 disparos. Otra ejecución, otro día u otra máquina darían porcentajes algo distintos.</li><li><strong>El circuito está hecho para el 15</strong> y no demuestra nada sobre números más grandes.</li><li><strong>"Al lado de un pico"</strong> son las lecturas a 8 posiciones o menos de 0, 64, 128 o 192. "Lejos de todo", el resto.</li><li><strong>El azar</strong> es 4 lecturas buenas de 256 posibles: 1,6%.</li><li><strong>Los datos de contexto</strong> (Bitcoin, comunicados, fraude, Solana) salen de las fuentes de abajo, no de este experimento.</li></ul>
+        <ul class="list"><li><strong>Una sola ejecución</strong> en la máquina real, de 1.024 disparos. Otra ejecución, otro día u otra máquina darían porcentajes algo distintos.</li><li><strong>El circuito está hecho para el 15</strong> y no demuestra nada sobre números más grandes.</li><li><strong>"Al lado de un pico"</strong> son las lecturas a 8 posiciones o menos de 0, 64, 128 o 192. "Lejos de todo", el resto.</li><li><strong>El azar</strong> es 4 lecturas buenas de 256 posibles: 1,6%.</li><li><strong>Las cifras con modelos de ruido</strong> son de una repetición en el portátil del 16 dic 2026, con Qiskit Aer; la de ibm_kingston, de la máquina real.</li><li><strong>Los datos de contexto</strong> (Bitcoin, comunicados, fraude, Solana) salen de las fuentes de abajo, no de este experimento.</li></ul>
         <h3 class="sub">Fuentes</h3>
         <ul class="list">
           <li><a href="https://fortune.com/2026/12/04/bitcoin-zcash-surges-quantum-resistant-upgrade/">Fortune, 4 dic 2026: Bitcoin, Zcash y la NSA</a></li>
           <li><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/">Comunicado conjunto de ONCD, NSA y CISA, 2 dic 2026</a></li>
           <li><a href="https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance">The Record: los comunicados de CISA, ONCD y NSA</a></li>
           <li><a href="https://www.tenable.com/blog/anthropics-lattice-cryptography-papers-what-they-mean-for-post-quantum-security">Tenable: qué significan los papers sobre retículos</a></li>
-          <li><a href="https://www.threads.com/@hustle2achieve">Threads, @hustle2achieve: las cartas "quantum-resistant"</a></li>
           <li><a href="https://airdropalert.com/blogs/privacy-coins-2026-and-quantum-resistant-crypto/">AirdropAlert: activos "quantum-resistant"</a></li>
           <li><a href="https://quantum.cloud.ibm.com/docs/en/tutorials/shors-algorithm">IBM Quantum: tutorial del algoritmo de Shor</a></li>
           <li><a href="https://www.ibm.com/quantum/products">IBM Quantum: Open Plan</a></li>
           <li><a href="https://iopscience.iop.org/article/10.1088/1361-6404/ad32dc">European Journal of Physics: factorizar el 15 con un ordenador cuántico remoto</a></li>
-          <li><a href="https://medium.com/@_monitsharma/sometimes-its-too-slow-for-shor-c01677032324">Monit Sharma: Shor en IBM Heron (blog, fuente secundaria)</a></li>
           <li><a href="https://sportscollectorsdigest.com/fraud-counterfeit-trading-cards-rampant-in-hobby-psa-report-shows">Sports Collectors Digest: informe de fraude de PSA</a></li>
           <li><a href="https://www.dexerto.com/pokemon/pokemon-collectors-fear-fake-psa-slabs-after-aliexpress-sells-custom-labels-and-cases-for-any-card-3427092/">Dexerto, 10 nov 2026: etiquetas PSA falsas en AliExpress</a></li>
           <li><a href="https://solana.com/news/solana-is-going-post-quantum">Solana: el paso a la criptografía poscuántica</a></li>
@@ -1096,8 +1099,11 @@ py shor_carta_15.py --recuperar ID   # recupera un trabajo ya enviado</pre>
       });
       var box = document.getElementById('lightbox'), boxImg = box.querySelector('img'), last = null;
       document.querySelectorAll('[data-zoom]').forEach(function (img) {
-        img.parentElement.addEventListener('click', function () {
-          last = img.parentElement; boxImg.src = img.src; boxImg.alt = img.alt; box.classList.add('on'); box.querySelector('.close').focus();
+        var fig = img.parentElement;
+        fig.tabIndex = 0; fig.setAttribute('role', 'button'); fig.setAttribute('aria-label', 'Ampliar imagen: ' + img.alt);
+        fig.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fig.click(); } });
+        fig.addEventListener('click', function () {
+          last = fig; boxImg.src = img.src; boxImg.alt = img.alt; box.classList.add('on'); box.querySelector('.close').focus();
           track('image_open', { page: 'quantum-safe', image: img.getAttribute('src') });
         });
       });
