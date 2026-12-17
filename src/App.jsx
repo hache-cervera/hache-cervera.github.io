@@ -17,6 +17,7 @@ import Footer from './components/Footer';
 import BackToTop from './components/BackToTop';
 import ProximityLight from './components/ProximityLight';
 import TopControls from './components/TopControls';
+import { useLang } from './i18n';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -93,6 +94,7 @@ function Director() {
 export default function App() {
   const canvasRef = useRef(null);
   const [scene, setScene] = useState(null);
+  const { t } = useLang();
 
   useLayoutEffect(() => {
     // Three.js loads after the content: the page is readable before the chip exists.
@@ -129,6 +131,8 @@ export default function App() {
       if (!target) return;
       e.preventDefault();
       lenis.scrollTo(target, { duration: 1.3 });
+      // the skip link has to move focus too, not only the scroll position
+      if (target.hasAttribute('tabindex')) target.focus({ preventScroll: true });
     };
     document.addEventListener('click', onClick);
 
@@ -149,8 +153,11 @@ export default function App() {
       {/* The chip floats above section backgrounds (z-0) and below content (z-20) */}
       <canvas ref={canvasRef} className="fixed inset-0 z-10 h-full w-full pointer-events-none" />
       <div className="grain" aria-hidden="true" />
+      <a href="#main" className="absolute left-4 -top-16 z-50 bg-panel px-4 py-2.5 font-display text-sm font-semibold text-white focus:top-4">
+        {t.skip}
+      </a>
       <TopControls />
-      <main className="relative">
+      <main id="main" tabIndex={-1} className="relative outline-none">
           <Hero />
           <About />
           <Skills />

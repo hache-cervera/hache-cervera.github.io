@@ -215,3 +215,9 @@ body {
 @keyframes cat-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
 .cat-blink { animation: cat-blink 1.1s steps(1) infinite; }
 @media (prefers-reduced-motion: reduce) { .cat-blink { animation: none; } }
+
+/* One focus ring for the whole home: brand orange is 3.56:1 on white and
+   above 5:1 on the dark panels, enough for a non-text indicator in both themes. */
+@layer base {
+  :focus-visible { outline: 2px solid #ff3c00; outline-offset: 3px; }
+}

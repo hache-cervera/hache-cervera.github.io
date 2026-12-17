@@ -51,7 +51,7 @@ export default class ChipScene {
     this.group = group;
     this.scene.add(group);
 
-    // --- chip body ---
+    // chip body
     const body = new THREE.Mesh(
       new THREE.BoxGeometry(2.2, 0.16, 2.2),
       new THREE.MeshStandardMaterial({ color: 0x141414, metalness: 0.75, roughness: 0.32 })
@@ -65,7 +65,7 @@ export default class ChipScene {
     plate.position.y = 0.095;
     group.add(plate);
 
-    // --- glowing die at the center ---
+    // glowing die at the center
     this.die = new THREE.Mesh(
       new THREE.BoxGeometry(0.8, 0.07, 0.8),
       new THREE.MeshStandardMaterial({
@@ -79,7 +79,7 @@ export default class ChipScene {
     this.die.position.y = 0.14;
     group.add(this.die);
 
-    // --- pins along the four edges ---
+    // pins along the four edges
     const pinGeo = new THREE.BoxGeometry(0.07, 0.05, 0.18);
     const pinMat = new THREE.MeshStandardMaterial({ color: 0xb9b9b9, metalness: 1, roughness: 0.35 });
     for (let side = 0; side < 4; side++) {
@@ -95,7 +95,7 @@ export default class ChipScene {
       }
     }
 
-    // --- circuit traces on the chip surface ---
+    // circuit traces on the chip surface
     const traceMat = new THREE.LineBasicMaterial({
       color: ACCENT, transparent: true, opacity: 0.35,
     });
@@ -111,7 +111,7 @@ export default class ChipScene {
     const traceGeo = new THREE.BufferGeometry().setFromPoints(tracePts);
     group.add(new THREE.LineSegments(traceGeo, traceMat));
 
-    // --- six discipline nodes radiating outward ---
+    // six discipline nodes radiating outward
     this.nodes = [];
     this.links = [];
     const heights = [0.7, -0.45, 0.85, -0.7, 0.5, -0.3];
@@ -143,7 +143,7 @@ export default class ChipScene {
       this.links.push(link);
     }
 
-    // --- ambient particle field ---
+    // ambient particle field
     const count = 220;
     const positions = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
@@ -165,7 +165,7 @@ export default class ChipScene {
     );
     group.add(this.particles);
 
-    // --- expanding pulse ring (reveal section) ---
+    // expanding pulse ring (reveal section)
     this.ring = new THREE.Mesh(
       new THREE.RingGeometry(0.8, 0.87, 64),
       new THREE.MeshBasicMaterial({
@@ -177,7 +177,7 @@ export default class ChipScene {
     this.ring.position.y = 0.1;
     group.add(this.ring);
 
-    // --- lights ---
+    // lights
     this.scene.add(new THREE.AmbientLight(0xffffff, 0.65));
     const key = new THREE.DirectionalLight(0xffffff, 0.9);
     key.position.set(4, 6, 6);

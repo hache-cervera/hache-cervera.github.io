@@ -11,7 +11,7 @@ console.log(
 console.log(
   '%cGood taste. Everything here is handmade: React + GSAP + Three.js.\n' +
     'The chip is ~7,000 live triangles, not a video. Poke around.\n' +
-    '— Hache · hi.hache.cervera@gmail.com',
+    'Hache, hi.hache.cervera@gmail.com',
   'font: 12px Inter, sans-serif; color: #6b6b6b; line-height: 1.6;'
 );
 

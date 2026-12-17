@@ -7,7 +7,7 @@ function BigLink({ href, children, external }) {
     <a
       href={href}
       {...(external ? { target: '_blank', rel: 'noopener' } : {})}
-      className="group relative inline-flex items-center gap-3 pb-1 font-display text-[clamp(1.4rem,3.5vw,2.8rem)] font-bold text-white"
+      className="group relative inline-flex max-w-full items-center gap-3 bg-panel px-2 pb-1 font-display text-[clamp(1.15rem,3.5vw,2.8rem)] font-bold text-white"
     >
       {children}
       <svg width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true"
@@ -39,8 +39,7 @@ export default function Contact() {
   return (
     <section id="contact" ref={rootRef} className="relative overflow-hidden px-6 py-32 text-center md:px-12 md:py-48">
       {/* dark backdrop under the chip canvas */}
-      <div className="absolute inset-0 z-0 bg-panel" aria-hidden="true">
-      </div>
+      <div className="absolute inset-0 z-0 bg-panel" aria-hidden="true" />
 
       <div className="relative z-20 mx-auto flex w-full max-w-4xl flex-col items-center gap-4">
         <p data-rise className="font-display text-sm font-semibold uppercase tracking-[0.08em] text-accent">
