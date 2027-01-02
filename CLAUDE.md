@@ -27,10 +27,12 @@ already sent link to them, but no page does.
 - **The chip** (`src/chip.js`, bundled with esbuild into `dist/chip.js`) is the one moving object.
   `data-chip` on a section names its resting pose. Text goes on the left and leaves it room; check that
   it does not cover copy at 900, 1100 and 1440 wide. Under 900 px it only shows in the hero and the footer.
+  It is also a screen: `data-show` on a link names the drawing of `shapes` its cubes form on hover or focus.
+  A tap changes the drawing, a mouse drag spins it.
 - **Add a study**: first in `studies` in `src/content.mjs`, with its drawing in `studyArt`
   (`scripts/build.mjs`). `home: true` shows it on the home (three at most). Then `sitemap.xml`.
-- **Add a project**: `projects` in `src/content.mjs`, drawing in `src/pixels.mjs`. The grid has four
-  columns and client work comes last; eight items fill two rows.
+- **Add a project**: `projects` in `src/content.mjs`, drawing in `shapes` (`src/pixels.mjs`), used both by the
+  page and by the chip.
 
 ## Everything ships twice
 

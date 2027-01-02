@@ -27,9 +27,12 @@ const studyArt = {
   ibex: field(35, 0, 7),
 };
 
+// what the chip draws when a study is pointed at
+const onChip = { quantum: 'fifteen', passwords: 'lock', certificates: 'paper', catalogues: 'photo', councils: 'hall', ibex: 'bot' };
+
 const studyRow = (s, lang, h) => {
   const d = s[lang];
-  return `<li><a class="study s-${s.id}" href="${d.href}">
+  return `<li><a class="study s-${s.id}" data-show="${onChip[s.id]}" href="${d.href}">
         <div class="art">${studyArt[s.id]}</div>
         <div><${h}>${esc(d.title)}</${h}><p class="note">${esc(d.note)}</p></div>
         <p class="stat">${s.stat[lang] ?? s.stat}</p>
@@ -38,7 +41,7 @@ const studyRow = (s, lang, h) => {
 
 const projectItem = (p, lang) => {
   const d = p[lang], tag = d.href ? 'a' : 'div';
-  return `<li><${tag} class="project p-${p.id}"${d.href ? ` href="${d.href}"` : ''}>
+  return `<li><${tag} class="project p-${p.id}" data-show="${p.id}"${d.href ? ` href="${d.href}"` : ''}>
         <div class="art">${art[p.id]}</div>
         <h3>${p.name[lang] ?? p.name}</h3><p class="note">${esc(d.note)}</p>
       </${tag}></li>`;
@@ -136,14 +139,14 @@ const home = (lang) => {
       ${studies.filter((s) => s.home).slice(0, 3).map((s) => studyRow(s, lang, 'h3')).join('\n      ')}
       </ul>
     </section>
-    <section id="projects" data-chip="projects">
+    <section id="projects" class="beside" data-chip="projects">
       <div class="head"><h2>${t.nav.projects}</h2></div>
-      <ul class="grid" data-chip="away">
+      <ul class="grid">
       ${projects.map((p) => projectItem(p, lang)).join('\n      ')}
-      <li><a class="project client" href="${t.work}"><div class="art">${art.windows}</div><h3>${t.client}</h3><p class="note">${t.clientNote}</p></a></li>
+      <li><a class="project client" data-show="windows" href="${t.work}"><div class="art">${art.windows}</div><h3>${t.client}</h3><p class="note">${t.clientNote}</p></a></li>
       </ul>
     </section>
-    <section class="brands">
+    <section class="brands beside" data-chip="brands">
       <h2>${t.brands}</h2>
       <ul>${brands.map(([name, file]) => `<li><img src="/logos/${file}.webp" alt="${name}" width="500" height="200" loading="lazy" /></li>`).join('')}</ul>
     </section>
