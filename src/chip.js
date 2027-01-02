@@ -1,7 +1,9 @@
 // The object that travels down the page: a microchip with Hache's cat in relief.
-// It sits on a fixed transparent canvas between the section backgrounds and the text.
-// Each element with data-chip="pose" says where the chip rests when that element reaches
+// Wide windows: a fixed transparent canvas between the section backgrounds and the text. Each element with data-chip="pose" says where the chip rests when that element reaches
 // the top of the window; between two of them the chip moves with the scroll.
+// Phones: no travelling. The canvas is placed inside a .slot (hero, projects, footer) and scrolls with the
+// page like a picture. In the hero and the footer it is always the cat; in the projects it is the screen of
+// a carousel, and draws the project the reader has swiped to.
 import {
   AmbientLight, BoxGeometry, BufferGeometry, Color, DirectionalLight, Group, InstancedMesh, Line, LineBasicMaterial, MeshBasicMaterial,
   Matrix4, Mesh, MeshStandardMaterial, PerspectiveCamera, QuadraticBezierCurve3, Scene, sRGBEncoding, Vector3, WebGLRenderer,
@@ -15,22 +17,13 @@ const TURN = Math.PI * 2;
 
 // x, y: place on screen. rx: tilt. ry: turn (whole turns leave the cat facing the reader). lit: nodes on.
 const WIDE = {
-  hero:     { x: 2.8,  y: -0.05, rx: 0.98, ry: -0.38, scale: 1.12, lit: 1 },
+  hero:     { x: 2.98, y: -0.05, rx: 0.98, ry: -0.38, scale: 1.04, lit: 1 },
   research: { x: 3.3,  y: -0.1,  rx: 1.08, ry: TURN - 0.3, scale: 0.78, lit: 3 },
   projects: { x: 3.3,  y: 0,     rx: 1.12, ry: TURN * 2 - 0.22, scale: 0.84, lit: 4 },
   brands:   { x: 3.3,  y: 0,     rx: 1.12, ry: TURN * 2 + 0.25, scale: 0.7, lit: 5 },
   about:    { x: 3.3,  y: -0.1,  rx: 1.02, ry: TURN * 3 - 0.35, scale: 0.78, lit: 5 },
   contact:  { x: 0,    y: 1,     rx: 1.02, ry: TURN * 4, scale: 0.98, lit: 6 },
 };
-const NARROW = {
-  hero:     { x: 0.1,  y: -1.55, rx: 1,    ry: -0.3, scale: 0.56, lit: 1 },
-  research: { x: 0.9,  y: 5.4,   rx: 1,    ry: 2, scale: 0.4, lit: 3 },
-  projects: { x: 0.9,  y: 5.4,   rx: 1,    ry: 2, scale: 0.001, lit: 4 },
-  brands:   { x: 0.9,  y: 5.4,   rx: 1,    ry: 2, scale: 0.001, lit: 4 },
-  about:    { x: 0,    y: -5.4,  rx: 1,    ry: TURN, scale: 0.001, lit: 5 }, // comes back from below, with the footer
-  contact:  { x: 0,    y: 0.95,  rx: 1,    ry: TURN * 2, scale: 0.62, lit: 6 },
-};
-
 // ---------- the screen: cubes that leave one drawing and land in another ----------
 const INK = { f: 0xdcdcd8, a: RED, m: 0x77797a, p: 0xff2e7e };
 const cells = (() => {
@@ -61,18 +54,20 @@ function pixelRelief() {
   let shown = null, since = 0, moving = false, blinkOn = null;
   const ease = (k) => (k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2);
 
-  function show(id, t, drop) {
-    if (id === shown) return;
+  // how: 'drop' falls from above, 'burst' jumps and lands on itself, 'cut' changes with no animation
+  function show(id, t, how) {
+    if (id === shown && how !== 'burst') return;
+    const drop = how === 'drop', cut = how === 'cut', burst = how === 'burst';
     shown = id; since = t; moving = true; blinkOn = null;
     const list = cells(id);
     cubes.forEach((c, i) => {
       // spread the new drawing over all the cubes, so they cross instead of sliding in rows
       const to = i < list.length ? list[(i * 7919) % list.length] : null;
       c.to = to ? { ...to } : { x: c.x, z: c.z, u: 0, ink: null };
-      if (drop) { c.x = c.to.x; c.z = c.to.z; c.u = c.to.u; if (to) c.color.copy(ink[to.ink]); }
+      if (drop || cut) { c.x = c.to.x; c.z = c.to.z; c.u = c.to.u; if (to) c.color.copy(ink[to.ink]); }
       c.from = { x: c.x, z: c.z, u: c.u, color: c.color.clone() };
-      c.wait = drop ? Math.hypot(c.to.x, c.to.z) * 0.5 + Math.random() * 0.25 : Math.random() * 0.28;
-      c.hop = drop ? 2.4 : 0.25 + Math.random() * 0.55;
+      c.wait = cut ? -9 : burst ? Math.random() * 0.12 : drop ? Math.hypot(c.to.x, c.to.z) * 0.5 + Math.random() * 0.25 : Math.random() * 0.28;
+      c.hop = drop ? 2.4 : burst ? 0.5 + Math.random() * 1.3 : 0.25 + Math.random() * 0.55;
     });
   }
 
@@ -87,7 +82,7 @@ function pixelRelief() {
         c.x = c.from.x + (c.to.x - c.from.x) * e;
         c.z = c.from.z + (c.to.z - c.from.z) * e;
         c.u = c.from.u + (c.to.u - c.from.u) * e;
-        c.y = c.hop > 2 ? (1 - e) * c.hop : Math.sin(Math.PI * e) * c.hop;
+        c.y = c.hop === 2.4 ? (1 - e) * c.hop : Math.sin(Math.PI * e) * c.hop;
         if (c.to.ink) c.color.copy(c.from.color).lerp(ink[c.to.ink], e);
         const side = c.u * 0.985 || 1e-5;
         m.makeScale(side, c.u ? 0.06 : 1e-5, side).setPosition(c.x, 0.145 + c.y, c.z);
@@ -151,68 +146,88 @@ export function start(canvas) {
   const grey = hex(0x8b8d89), red = hex(RED);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const stops = [...document.querySelectorAll('[data-chip]')];
-  let poses, tops, mx = 0, my = 0, sx = 0, sy = 0, now = null;
+  let tops, mx = 0, my = 0, sx = 0, sy = 0, now = null;
+
+  const slots = [...document.querySelectorAll('.slot')], deck = document.querySelector('.deck .slot'), rail = document.querySelector('.grid');
+  const seen = new Map();
+  let phone = false, slot = null, wantShown = 'cat';
+  document.documentElement.classList.add('chip-on'); // turns the projects into a carousel on phones
 
   function resize() {
-    const w = innerWidth, h = innerHeight;
+    phone = innerWidth < 900 && slots.length > 0;
+    if (phone) { if (!slot) slot = slots[0]; if (canvas.parentNode !== slot) slot.append(canvas); }
+    else if (canvas.parentNode !== document.body) { document.body.prepend(canvas); wantShown = 'cat'; now = null; }
+    const w = phone ? slot.clientWidth : innerWidth, h = phone ? slot.clientHeight : innerHeight;
     camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h, false);
-    poses = w >= 900 ? WIDE : NARROW;
     // wide poses are drawn for 16:10; on narrower windows they close in towards the centre
-    g.userData.squeeze = w >= 900 ? Math.min(1, w / h / 1.6) : 1;
-    if (w < 900) poses = fit(poses, h);
+    g.userData.squeeze = phone ? 1 : Math.min(1, w / h / 1.6);
     tops = stops.map((el) => el.getBoundingClientRect().top + scrollY);
   }
 
-  // On phones the chip goes in the gap the text leaves, whatever the height of the browser bars:
-  // under the hero text, and above the email at the end of the page.
-  function fit(base, h) {
-    const unit = (2 * camera.position.z * Math.tan(Math.PI / 8)) / h; // world units per pixel
-    const into = (pose, top, bottom) => {
-      const room = (bottom - top) * unit, wide = innerWidth * unit;
-      return { ...pose, y: (h / 2 - (top + bottom) / 2) * unit, scale: Math.max(0.2, Math.min(pose.scale + 0.1, room / 5.3, wide / 5.3)) };
-    };
-    const out = { ...base }, line = document.querySelector('.hero p'), mail = document.querySelector('.mail');
-    if (line) out.hero = into(base.hero, line.getBoundingClientRect().bottom + scrollY + 6, h - 6);
-    if (mail) out.contact = into(base.contact, 20, mail.getBoundingClientRect().top + scrollY - (document.documentElement.scrollHeight - h) - 16);
-    return out;
+  // The slot with more of itself on screen gets the chip.
+  const watch = new IntersectionObserver((list) => {
+    list.forEach((e) => seen.set(e.target, e.intersectionRatio));
+    if (!phone) return;
+    const best = slots.reduce((x, y) => ((seen.get(y) || 0) > (seen.get(x) || 0) ? y : x));
+    if (best === slot || !seen.get(best)) return;
+    slot = best; resize(); now = null;
+    wantShown = slot === deck ? current() : 'cat';
+    relief.show(wantShown, performance.now() / 1000, 'cut');
+  }, { threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] });
+  slots.forEach((el) => watch.observe(el));
+
+  // The carousel: the project in the middle is the one on the chip.
+  const cards = rail ? [...rail.children] : [], dots = [...document.querySelectorAll('.dots i')];
+  const place = () => (cards.length > 1 ? rail.scrollLeft / (cards[1].offsetLeft - cards[0].offsetLeft) : 0);
+  const current = () => cards[Math.max(0, Math.min(cards.length - 1, Math.round(place())))].firstElementChild.dataset.show;
+  const mark = () => {
+    const at = Math.round(place());
+    cards.forEach((c, i) => c.classList.toggle('on', i === at)); dots.forEach((d, i) => d.classList.toggle('on', i === at));
+    if (phone && slot === deck) wantShown = current();
+  };
+  if (rail) { rail.addEventListener('scroll', mark, { passive: true }); mark(); }
+
+  function still() { // the pose on phones: centred in its slot, turning a little with the swipe
+    const wide = (6.63 * slot.clientWidth) / slot.clientHeight, swipe = slot === deck ? place() - Math.round(place()) : 0;
+    return { x: 0, y: 0, rx: 1.04, ry: -0.16 - swipe * 0.9, scale: Math.min(1.22, wide / 5.3), lit: slot.parentNode.matches('.hero') ? 1 : slot === deck ? 4 : 6 };
   }
 
   function target() {
+    if (phone) return still();
     const h = innerHeight, end = document.documentElement.scrollHeight - h;
-    let p = { ...poses[stops[0].dataset.chip] };
+    let p = { ...WIDE[stops[0].dataset.chip] };
     for (let i = 1; i < stops.length; i++) {
       // from the moment the element enters until it reaches the top (or the page ends)
       const from = tops[i] - h, to = Math.min(tops[i], end), k = Math.max(0, Math.min(1, (scrollY - from) / Math.max(1, to - from)));
       if (k === 0) break;
-      const e = k * k * (3 - 2 * k), b = poses[stops[i].dataset.chip];
+      const e = k * k * (3 - 2 * k), b = WIDE[stops[i].dataset.chip];
       for (const key in p) p[key] += (b[key] - p[key]) * e;
     }
     return p;
   }
 
   // What the chip draws: whatever the reader points at, and the cat the rest of the time.
-  let wantShown = 'cat', started = false, timer, pick = 0, spin = 0, spinV = 0, kick = 0, held = null, idle = 0;
+  let started = false, clock = 0, timer, spin = 0, spinV = 0, kick = 0, held = null;
   const ask = (id, after) => { clearTimeout(timer); timer = setTimeout(() => { wantShown = id; }, after); };
   document.querySelectorAll('[data-show]').forEach((el) => {
-    const on = () => { idle = performance.now(); ask(el.dataset.show, 60); }, out = () => ask('cat', 450);
-    el.addEventListener('pointerenter', on); el.addEventListener('focus', on);
-    el.addEventListener('pointerleave', out); el.addEventListener('blur', out);
+    const on = () => { if (!phone) ask(el.dataset.show, 60); }, out = () => { if (!phone) ask('cat', 450); };
+    el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') on(); });
+    el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') out(); });
+    el.addEventListener('focus', () => { if (el.matches(':focus-visible')) on(); }); el.addEventListener('blur', out);
   });
 
-  // Touch it: a tap changes the drawing, a mouse drag spins it.
-  const CYCLE = ['yogurt', 'server', 'bike', 'deck', 'phone', 'radio', 'card', 'cat'];
+  // Touch it: a tap throws the cubes in the air and they fall back in place, a mouse drag spins it.
   const spot = new Vector3();
   const hits = (e) => {
-    if (canvas.style.visibility === 'hidden' || e.target.closest?.('a, button, .project')) return false;
+    if (e.target.closest?.('a, button, .project')) return false;
+    const box = canvas.getBoundingClientRect(), px = box.height / (2 * camera.position.z * Math.tan(Math.PI / 8));
     spot.copy(g.position).project(camera);
-    const px = innerHeight / (2 * camera.position.z * Math.tan(Math.PI / 8));
-    return Math.hypot(((spot.x + 1) * innerWidth) / 2 - e.clientX, ((1 - spot.y) * innerHeight) / 2 - e.clientY) < 1.45 * g.scale.x * px;
+    return Math.hypot(box.left + ((spot.x + 1) * box.width) / 2 - e.clientX, box.top + ((1 - spot.y) * box.height) / 2 - e.clientY) < 1.45 * g.scale.x * px;
   };
   // pointer events and not click: iPhones send no click on things that are not links
   let touch = null;
   addEventListener('pointerdown', (e) => {
-    idle = performance.now();
-    touch = e.isPrimary && e.button === 0 && hits(e) ? { x: e.clientX, y: e.clientY, at: idle } : null;
+    touch = e.isPrimary && e.button === 0 && hits(e) ? { x: e.clientX, y: e.clientY, at: performance.now() } : null;
     held = touch && e.pointerType === 'mouse' ? { x: e.clientX } : null;
   });
   addEventListener('mousedown', (e) => { if (held) e.preventDefault(); }); // no text selection while it spins
@@ -221,16 +236,8 @@ export function start(canvas) {
     const tap = touch && Math.hypot(e.clientX - touch.x, e.clientY - touch.y) < 9 && performance.now() - touch.at < 450;
     touch = held = null;
     if (!tap) return;
-    clearTimeout(timer);
-    wantShown = CYCLE[pick++ % CYCLE.length]; kick = 1;
+    relief.show(relief.shown, clock, 'burst'); kick = 1;
   });
-  // Left alone at the top or the bottom of the page, it shows a project now and then.
-  if (!calm) setInterval(() => {
-    const ends = scrollY < innerHeight * 0.5 || scrollY > document.documentElement.scrollHeight - innerHeight * 1.5;
-    if (document.hidden || !ends || performance.now() - idle < 6000 || wantShown !== 'cat') return;
-    wantShown = CYCLE[pick++ % (CYCLE.length - 1)];
-    ask('cat', 2600);
-  }, 6500);
   addEventListener('pointermove', (e) => {
     if (held) { const d = e.clientX - held.x; held.x = e.clientX; spin += d * 0.011; spinV = d * 0.011; }
     else if (e.pointerType === 'mouse') document.documentElement.classList.toggle('on-chip', hits(e));
@@ -238,12 +245,11 @@ export function start(canvas) {
 
   function frame(ms) {
     const t = ms / 1000, want = target();
-    if (!started) { relief.show('cat', t, true); started = true; }
+    clock = t;
+    if (!started) { relief.show('cat', t, 'drop'); started = true; }
     if (!now || calm) now = want; else for (const k in want) now[k] += (want[k] - now[k]) * 0.11;
     sx += (mx - sx) * 0.06; sy += (my - sy) * 0.06;
-    const gone = now.y > 5 || now.scale < 0.01;
-    canvas.style.visibility = gone ? 'hidden' : '';
-    if (gone) return;
+    if (phone && !seen.get(slot)) return; // off screen: nothing to draw
     if (wantShown !== relief.shown) relief.show(wantShown, t);
     relief.tick(t, calm);
     if (!held) { // let go: it keeps turning, then settles facing the reader

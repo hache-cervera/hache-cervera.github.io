@@ -17,6 +17,8 @@ main:focus { outline: none; }
 
 .on-chip { cursor: grab; }
 .on-chip:active { cursor: grabbing; user-select: none; }
+.slot { display: none; }
+.dots { display: none; }
 .chip { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
 header, main, footer > * { position: relative; z-index: 2; }
 
@@ -110,10 +112,32 @@ footer p span { margin-left: auto; }
   .brands { min-height: 0; }
   .grid { grid-template-columns: repeat(3, 1fr); }
 }
+/* phones and small tablets: the chip lives in the page, and the projects are a carousel under it */
+@media (max-width: 899px) {
+  .slot { display: block; position: relative; margin: 0 calc(var(--pad) * -1); pointer-events: none; }
+  .slot .chip { position: absolute; z-index: 0; }
+  .hero .slot { flex: 1; min-height: 280px; max-height: 520px; margin-top: 8px; }
+  footer .slot { flex: 1; min-height: 300px; max-height: 520px; }
+  html:not(.chip-on) .slot { display: none; }
+  .chip-on .deck { position: relative; margin: 0 calc(var(--pad) * -1); }
+  .chip-on .deck .slot { position: absolute; inset: 0 0 auto; height: 300px; margin: 0; }
+  .chip-on .grid { display: flex; gap: 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0 max(18vw, calc(50vw - 170px)); }
+  .chip-on .grid::-webkit-scrollbar { display: none; }
+  .chip-on .grid li { flex: 0 0 min(64vw, 340px); scroll-snap-align: center; scroll-snap-stop: always; }
+  .chip-on .project { padding: 314px 6px 8px; text-align: center; min-height: 418px; opacity: .22; transition: opacity .25s ease; }
+  .chip-on .on .project { opacity: 1; }
+  .chip-on .project .art { display: none; }
+  .chip-on .project h3 { display: inline-block; font-size: 1.75rem; letter-spacing: -.03em; padding-bottom: 3px; }
+  .chip-on a.project h3 { border-bottom: 2px solid var(--red); }
+  .chip-on .project .note { font-size: 1rem; margin-top: 10px; }
+  .chip-on .dots { display: flex; justify-content: center; gap: 8px; }
+  .dots i { width: 8px; height: 8px; background: var(--fg); opacity: .18; transition: opacity .2s ease; }
+  .dots i.on { background: var(--red); opacity: 1; }
+}
 @media (max-width: 699px) {
   header { flex-wrap: wrap; padding-top: 12px; padding-bottom: 8px; }
   nav { order: 3; width: 100%; justify-content: space-between; }
-  .hero { justify-content: flex-start; padding-top: 5vh; min-height: calc(100svh - 120px); }
+  .hero { justify-content: flex-start; padding-bottom: 0; padding-top: 5vh; min-height: calc(100svh - 120px); }
   .hero h1 { font-size: min(7.15vw, 3.2rem); line-height: 1.1; }
   .hero p { margin-top: 18px; font-size: 1rem; }
   .study { grid-template-columns: 64px 1fr; gap: 6px 20px; align-items: start; }

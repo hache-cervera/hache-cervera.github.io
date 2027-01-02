@@ -26,9 +26,11 @@ already sent link to them, but no page does.
   full poster-style colour blocks too much for the site; those stay on LinkedIn.
 - **The chip** (`src/chip.js`, bundled with esbuild into `dist/chip.js`) is the one moving object.
   `data-chip` on a section names its resting pose. Text goes on the left and leaves it room; check that
-  it does not cover copy at 900, 1100 and 1440 wide. Under 900 px it only shows in the hero and the footer.
-  It is also a screen: `data-show` on a link names the drawing of `shapes` its cubes form on hover or focus.
-  A tap changes the drawing, a mouse drag spins it.
+  it does not cover copy at 900, 1100 and 1440 wide. It is also a screen: `data-show` on a link names the drawing of `shapes` its cubes form on hover or focus.
+  A tap throws the cubes up, a mouse drag spins it.
+  Under 900 px it does not travel: the canvas sits in a `.slot` (hero, projects, footer) and scrolls with the page.
+  Hero and footer always show the cat; the projects are a swipe carousel and the chip draws the one in the middle.
+  A drawing must never change without the reader seeing why.
 - **Add a study**: first in `studies` in `src/content.mjs`, with its drawing in `studyArt`
   (`scripts/build.mjs`). `home: true` shows it on the home (three at most). Then `sitemap.xml`.
 - **Add a project**: `projects` in `src/content.mjs`, drawing in `shapes` (`src/pixels.mjs`), used both by the

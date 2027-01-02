@@ -103,6 +103,7 @@ function page({ lang, path, title, desc, main, jsonld, isHome, extraScript = '' 
 ${main}
   </main>
   <footer data-chip="contact">
+    <div class="slot"></div>
     <a class="mail" href="mailto:hi.hache.cervera@gmail.com">hi.hache.cervera<wbr />@gmail.com</a>
     <p>
       <a href="https://www.linkedin.com/in/hache-cervera">LinkedIn</a>
@@ -132,6 +133,7 @@ const home = (lang) => {
     main: `    <section class="hero" data-chip="hero">
       <h1>${t.h1.map((l) => `<span>${l}</span>`).join(' ')}</h1>
       <p>${t.field}</p>
+      <div class="slot"></div>
     </section>
     <section id="research" class="beside" data-chip="research">
       <div class="head"><h2>${t.nav.research}</h2><a href="${t.research}">${t.all}</a></div>
@@ -141,10 +143,12 @@ const home = (lang) => {
     </section>
     <section id="projects" class="beside" data-chip="projects">
       <div class="head"><h2>${t.nav.projects}</h2></div>
+      <div class="deck"><div class="slot"></div>
       <ul class="grid">
       ${projects.map((p) => projectItem(p, lang)).join('\n      ')}
       <li><a class="project client" data-show="windows" href="${t.work}"><div class="art">${art.windows}</div><h3>${t.client}</h3><p class="note">${t.clientNote}</p></a></li>
       </ul>
+      <p class="dots" aria-hidden="true">${'<i></i>'.repeat(projects.length + 1)}</p></div>
     </section>
     <section class="brands beside" data-chip="brands">
       <h2>${t.brands}</h2>
