@@ -25,16 +25,16 @@ export const translations = {
       ],
     },
     research: {
-      label: '/ 01 · Research',
+      label: '/ 01 / Research',
       h2: 'Questions I wanted answered',
       intro: 'Each study explains how it was done, what it cannot prove, and links its data.',
       all: 'All research',
       allHref: 'research/',
       cta: 'Read the research',
       featured: {
-        kicker: 'December 2026 · Post-quantum cryptography',
+        kicker: 'December 2026 / Post-quantum cryptography',
         title: 'Is it quantum safe? I attacked a Pokémon card with a quantum computer',
-        text: "Card 15/98 against a real IBM quantum computer running Shor's algorithm. What a quantum computer breaks today, and five questions to tell whether \"quantum safe\" is smoke.",
+        text: "Card 15/98 against an IBM quantum computer running Shor's algorithm. What a quantum computer breaks today, and five questions to tell whether \"quantum safe\" is smoke.",
         alt: 'Terminal with the result of the attack, 15 = 3 x 5, and the Deerling card held up to the screen',
         href: 'research/is-it-quantum-safe/',
       },
@@ -47,7 +47,7 @@ export const translations = {
       ],
     },
     projects: {
-      label: '/ 02 · Projects',
+      label: '/ 02 / Projects',
       h2: 'Things I build to understand them',
       intro: 'Some are finished and some are half built. The label on each one says which.',
       featured: {
@@ -72,12 +72,12 @@ export const translations = {
       workHref: 'work/',
     },
     about: {
-      label: '/ 03 · About',
+      label: '/ 03 / About',
       h2a: "I'm Hache.",
       h2b: 'I started in design',
       h2c: 'and stayed for the servers.',
-      p1: 'Graphic design and marketing came first. Then I got hooked on how sites work underneath: hosting, DNS, server config, migrations. I liked that more than the pixels, so I kept going down instead of back up.',
-      p2: 'I learn by taking things apart. If I have a question and can measure it, it ends up as a study. If it can be soldered or installed, it ends up in my living room.',
+      p1: 'Graphic design and marketing came first. Then I got hooked on how sites work underneath: hosting, DNS, server config, migrations. I liked that more than the pixels, so I kept going down.',
+      p2: 'I learn by taking things apart. When I have a question I can measure, I run a study and publish it here with its data.',
       pathLabel: 'Where I come from',
       path: [
         { when: '2024 to 2026', what: 'Web platform, operations and WordPress at Neurona Digital', detail: 'More than 15 websites: hosting, DNS, migrations, backups and performance. Cofidis, Benimar and APM Terminals were among the clients.' },
@@ -91,12 +91,12 @@ export const translations = {
     },
     reveal: {
       h2: 'Everything connects.',
-      tail: 'What I learn on one project gets used in the next.',
+      tail: 'The certificates study became yogurTLS, and devilfruittcg runs on my own server.',
       caption1: 'Live render: this chip runs in your browser.',
-      caption2: 'No video, just code.',
+      caption2: 'It has around 7,000 triangles.',
     },
     contact: {
-      label: '/ 04 · Contact',
+      label: '/ 04 / Contact',
       h2: 'Write to me.',
       p: 'To talk about a study, a project or a question of your own.',
     },
@@ -128,14 +128,14 @@ export const translations = {
       ],
     },
     research: {
-      label: '/ 01 · Investigaciones',
+      label: '/ 01 / Investigaciones',
       h2: 'Preguntas que quería resolver',
       intro: 'Cada estudio cuenta cómo está hecho, qué no puede demostrar y enlaza sus datos.',
       all: 'Todas las investigaciones',
       allHref: 'research/es/',
       cta: 'Leer la investigación',
       featured: {
-        kicker: 'Diciembre 2026 · Criptografía poscuántica',
+        kicker: 'Diciembre 2026 / Criptografía poscuántica',
         title: '¿Es quantum safe? Ataqué una carta Pokémon con un ordenador cuántico',
         text: 'La carta 15/98 contra un ordenador cuántico de IBM con el algoritmo de Shor. Qué rompe hoy un cuántico y cinco preguntas para saber si algo "quantum safe" es humo.',
         alt: 'Terminal con el resultado del ataque, 15 = 3 x 5, y la carta de Deerling delante de la pantalla',
@@ -150,7 +150,7 @@ export const translations = {
       ],
     },
     projects: {
-      label: '/ 02 · Proyectos',
+      label: '/ 02 / Proyectos',
       h2: 'Cosas que monto para entenderlas',
       intro: 'Unos están terminados y otros a medias. La etiqueta de cada uno lo dice.',
       featured: {
@@ -175,12 +175,12 @@ export const translations = {
       workHref: 'work/es/',
     },
     about: {
-      label: '/ 03 · Sobre mí',
+      label: '/ 03 / Sobre mí',
       h2a: 'Soy Hache.',
       h2b: 'Empecé en el diseño',
       h2c: 'y me quedé en los servidores.',
-      p1: 'Primero fueron el diseño gráfico y el marketing. Luego me enganché a entender cómo funcionan las webs por dentro: hosting, DNS, configuración de servidor, migraciones. Me gustó más que los píxeles, así que seguí bajando capas en vez de volver a subir.',
-      p2: 'Aprendo desmontando cosas. Si tengo una duda y se puede medir, acaba en un estudio. Si se puede soldar o instalar, acaba en mi salón.',
+      p1: 'Primero fueron el diseño gráfico y el marketing. Luego me enganché a entender cómo funcionan las webs por dentro: hosting, DNS, configuración de servidor, migraciones. Me gustó más que los píxeles, así que seguí bajando capas.',
+      p2: 'Aprendo desmontando cosas. Cuando tengo una duda que puedo medir, hago un estudio y lo publico aquí con sus datos.',
       pathLabel: 'De dónde vengo',
       path: [
         { when: '2024 a 2026', what: 'Plataforma web, operativa y WordPress en Neurona Digital', detail: 'Más de 15 webs: hosting, DNS, migraciones, backups y rendimiento. Entre los clientes, Cofidis, Benimar y APM Terminals.' },
@@ -194,12 +194,12 @@ export const translations = {
     },
     reveal: {
       h2: 'Todo conecta.',
-      tail: 'Lo que aprendo en un proyecto lo uso en el siguiente.',
+      tail: 'El estudio de certificados acabó en yogurTLS y devilfruittcg vive en mi propio servidor.',
       caption1: 'Render en vivo: este chip se ejecuta en tu navegador.',
-      caption2: 'Sin vídeo, solo código.',
+      caption2: 'Tiene unos 7.000 triángulos.',
     },
     contact: {
-      label: '/ 04 · Contacto',
+      label: '/ 04 / Contacto',
       h2: 'Escríbeme.',
       p: 'Para hablar de un estudio, de un proyecto o de una duda tuya.',
     },

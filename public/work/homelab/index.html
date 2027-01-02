@@ -688,7 +688,7 @@
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M3 12.5V4a1 1 0 0 1 1-1h8.5L21 11.5 12.5 20 3 12.5Z" /><circle cx="7.5" cy="7.5" r="1.3" />
             </svg>
-            <h3>Container names, not IPs</h3>
+            <h3>Routes by container name</h3>
             <p>Every proxy and tunnel route points at a container name. Container IPs change the moment you recreate something; names do not. Two of the nine incidents were exactly this.</p>
           </article>
           <article class="hl-item">
@@ -721,7 +721,7 @@
       <span class="glow" style="top: 40px; left: -280px;" aria-hidden="true"></span>
       <div class="wrap">
         <p class="section-label">/ 01 &middot; Access</p>
-        <h2>Two doors instead of one hole</h2>
+        <h2>Two separate ways in</h2>
         <p class="section-intro">
           The obvious way to reach a home server from outside is to forward ports on the router.
           I did not, for three reasons: the fibre line may be behind CGNAT, so it might not even
@@ -785,8 +785,7 @@
         <h2>Nine things that broke</h2>
         <p class="section-intro">
           This is the part I would want to read about someone else. Anyone can follow a tutorial
-          until it works. What is worth showing is what happened when it did not, and whether the
-          cause was actually understood or just worked around.
+          until it works. What is worth showing is what happened when it did not, and whether the cause was understood or just worked around.
         </p>
         <div class="tbl" tabindex="0" role="region" aria-label="Table">
           <table>
@@ -799,7 +798,7 @@
             <tr><td><strong>Certificate request failed</strong></td><td>The Cloudflare proxy blocks the Let's Encrypt HTTP challenge.</td><td>With the orange cloud on, always use the DNS challenge, with a scoped API token.</td></tr>
             <tr><td><strong>Database connection error</strong></td><td>A placeholder password was left in the compose file, and MySQL had already stored the first one it booted with.</td><td>Changing the password in compose does not change it in the volume. Recreate the volume, and only while it is safe to.</td></tr>
             <tr><td><strong>Admin panel vanished</strong></td><td>The DNS filter switches its internal port once its setup wizard finishes.</td><td>A panel that disappears exactly when setup ends usually moved port. Read the logs before re-creating anything.</td></tr>
-            <tr><td><strong>Host validation failed</strong></td><td>The dashboard now requires its allowed hosts to be declared explicitly.</td><td>A host or origin error on first access is a security check, not a bug. Declare the addresses you actually use.</td></tr>
+            <tr><td><strong>Host validation failed</strong></td><td>The dashboard now requires its allowed hosts to be declared explicitly.</td><td>A host or origin error on first access is a security check, not a bug. Declare the addresses you use.</td></tr>
             <tr><td><strong>Database file unopenable</strong></td><td>A bind-mounted folder was created by root, so the container could not write to it.</td><td>A container that cannot write to its volume is almost always a permissions problem on the host folder.</td></tr>
             </tbody>
           </table>
@@ -819,9 +818,9 @@
             <tbody>
             <tr><td><strong>The layer under the CMS</strong></td><td>Operating system, disks and fstab, Docker networking, reverse proxy, TLS, DNS and remote access. Not a managed panel pretending to be infrastructure.</td></tr>
             <tr><td><strong>Security by architecture</strong></td><td>No forwarded ports, public and private traffic on separate paths, admin panels never published, database never exposed.</td></tr>
-            <tr><td><strong>Diagnosis, not workarounds</strong></td><td>Nine incidents with the cause identified in each. The 502s were Docker networking, the redirect loop was an SSL mode, the write failure was host permissions.</td></tr>
+            <tr><td><strong>Diagnosis down to the cause</strong></td><td>Nine incidents with the cause identified in each. The 502s were Docker networking, the redirect loop was an SSL mode, the write failure was host permissions.</td></tr>
             <tr><td><strong>It is documented</strong></td><td>A runbook on the machine and a linked vault of notes, which is why this page could be written from records rather than memory.</td></tr>
-            <tr><td><strong>It is real</strong></td><td>devilfruittcg.com is served from it, in public, with its own case study.</td></tr>
+            <tr><td><strong>It is in use</strong></td><td>devilfruittcg.com is served from it, in public, with its own case study.</td></tr>
             </tbody>
           </table>
         </div>

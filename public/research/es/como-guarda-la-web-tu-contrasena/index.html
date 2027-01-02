@@ -927,10 +927,10 @@
       <div class="wrap">
         <p class="section-label">/ 07 · La configuración</p>
         <h2>Manda la configuración del algoritmo</h2>
-        <div class="quote"><p><strong>Decir «esta web usa bcrypt» o «usa MD5» no basta.</strong> Lo que fija el precio de cada intento son los parámetros con los que se usa: el coste, la memoria, las pasadas, la sal.</p></div>
+        <div class="quote"><p><strong>Decir "esta web usa bcrypt" o "usa MD5" no basta.</strong> Lo que fija el precio de cada intento son los parámetros con los que se usa: el coste, la memoria, las pasadas, la sal.</p></div>
         <h3 class="sub">Argon2id, más moderno, aguantó menos que bcrypt</h3>
         <p class="prose">Con los parámetros del test, <strong>bcrypt aguantó unas 8 veces más</strong>: 317 intentos por segundo, frente a 2.478 de Argon2id. <strong>Argon2id iba en el mínimo que recomienda OWASP</strong> (46 MiB y una pasada, la primera opción de su lista). <strong>bcrypt iba por encima del suyo</strong>: coste 12, cuando el mínimo es 10. Argon2id con más memoria o más pasadas sería más lento de atacar, y bcrypt con coste 10, unas 4 veces más rápido (cálculo: cada punto de coste duplica el trabajo). Subir los parámetros tiene un precio: el servidor tarda más en cada inicio de sesión.</p>
-        <h3 class="sub">No todo «MD5» es el MD5 del test</h3>
+        <h3 class="sub">Hay cosas llamadas MD5 que no son el MD5 del test</h3>
         <p class="prose">WordPress usó hasta la versión 6.7 un sistema llamado phpass. Por dentro es MD5, pero <strong>con sal y repetido 8.192 veces.</strong> La etiqueta es la misma, pero deja unas 8.000 veces menos intentos por segundo. Aun así es miles de veces más rápido de atacar que bcrypt con coste 12.</p>
         <div class="figs three"><div><b>11.350 M</b><span>intentos por segundo: MD5 del test, sin sal (medido)</span></div><div><b>≈ 1,4 M</b><span>intentos por segundo: phpass de WordPress hasta la 6.7 (cálculo, no medido)</span></div><div><b>317</b><span>intentos por segundo: bcrypt con coste 12 (medido)</span></div></div>
         <p class="note"><strong>Un límite de bcrypt:</strong> solo usa los primeros 72 bytes de la contraseña. La de 68 caracteres del test cabe por poco. Por eso WordPress 6.8 resume antes la contraseña con SHA-384 y pasa ese resumen a bcrypt.</p>
@@ -965,7 +965,7 @@
           <li><strong>La llave de cada caja sale de la contraseña maestra</strong> con PBKDF2, que va repitiendo un hash rápido de la familia SHA. Las repeticiones, que LastPass llama iteraciones, hacen de coste.</li>
           <li><strong>El valor por defecto subió, pero las cuentas antiguas no se actualizaron solas.</strong> Había cuentas en 5.000, en 500 e incluso en 1.</li>
           <li><strong>Las direcciones de las webs guardadas iban sin cifrar.</strong> Las contraseñas y notas, sí. El atacante podía ver a qué sitios pertenecía cada entrada y elegir qué cajas atacar primero.</li>
-          <li><strong>LastPass habló de «millones de años»</strong> para romper una maestra. El analista Wladimir Palant respondió que eso confunde la fuerza bruta pura con una contraseña que elige una persona: con una sola tarjeta gráfica, una maestra de 40 bits de entropía caería en unos dos meses, según sus cálculos.</li>
+          <li><strong>LastPass habló de "millones de años"</strong> para romper una maestra. El analista Wladimir Palant respondió que eso confunde la fuerza bruta pura con una contraseña que elige una persona: con una sola tarjeta gráfica, una maestra de 40 bits de entropía caería en unos dos meses, según sus cálculos.</li>
         </ul>
         <h3 class="sub">Las iteraciones por defecto de LastPass</h3>
         <ol class="tl five"><li class="tl-step"><b>Al principio</b><p><strong>1</strong> iteración</p></li><li class="tl-step"><b>Junio 2012</b><p><strong>500</strong></p></li><li class="tl-step"><b>Febrero 2013</b><p><strong>5.000</strong></p></li><li class="tl-step"><b>Febrero 2018</b><p><strong>100.100</strong>sin migrar las cuentas viejas</p></li><li class="tl-step now"><b>OWASP, 2022</b><p><strong>310.000</strong> recomendadas</p></li></ol>

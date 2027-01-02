@@ -688,7 +688,7 @@
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M3 12.5V4a1 1 0 0 1 1-1h8.5L21 11.5 12.5 20 3 12.5Z" /><circle cx="7.5" cy="7.5" r="1.3" />
             </svg>
-            <h3>Nombres de contenedor, no IPs</h3>
+            <h3>Rutas por nombre de contenedor</h3>
             <p>Cada ruta del proxy y del t&uacute;nel apunta a un nombre de contenedor. Las IPs cambian en cuanto recreas algo; los nombres no. Dos de las nueve incidencias fueron exactamente esto.</p>
           </article>
           <article class="hl-item">
@@ -721,7 +721,7 @@
       <span class="glow" style="top: 40px; left: -280px;" aria-hidden="true"></span>
       <div class="wrap">
         <p class="section-label">/ 01 &middot; Acceso</p>
-        <h2>Dos puertas en vez de un agujero</h2>
+        <h2>Dos vías de acceso separadas</h2>
         <p class="section-intro">
           Lo obvio para llegar a un servidor de casa desde fuera es abrir puertos en el router. No
           lo hice, por tres razones: la l&iacute;nea puede estar detr&aacute;s de CGNAT, con lo
@@ -786,9 +786,8 @@
         <h2>Nueve cosas que se rompieron</h2>
         <p class="section-intro">
           Esta es la parte que yo querr&iacute;a leer de otra persona. Seguir un tutorial hasta que
-          funciona lo hace cualquiera. Lo que merece la pena ense&ntilde;ar es qu&eacute;
-          pas&oacute; cuando no funcion&oacute;, y si la causa se entendi&oacute; de verdad o solo
-          se esquiv&oacute;.
+          funciona lo hace cualquiera. Lo que enseño aquí es qu&eacute;
+          pas&oacute; cuando no funcion&oacute;, y si la causa se entendió o solo se esquivó.
         </p>
         <div class="tbl" tabindex="0" role="region" aria-label="Tabla">
           <table>
@@ -801,7 +800,7 @@
             <tr><td><strong>Fallaba la petici&oacute;n de certificado</strong></td><td>El proxy de Cloudflare bloquea la verificaci&oacute;n HTTP de Let's Encrypt.</td><td>Con la nube naranja activa, siempre DNS challenge, con un token de API acotado.</td></tr>
             <tr><td><strong>Error de conexi&oacute;n a la base de datos</strong></td><td>Qued&oacute; un valor de relleno como contrase&ntilde;a en el compose, y MySQL ya hab&iacute;a guardado la primera con la que arranc&oacute;.</td><td>Cambiar la contrase&ntilde;a en el compose no la cambia en el volumen. Hay que recrear el volumen, y solo cuando es seguro hacerlo.</td></tr>
             <tr><td><strong>Desapareci&oacute; el panel de administraci&oacute;n</strong></td><td>El filtro de DNS cambia su puerto interno en cuanto termina su asistente inicial.</td><td>Un panel que desaparece justo al acabar la configuraci&oacute;n normalmente ha cambiado de puerto. Mira los logs antes de recrear nada.</td></tr>
-            <tr><td><strong>Host validation failed</strong></td><td>El dashboard exige ahora declarar expl&iacute;citamente los hosts permitidos.</td><td>Un error de host u origen en el primer acceso es una comprobaci&oacute;n de seguridad, no un fallo. Declara las direcciones que usas de verdad.</td></tr>
+            <tr><td><strong>Host validation failed</strong></td><td>El dashboard exige ahora declarar expl&iacute;citamente los hosts permitidos.</td><td>Un error de host u origen en el primer acceso es una comprobaci&oacute;n de seguridad, no un fallo. Declara las direcciones que usas.</td></tr>
             <tr><td><strong>No se pod&iacute;a abrir el fichero de base de datos</strong></td><td>Una carpeta montada la cre&oacute; root, as&iacute; que el contenedor no pod&iacute;a escribir en ella.</td><td>Un contenedor que no puede escribir en su volumen casi siempre es un problema de permisos en la carpeta del host.</td></tr>
             </tbody>
           </table>
@@ -821,9 +820,9 @@
             <tbody>
             <tr><td><strong>La capa de debajo del CMS</strong></td><td>Sistema operativo, discos y fstab, red de Docker, proxy inverso, TLS, DNS y acceso remoto. No un panel gestionado haciendo de infraestructura.</td></tr>
             <tr><td><strong>Seguridad por arquitectura</strong></td><td>Sin puertos abiertos, tr&aacute;fico p&uacute;blico y privado por v&iacute;as distintas, paneles nunca publicados y base de datos nunca expuesta.</td></tr>
-            <tr><td><strong>Diagn&oacute;stico, no parches</strong></td><td>Nueve incidencias con la causa identificada en cada una. Los 502 eran red de Docker, el bucle de redirecciones era un modo de SSL, el fallo de escritura eran permisos del host.</td></tr>
+            <tr><td><strong>Diagnóstico hasta la causa</strong></td><td>Nueve incidencias con la causa identificada en cada una. Los 502 eran red de Docker, el bucle de redirecciones era un modo de SSL, el fallo de escritura eran permisos del host.</td></tr>
             <tr><td><strong>Est&aacute; documentado</strong></td><td>Un runbook en la m&aacute;quina y un vault de notas enlazadas, que es la raz&oacute;n de que esta p&aacute;gina se haya podido escribir desde registros y no desde la memoria.</td></tr>
-            <tr><td><strong>Es real</strong></td><td>devilfruittcg.com se sirve desde ah&iacute;, en p&uacute;blico, y tiene su propio caso.</td></tr>
+            <tr><td><strong>Est&aacute; en uso</strong></td><td>devilfruittcg.com se sirve desde ah&iacute;, en p&uacute;blico, y tiene su propio caso.</td></tr>
             </tbody>
           </table>
         </div>
