@@ -30,13 +30,13 @@
   var css =
     '.hc-consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:34rem;margin-left:auto;' +
     'display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:16px 18px;background:#0a0a0a;color:#f2f2f2;' +
-    'border:1px solid #2a2a2a;font:500 0.875rem/1.45 Inter,system-ui,sans-serif}' +
+    'border:1px solid #2a2a2a;font:500 0.875rem/1.45 Archivo,system-ui,sans-serif}' +
     '.hc-consent p{margin:0;flex:1 1 16rem}' +
     '.hc-consent div{display:flex;gap:8px}' +
     '.hc-consent button{min-height:44px;padding:0 18px;border:1px solid #f2f2f2;background:transparent;color:#f2f2f2;' +
-    'font:600 0.875rem Sora,system-ui,sans-serif;cursor:pointer}' +
+    'font:600 0.875rem Archivo,system-ui,sans-serif;cursor:pointer}' +
     '.hc-consent button:hover{background:#f2f2f2;color:#0a0a0a}' +
-    '.hc-consent button:focus-visible{outline:2px solid #ff3c00;outline-offset:2px}';
+    '.hc-consent button:focus-visible{outline:2px solid #EC4128;outline-offset:2px}';
 
   function show() {
     if (document.querySelector('.hc-consent')) return;

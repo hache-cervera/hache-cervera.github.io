@@ -6,43 +6,32 @@ how to work in the repo without breaking things that have been broken before.
 ## Build and deploy
 
 ```bash
-npm install
-npm run build    # client build + SSR build + scripts/prerender.mjs
-npm run preview  # serve dist/ to check the real output
+npm run build    # node scripts/build.mjs: copies public/ and writes the home and /research/
+npm run preview  # serve dist/ on :4173
 ```
 
-`npm run build` is three steps, not one: the client bundle, an SSR bundle into
-`dist-ssr/`, then `scripts/prerender.mjs`, which writes the prerendered HTML.
-Changing home copy means rebuilding, or the prerendered markup goes stale.
+Pushing `main` deploys to GitHub Pages in about a minute and a half.
 
-Pushing `main` deploys to GitHub Pages. Deploys take roughly a minute; poll the
-live URL rather than assuming.
+## What the site is
 
-## What the home is
+A personal site, not a CV: research, projects, a few facts, an email. The CV version (React and
+the WebGL chip) is in the `version-cv` branch. The CV PDFs stay in `public/cv/` because emails
+already sent link to them, but no page does.
 
-Since January 2027 the home is a personal site, not a CV: hero with a dated "now" block,
-research, projects, about, contact. No availability line, no CV links, no skills grid.
-The CV version lives in the `version-cv` branch. The PDFs stay in `public/cv/` because
-emails already sent link to them, but no page links to them.
-
-To update it, everything is in `src/i18n.jsx`: a new study becomes `research.featured` and
-the previous one moves to the top of `research.items`; change `now.date` with `now.items`.
+- **Few words, more picture.** A name, a figure, a short note. No storytelling, no section intros.
+  If a block needs a paragraph, it belongs in a study or a case page.
+- **Look**: Hache's LinkedIn posters. Archivo, cold grey, black, one red (`#EC4128`), pixel drawings,
+  flat blocks that touch. Pink only for yogurTLS. No cards, shadows, gradients or rounded corners.
+- **Add a study**: first in `studies` in `src/content.mjs`, with its drawing in `studyArt`
+  (`scripts/build.mjs`). `home: true` shows it on the home (three at most). Then `sitemap.xml`.
+- **Add a project**: `projects` in `src/content.mjs`, drawing in `src/pixels.mjs`. The grid has three
+  columns and the client tile closes the last row, so check it still fills.
 
 ## Everything ships twice
 
-The site is bilingual and the two halves live in different places:
-
-- **Home** is a React SPA. All of its copy is in `src/i18n.jsx`, one object per
-  language. Never hardcode a string in a component.
-- **`/work` and the case pages** are hand-written static HTML under `public/`,
-  served verbatim. English at `public/work/<name>/`, Spanish at
-  `public/work/es/<name>/`. Each is a full standalone file with its own inline
-  `<style>`.
-
-A change to a case page is two files. A change to home copy is two keys.
-
-Relative paths differ by depth: an English case page reaches images at
-`../img/`, the Spanish one at `../../img/`.
+Home and `/research/` come from `src/content.mjs`, one object per language. The studies and the case
+pages are hand-written static HTML under `public/`, English and Spanish apart, each with its own inline
+`<style>` plus the shared `public/inner.css`. Relative paths differ by depth.
 
 ## Case pages
 
@@ -71,21 +60,6 @@ what wires an image into the lightbox.
 Every image needs explicit `width` and `height`. Lazy loading without intrinsic
 dimensions reserves no space and causes layout shift.
 
-## Tokens and a Tailwind trap
-
-Colours are CSS variables (`--c-bg`, `--c-ink`, `--c-muted`, `--c-line`) remapped
-under `[data-theme='dark']`, exposed to Tailwind as `page`, `ink`, `muted`,
-`line`. One accent, `#ff3c00`. Sharp corners, no shadows.
-
-The variables hold full hex values, so **Tailwind's alpha modifier does not work
-on them**: `bg-page/80` compiles to nothing and the element ends up transparent.
-That is what made the floating controls invisible over the dark contact and
-footer sections. Use the `.ctl-surface` class in `src/index.css`, which does the
-same job with `color-mix`.
-
-Anything that sits over the WebGL chip needs an opaque background or the chip
-renders through the text.
-
 ## Writing
 
 - No em-dashes. No emojis in the interface; inline stroke SVG icons instead.
@@ -112,16 +86,16 @@ Chromium is at `/opt/pw-browsers/chromium-1194/chrome-linux/chrome` with
 
 `document.scrollWidth === innerWidth` is not an overflow test here, because
 sections clip. Walk the DOM and compare each element against its parent instead.
-The `.glow` and `.deco` spans overflow on purpose; everything else should not.
+The pixel cat of the hero overflows on purpose; everything else should not.
 
 ## Visit counts and email references
 
 `public/stats.js` loads GoatCounter (`hache.goatcounter.com`, no cookies) on every
-page: the home via `index.html`, each static page next to `consent.js`, and
+page: the home and `/research/` via the build, each static page next to `consent.js`, and
 `404.html`. New static pages need the same `<script src="/stats.js" defer>` line.
 
 Application emails link to `/ref-NNNN/` or `/es/ref-NNNN/`. The build
-(`scripts/prerender.mjs`) writes a noindex copy of the home for every reference in
+(`scripts/build.mjs`) writes a noindex copy of the home for every reference in
 `scripts/alias-codes.json`; canonical stays on the home. Numbers are random on
 purpose, so a recipient cannot infer how many applications went out. Which company
 got which reference is kept outside the repo. On these pages `stats.js` also sends

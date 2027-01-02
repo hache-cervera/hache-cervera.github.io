@@ -1,0 +1,18 @@
+// Theme button and language memory. Everything else on the page is plain HTML.
+(function () {
+  function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  var root = document.documentElement;
+  try {
+    if (location.pathname === '/' && localStorage.getItem('lang') === 'es') return location.replace('/es/' + location.hash);
+  } catch (e) {}
+  save('lang', root.lang);
+
+  // Before following the link, or "/" would send the visitor back to Spanish.
+  document.querySelectorAll('[data-lang]').forEach(function (a) {
+    a.addEventListener('click', function () { save('lang', a.dataset.lang); });
+  });
+  document.querySelector('[data-theme-toggle]').addEventListener('click', function () {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    save('theme', root.dataset.theme);
+  });
+})();

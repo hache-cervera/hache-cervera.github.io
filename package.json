@@ -1,29 +1,15 @@
 {
-  "name": "hache-portfolio",
+  "name": "hache-cervera.github.io",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build && vite build --ssr src/static/render.jsx --outDir dist-ssr && node scripts/prerender.mjs",
-    "preview": "vite preview",
+    "build": "node scripts/build.mjs",
+    "preview": "python3 -m http.server 4173 -d dist",
     "cv": "node cv/build.mjs",
     "check:stats": "node scripts/check-stats.mjs"
   },
-  "dependencies": {
-    "framer-motion": "^11.15.0",
-    "gsap": "^3.12.5",
-    "lenis": "^1.1.18",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "three": "0.128.0"
-  },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.3",
-    "@vitejs/plugin-react": "^6.1.2",
-    "playwright-core": "^1.48.2",
-    "postcss": "^8.4.49",
-    "tailwindcss": "^4.3.3",
-    "vite": "^8.4.4"
+    "playwright-core": "^1.48.2"
   }
 }

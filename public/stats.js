@@ -1,6 +1,6 @@
 /* Visit counts without cookies (GoatCounter, hache.goatcounter.com), on every page.
    Pages under /ref-NNNN/ and /es/ref-NNNN/ are the links sent in application emails
-   (pool in scripts/alias-codes.json, built by scripts/prerender.mjs); they count under their own path.
+   (pool in scripts/alias-codes.json, built by scripts/build.mjs); they count under their own path.
 
    On those pages a few events tell a person from a scanner, and how far the person went.
    All of them need at least one real input (mouse, touch, wheel or key; script-dispatched events
