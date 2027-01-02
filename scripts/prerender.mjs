@@ -19,9 +19,9 @@ const withAlternates = html.replace('<link rel="canonical"', alternates + '<link
 writeFileSync(file, withAlternates.replace('<div id="root"></div>', `<div id="root">${render('en')}</div>`));
 
 const ES = {
-  title: 'Ada (Hache) Cervera | Especialista en Plataforma Web, Infraestructura, Seguridad y WordPress',
-  desc: 'Ada (hache) Cervera, especialista en plataforma web, operativa y WordPress en Valencia, en remoto. Más de 15 webs en producción de principio a fin: hosting, DNS, Cloudflare, SSL, backups, migraciones, Core Web Vitals y SEO técnico en WordPress, Shopify, Wix y PrestaShop.',
-  og: 'Más de 15 webs en producción de principio a fin: hosting, DNS, migraciones, rendimiento y SEO técnico. Abierta a puestos en remoto.',
+  title: 'Hache Cervera | Investigaciones y proyectos de web, seguridad e infraestructura',
+  desc: 'La web de Ada (hache) Cervera, en Valencia. Investigaciones sobre seguridad e infraestructura web con datos abiertos, y proyectos: yogurTLS, un servidor en casa, radio LoRa y un cyberdeck.',
+  og: 'Investigaciones con datos abiertos y proyectos que monto en casa.',
 };
 let es = withAlternates
   .replace('<html lang="en">', '<html lang="es">')

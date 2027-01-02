@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { lenis } from '../scroll';
+import { useLang } from '../i18n';
 
 export default function BackToTop() {
+  const { t } = useLang();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -23,7 +25,7 @@ export default function BackToTop() {
         <motion.button
           key="btt"
           onClick={toTop}
-          aria-label="Back to top"
+          aria-label={t.backToTop}
           initial={{ opacity: 0, y: 16, scale: 0.85 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 16, scale: 0.85 }}

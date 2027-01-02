@@ -7,10 +7,8 @@ import { SceneContext, useScene } from './sceneContext';
 import { setLenis } from './scroll';
 import Hero from './components/Hero';
 import About from './components/About';
-import Skills from './components/Skills';
-import Works from './components/Works';
 import Research from './components/Research';
-import Experience from './components/Experience';
+import Projects from './components/Projects';
 import Reveal from './components/Reveal';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -24,7 +22,7 @@ gsap.registerPlugin(ScrollTrigger);
 /**
  * Cross-section choreography: the chip travels, rotates and scales as the
  * page scrolls. Each pose tween is scrubbed against the next section's
- * approach; the pinned interiors of Skills and Reveal own their own scrubs.
+ * approach; and lights its nodes one by one. The pinned interior of Reveal owns its own scrub.
  */
 function Director() {
   const scene = useScene();
@@ -32,7 +30,7 @@ function Director() {
   useLayoutEffect(() => {
     if (!scene) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      Object.assign(scene.state, { x: 0, y: 0, scale: 0.9, activation: 5, spin: 0.05 });
+      Object.assign(scene.state, { x: 3.4, y: 2.4, scale: 0.4, activation: 5, spin: 0 });
       return;
     }
 
@@ -48,33 +46,44 @@ function Director() {
         // jumps between sections).
         const poses = isDesktop
           ? [
-              ['#hero',       { x: 2.3,  y: -0.1,  rx: 0.5,  ry: -0.55, scale: 1.05 }],
-              ['#about',      { x: -2.7, y: 0.2,   rx: 0.7,  ry: 2.4,   scale: 0.8 }],
-              ['#skills',     { x: 1.9,  y: 0,     rx: 0.5,  ry: 4.2,   scale: 1.12 }],
-              ['#works',      { x: 0,    y: 2.7,   rx: 0.4,  ry: 5.6,   scale: 0.45 }],
-              ['#experience', { x: -3.1, y: -0.4,  rx: 0.55, ry: 7,     scale: 0.6 }],
-              ['#reveal',     { x: 0,    y: 0,     rx: 0.85, ry: 8.2,   scale: 1.45 }],
-              ['#contact',    { x: 0,    y: -0.15, rx: 0.5,  ry: 9.4,   scale: 0.7 }],
+              ['#hero',     { x: 2.3,  y: -0.1,  rx: 0.5,  ry: -0.55, scale: 1.05, activation: 0.4 }],
+              ['#research', { x: 2.9,  y: 2.5,   rx: 0.45, ry: 2.2,   scale: 0.42, activation: 2 }],
+              ['#projects', { x: 2.9,  y: 2.5,   rx: 0.5,  ry: 4.2,   scale: 0.42, activation: 4 }],
+              ['#about',    { x: 2.9,  y: 2.4,   rx: 0.55, ry: 6.4,   scale: 0.45, activation: 5 }],
+              ['#reveal',   { x: 0,    y: 0,     rx: 0.85, ry: 8.2,   scale: 1.45, activation: 6 }],
+              ['#contact',  { x: 0,    y: -0.15, rx: 0.5,  ry: 9.4,   scale: 0.7,  activation: 6 }],
             ]
           : [
-              ['#hero',       { x: 2.1, y: -2.9,  rx: 0.55, ry: -0.4, scale: 0.55 }],
-              ['#about',      { x: 0, y: 2.1,   rx: 0.55, ry: 2.4,  scale: 0.42 }],
-              ['#skills',     { x: 0, y: 1.35,  rx: 0.5,  ry: 4.2,  scale: 0.58 }],
-              ['#works',      { x: 0, y: 2.6,   rx: 0.4,  ry: 5.6,  scale: 0.38 }],
-              ['#experience', { x: 0, y: 2.4,   rx: 0.55, ry: 7,    scale: 0.4 }],
-              ['#reveal',     { x: 0, y: 0,     rx: 0.85, ry: 8.2,  scale: 0.95 }],
-              ['#contact',    { x: 0, y: -0.15, rx: 0.5,  ry: 9.4,  scale: 0.7 }],
+              ['#hero',     { x: 1.1, y: 2.0,   rx: 0.55, ry: -0.4, scale: 0.34, activation: 0.4 }],
+              ['#research', { x: 1.1, y: 2.7,   rx: 0.5,  ry: 2.2,  scale: 0.24, activation: 2 }],
+              ['#projects', { x: 1.1, y: 2.7,   rx: 0.5,  ry: 4.2,  scale: 0.24, activation: 4 }],
+              ['#about',    { x: 1.1, y: 2.7,   rx: 0.55, ry: 6.4,  scale: 0.24, activation: 5 }],
+              ['#reveal',   { x: 0,   y: 0,     rx: 0.85, ry: 8.2,  scale: 0.95, activation: 6 }],
+              ['#contact',  { x: 0,   y: -0.15, rx: 0.5,  ry: 9.4,  scale: 0.7,  activation: 6 }],
             ];
 
-        gsap.set(scene.state, { ...poses[0][1], activation: 0.4 });
+        const AWAY = 5.2; // above the viewport
+        const leaves = ([id]) => id === '#research' || id === '#projects';
+
+        gsap.set(scene.state, { ...poses[0][1] });
 
         for (let i = 1; i < poses.length; i++) {
-          gsap.fromTo(scene.state, poses[i - 1][1], {
+          const from = leaves(poses[i - 1]) ? { ...poses[i - 1][1], y: AWAY } : poses[i - 1][1];
+          gsap.fromTo(scene.state, from, {
             ...poses[i][1],
             ease: 'none',
             immediateRender: false,
             scrollTrigger: { trigger: poses[i][0], start: 'top bottom', end: 'top top', scrub: 0.6 },
           });
+          // once the heading has gone, the chip goes with it and leaves the list alone
+          if (leaves(poses[i])) {
+            gsap.fromTo(scene.state, { y: poses[i][1].y }, {
+              y: AWAY,
+              ease: 'none',
+              immediateRender: false,
+              scrollTrigger: { trigger: poses[i][0], start: 'top top', end: () => '+=' + window.innerHeight * 0.4, scrub: 0.6 },
+            });
+          }
         }
 
         gsap.to(scene.state, {
@@ -159,11 +168,9 @@ export default function App() {
       <TopControls />
       <main id="main" tabIndex={-1} className="relative outline-none">
           <Hero />
-          <About />
-          <Skills />
-          <Works />
           <Research />
-          <Experience />
+          <Projects />
+          <About />
           <Reveal />
           <Contact />
           <Footer />

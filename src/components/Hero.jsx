@@ -90,8 +90,8 @@ function MagneticLink({ href, children, accent, external }) {
       onMouseLeave={() => { mx.set(0); my.set(0); }}
       className={
         accent
-          ? 'group inline-flex items-center gap-2 rounded-sm bg-accent-solid px-8 py-4 font-display font-semibold text-white transition-colors duration-300 hover:bg-accent-solid-hover'
-          : 'group inline-flex items-center gap-2 rounded-sm bg-ink px-8 py-4 font-display font-semibold text-page transition-colors duration-300 hover:bg-accent-solid hover:text-white'
+          ? 'group inline-flex items-center gap-2 rounded-sm bg-accent-solid px-5 py-4 md:px-8 font-display font-semibold text-white transition-colors duration-300 hover:bg-accent-solid-hover'
+          : 'group inline-flex items-center gap-2 rounded-sm bg-ink px-5 py-4 md:px-8 font-display font-semibold text-page transition-colors duration-300 hover:bg-accent-solid hover:text-white'
       }
     >
       {children}
@@ -110,9 +110,7 @@ function MagneticLink({ href, children, accent, external }) {
 
 export default function Hero() {
   const rootRef = useRef(null);
-  const { lang, t } = useLang();
-  const workBase = lang === 'es' ? 'work/es/' : 'work/';
-  const researchHref = lang === 'es' ? 'research/es/' : 'research/';
+  const { t } = useLang();
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
@@ -130,7 +128,7 @@ export default function Hero() {
       id="hero"
       ref={rootRef}
       /* short-viewport padding lives in index.css so the cascade order is explicit */
-      className="relative flex min-h-screen flex-col justify-center overflow-hidden px-6 py-24 md:px-12"
+      className="relative flex min-h-screen flex-col justify-center overflow-hidden px-6 pb-24 pt-32 md:px-12 md:pt-24"
     >
       <NodeField />
 
@@ -154,55 +152,29 @@ export default function Hero() {
           </span>
         </h1>
 
-        <p className="mt-10 max-w-md text-lg leading-relaxed text-muted">
-          <span className="block overflow-hidden"><span data-line className="block">{t.hero.sub1}</span></span>
-          <span className="block overflow-hidden"><span data-line className="block">{t.hero.sub2}</span></span>
-          <span className="block overflow-hidden"><span data-line className="block">{t.hero.sub3}</span></span>
+        <p className="mt-8 max-w-lg overflow-hidden text-lg leading-relaxed text-muted-strong">
+          <span data-line className="block">{t.hero.sub}</span>
         </p>
 
-        <p className="mt-6 max-w-md overflow-hidden text-sm font-semibold text-ink">
-          <span data-line className="block">
-            {t.hero.status}{' '}
-            <a href={t.cvHref} className="whitespace-nowrap underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-ink">
-              {t.hero.cv}
-            </a>
-          </span>
-        </p>
-
-        <div className="mt-12 flex flex-wrap gap-4 overflow-hidden">
+        <div className="mt-10 flex flex-wrap gap-4 overflow-hidden">
           <span data-line className="inline-block">
-            <MagneticLink href={workBase} accent external>
-              {t.hero.portfolio}
-            </MagneticLink>
+            <MagneticLink href="#research" accent>{t.hero.research}</MagneticLink>
           </span>
           <span data-line className="inline-block">
-            <MagneticLink href={researchHref} external>{t.hero.research}</MagneticLink>
-          </span>
-          <span data-line className="inline-block">
-            <MagneticLink href="#skills">{t.hero.cta}</MagneticLink>
+            <MagneticLink href="#projects">{t.hero.projects}</MagneticLink>
           </span>
         </div>
 
-        {/* Category shortcuts into /work, so the range of the work is visible
-            without scrolling. Each one lands on /work with that filter applied. */}
-        <nav className="mt-10 overflow-hidden" aria-label={t.hero.menu}>
-          <span data-line className="block">
-            <span className="font-display text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
-              {t.hero.menu}
-            </span>
-            <span className="mt-3 flex flex-wrap gap-2">
-              {['infra', 'seo', 'web', 'design', 'video'].map((f) => (
-                <a
-                  key={f}
-                  href={`${workBase}?f=${f}`}
-                  className="inline-flex items-center border border-line px-3 py-1.5 font-display text-[11px] font-semibold uppercase tracking-[0.06em] text-muted transition-colors duration-200 hover:border-accent hover:text-accent"
-                >
-                  {t.hero.cats[f]}
-                </a>
-              ))}
-            </span>
-          </span>
-        </nav>
+        {/* What is on the table this month. Dated, so an old one reads as old. */}
+        <div className="mt-12 grid max-w-xl bg-page gap-3 border-t border-line pt-5 sm:grid-cols-[120px_1fr]">
+          <p className="font-display text-sm font-semibold">
+            {t.now.label}
+            <span className="block text-xs font-semibold text-muted">{t.now.date}</span>
+          </p>
+          <ul className="grid gap-2 text-sm leading-relaxed text-muted-strong">
+            {t.now.items.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+        </div>
       </div>
 
       <motion.div

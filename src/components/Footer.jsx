@@ -17,10 +17,6 @@ export default function Footer() {
           <CatMark className="h-auto w-5 flex-none text-white/90" />
           {t.footer.copy}
         </p>
-        <p className="font-display">
-          {t.path[0]} <span className="text-accent">→</span> {t.path[1]} <span className="text-accent">→</span> {t.path[2]}{' '}
-          <span className="text-accent">→</span> {t.path[3]}
-        </p>
         <p className="flex gap-5">
           {profiles.map(([name, href]) => (
             <a key={name} href={href} className="underline underline-offset-4 transition-colors hover:text-white">

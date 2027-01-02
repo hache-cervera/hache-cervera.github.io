@@ -1,6 +1,6 @@
-# Hache Cervera: portfolio and research
+# Hache Cervera: research and projects
 
-My personal site. Who I am, what I've built and the studies I publish under `/research/`, each one with its method and data so anyone can repeat it.
+My personal site: the studies I publish under `/research/`, the projects I build at home and a little about me. Each study comes with its method and data so anyone can repeat it.
 
 The 3D chip on the home page is drawn live in WebGL: around 7,000 triangles and six nodes that light up as you scroll.
 
@@ -28,7 +28,6 @@ src/
 ├── App.jsx               # sections, smooth scroll and chip choreography
 ├── i18n.jsx              # home copy, one object per language
 ├── three/ChipScene.js    # the chip: geometry, lights, render loop
-├── data/content.js       # skills, experience and client logos, per language
 ├── static/render.jsx     # build-time HTML of the home (prerendered into dist/)
 └── components/           # one file per section
 public/
@@ -39,6 +38,8 @@ scripts/prerender.mjs     # runs after the build: prerendered home in both langu
 ```
 
 Every push to `main` builds the site and deploys it to GitHub Pages.
+
+Until January 2027 the home was a CV. That version is kept in the `version-cv` branch.
 
 ## How it's made
 

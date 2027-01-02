@@ -18,6 +18,16 @@ Changing home copy means rebuilding, or the prerendered markup goes stale.
 Pushing `main` deploys to GitHub Pages. Deploys take roughly a minute; poll the
 live URL rather than assuming.
 
+## What the home is
+
+Since January 2027 the home is a personal site, not a CV: hero with a dated "now" block,
+research, projects, about, contact. No availability line, no CV links, no skills grid.
+The CV version lives in the `version-cv` branch. The PDFs stay in `public/cv/` because
+emails already sent link to them, but no page links to them.
+
+To update it, everything is in `src/i18n.jsx`: a new study becomes `research.featured` and
+the previous one moves to the top of `research.items`; change `now.date` with `now.items`.
+
 ## Everything ships twice
 
 The site is bilingual and the two halves live in different places:

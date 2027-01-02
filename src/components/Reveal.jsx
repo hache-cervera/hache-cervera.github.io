@@ -62,8 +62,7 @@ export default function Reveal() {
           <Words>{t.reveal.h2}</Words>
         </h2>
         <p data-head-bottom className="text-center font-display text-lg font-semibold text-muted md:text-2xl">
-          {t.path[0]} <span className="text-accent">→</span> {t.path[1]} <span className="text-accent">→</span> {t.path[2]}{' '}
-          <span className="text-accent">→</span> {t.path[3]}. {t.reveal.pathTail}
+          {t.reveal.tail}
         </p>
       </div>
 

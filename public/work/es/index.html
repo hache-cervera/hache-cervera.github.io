@@ -833,38 +833,8 @@
     h1 em { background: none !important; color: var(--accent) !important; -webkit-text-fill-color: currentColor; animation: none !important; padding-right: 0.12em; }
   </style>
 </head>
-<body class="locked">
+<body>
   <div class="grain" aria-hidden="true"></div>
-
-  <div class="gate" role="dialog" aria-label="Password required">
-    <form id="gateForm">
-      <p class="kicker">/ Zona privada</p>
-      <h2>Pensada para recruiters y clientes</h2>
-      <p>
-        Esta página muestra una selección de trabajo para clientes, compartida solo como
-        portfolio. Si has llegado desde mi CV o un mensaje mío, la contraseña iba con él.
-      </p>
-      <label for="gatePass">Contraseña</label>
-      <div class="row">
-        <div class="passwrap">
-          <input id="gatePass" type="password" autocomplete="off" autofocus />
-          <button type="button" class="peek" id="gatePeek" aria-label="Mostrar contraseña" aria-pressed="false">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z" />
-              <circle cx="12" cy="12" r="2.8" />
-              <line class="strike" x1="4.5" y1="4.5" x2="19.5" y2="19.5" />
-            </svg>
-          </button>
-        </div>
-        <button type="submit">Entrar</button>
-      </div>
-      <p class="error" id="gateError">Contraseña incorrecta. Prueba otra vez.</p>
-      <p class="fine">
-        Todos los proyectos mostrados siguen siendo propiedad de sus clientes y agencias.
-        Por favor, no lo compartas ni lo redistribuyas.
-      </p>
-    </form>
-  </div>
 
   <header>
     <div class="wrap">
@@ -920,7 +890,7 @@
       <div class="wrap">
         <p class="section-label">/ 01 &middot; Infraestructura y Operativa</p>
         <h2>La parte que no se ve hasta que se rompe</h2>
-        <p class="section-intro">La infraestructura de cliente no se puede enseñar en capturas, así que va en palabras. Esto es el día a día de mantener 15+ webs en producción entre WordPress, Shopify, Wix y PrestaShop, y es el trabajo del que quiero más.</p>
+        <p class="section-intro">La infraestructura de cliente no se puede enseñar en capturas, así que va en palabras. Esto es lo que hizo falta para mantener 15+ webs en producción entre WordPress, Shopify, Wix y PrestaShop.</p>
         <ul class="ops">
           <li>
             <h3>Hosting y servidores</h3>
@@ -936,7 +906,7 @@
           </li>
           <li>
             <h3>Backups y seguridad</h3>
-            <p>Backups programados con restauraciones probadas de verdad, hardening, disciplina de actualizaciones y limpieza de malware como rutina, no como urgencia.</p>
+            <p>Backups programados con restauraciones probadas, hardening, disciplina de actualizaciones y limpieza de malware como rutina, no como urgencia.</p>
           </li>
           <li>
             <h3>Rendimiento</h3>
@@ -1193,9 +1163,7 @@
       <p class="kicker">/ Siguiente</p>
       <h2>Todo conecta.</h2>
       <p>
-        Marca, web y motion no son trabajos separados, son un mismo sistema. Así me gusta
-        trabajar: profundidad antes que volumen. Si encaja con lo que estás construyendo,
-        escríbeme.
+        Si tienes una duda sobre alguno de estos proyectos, escríbeme. Los que hago en casa están en la portada.
       </p>
       <div class="actions">
         <a class="btn" href="mailto:hi.hache.cervera@gmail.com?subject=Saw%20your%20work">Escríbeme</a>
@@ -1207,8 +1175,8 @@
 
   <footer>
     <div class="wrap">
-      <p class="sign"><svg class="cat" viewBox="0 0 18 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1 0h1v1h-1zM16 0h1v1h-1zM1 1h2v1h-2zM15 1h2v1h-2zM1 2h3v1h-3zM14 2h3v1h-3zM1 3h4v1h-4zM13 3h4v1h-4zM1 4h16v1h-16zM0 5h18v1h-18zM0 6h3v1h-3zM4 6h14v1h-14zM0 7h4v1h-4zM5 7h13v1h-13zM0 8h5v1h-5zM6 8h12v1h-12zM0 9h4v1h-4zM5 9h13v1h-13zM0 10h3v1h-3zM4 10h7v1h-7zM15 10h3v1h-3zM0 11h8v1h-8zM10 11h8v1h-8zM0 12h7v1h-7zM8 12h2v1h-2zM11 12h7v1h-7zM0 13h8v1h-8zM10 13h8v1h-8zM1 14h16v1h-16zM2 15h14v1h-14zM3 16h12v1h-12z"/><path class="acc" d="M11 10h4v1h-4z"/></svg>&copy; 2026 Ada (hache) Cervera. Hecho a mano en Valencia. <a href="#" data-cookies>Cookies</a></p>
-      <p class="path">Design <span>→</span> Code <span>→</span> Motion <span>→</span> SEO</p>
+      <p class="sign"><svg class="cat" viewBox="0 0 18 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1 0h1v1h-1zM16 0h1v1h-1zM1 1h2v1h-2zM15 1h2v1h-2zM1 2h3v1h-3zM14 2h3v1h-3zM1 3h4v1h-4zM13 3h4v1h-4zM1 4h16v1h-16zM0 5h18v1h-18zM0 6h3v1h-3zM4 6h14v1h-14zM0 7h4v1h-4zM5 7h13v1h-13zM0 8h5v1h-5zM6 8h12v1h-12zM0 9h4v1h-4zM5 9h13v1h-13zM0 10h3v1h-3zM4 10h7v1h-7zM15 10h3v1h-3zM0 11h8v1h-8zM10 11h8v1h-8zM0 12h7v1h-7zM8 12h2v1h-2zM11 12h7v1h-7zM0 13h8v1h-8zM10 13h8v1h-8zM1 14h16v1h-16zM2 15h14v1h-14zM3 16h12v1h-12z"/><path class="acc" d="M11 10h4v1h-4z"/></svg>&copy; 2027 Ada (hache) Cervera. Hecho a mano en Valencia. <a href="#" data-cookies>Cookies</a></p>
+      <p class="path">Infraestructura <span>&rarr;</span> CMS <span>&rarr;</span> B&uacute;squeda <span>&rarr;</span> Operativa</p>
       <p class="social"><a href="https://github.com/hache-cervera">GitHub</a><a href="https://www.npmjs.com/~hache-cervera">npm</a><a href="https://www.linkedin.com/in/hache-cervera">LinkedIn</a></p>
     </div>
   </footer>
@@ -1223,51 +1191,6 @@
       
       function track(name, params) {
         if (window.gtag) window.gtag('event', name, params || {});
-      }
-
-      /* Password gate: sha-256 of the password, checked in the browser.
-         Set GATE_ENABLED to true to turn the gate back on. */
-      var GATE_ENABLED = false;
-      var HASH = 'c77e804c6746341d5d1f262abefd86bcbd5dd277ef4113ea4d72b7a82822f9b3';
-      var KEY = 'work-gate-ok';
-      var form = document.getElementById('gateForm');
-      var input = document.getElementById('gatePass');
-      var error = document.getElementById('gateError');
-
-      function unlock() { document.body.classList.remove('locked'); }
-
-      if (!GATE_ENABLED) {
-        unlock();
-      } else {
-        var peek = document.getElementById('gatePeek');
-        peek.addEventListener('click', function () {
-          var showing = input.type === 'text';
-          input.type = showing ? 'password' : 'text';
-          peek.setAttribute('aria-pressed', String(!showing));
-          peek.setAttribute('aria-label', showing ? 'Mostrar contraseña' : 'Ocultar contraseña');
-          input.focus();
-        });
-
-        if (sessionStorage.getItem(KEY) === HASH) {
-          unlock();
-        }
-        form.addEventListener('submit', function (e) {
-          e.preventDefault();
-          var value = input.value.trim().toLowerCase();
-          crypto.subtle.digest('SHA-256', new TextEncoder().encode(value)).then(function (buf) {
-            var hex = Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
-            if (hex === HASH) {
-              sessionStorage.setItem(KEY, HASH);
-              error.classList.remove('on');
-              track('gate_unlock');
-              unlock();
-            } else {
-              error.classList.add('on');
-              track('gate_fail');
-              input.select();
-            }
-          });
-        });
       }
 
       /* Lightbox shared across every [data-gallery] group */

@@ -48,12 +48,11 @@ export default function Contact() {
         <h2 data-rise className="font-display text-[clamp(2.4rem,5vw,4rem)] font-bold tracking-tightest text-white">
           {t.contact.h2}
         </h2>
-        <p data-rise className="text-white/50">{t.contact.p}</p>
+        <p data-rise className="bg-panel px-2 text-white/70">{t.contact.p}</p>
 
         <div data-rise className="mt-10 flex flex-col items-center gap-6">
           <BigLink href="mailto:hi.hache.cervera@gmail.com">hi.hache.cervera@gmail.com</BigLink>
           <BigLink href="https://linkedin.com/in/hache-cervera" external>LinkedIn</BigLink>
-          <BigLink href={t.cvHref} external>{t.contact.cv}</BigLink>
         </div>
       </div>
     </section>
