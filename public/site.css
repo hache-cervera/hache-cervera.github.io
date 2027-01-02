@@ -1,5 +1,4 @@
-/* Home and /research/: white space, thin lines, small pixel drawings and one moving object,
-   the chip (src/chip.js). Layers: section backgrounds, then the chip canvas, then the text. */
+/* Home and /research/. Layers: section backgrounds, chip canvas (src/chip.js), text. */
 @font-face { font-family: 'Archivo'; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url('/fonts/archivo-latin-var.woff2') format('woff2'); }
 
 :root { --bg: #FAFAF8; --fg: #0F0F10; --soft: #5B5D59; --line: #DCDDD9; --red: #EC4128; --red-text: #C42C14; --pad: clamp(20px, 5.5vw, 96px); }
@@ -22,7 +21,7 @@ main:focus { outline: none; }
 .chip { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
 header, main, footer > * { position: relative; z-index: 2; }
 
-/* ---------- motion (fx.js) ---------- */
+/* motion (fx.js) */
 .ground { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
 .cover { position: fixed; inset: 0; z-index: 50; }
 footer { position: relative; }
@@ -39,7 +38,7 @@ footer > .edge { position: absolute; left: 0; bottom: calc(100% - 1px); width: 1
 .fx .study { border-image: linear-gradient(90deg, var(--line) 0 0) 1; }
 .study .stat { font-variant-numeric: tabular-nums; text-align: right; }
 
-/* ---------- drawings ---------- */
+/* drawings */
 .px { display: block; }
 .px .f { fill: currentColor; }
 .px .a { fill: var(--red); }
@@ -52,7 +51,7 @@ footer > .edge { position: absolute; left: 0; bottom: calc(100% - 1px); width: 1
 @keyframes blink { 62% { opacity: 0; } }
 @keyframes wave { 0%, 25% { opacity: 0; } 26%, 100% { opacity: 1; } }
 
-/* ---------- header ---------- */
+/* header */
 header { display: flex; align-items: center; gap: 8px clamp(16px, 3vw, 40px); padding: 22px var(--pad); font-weight: 550; font-size: .9375rem; }
 .logo { display: flex; align-items: center; gap: 12px; margin-right: auto; font-weight: 700; }
 .logo .px { width: 28px; }
@@ -63,14 +62,14 @@ nav a:hover, .tools a:hover, nav [aria-current] { color: var(--red-text); }
 .tools button { width: 44px; height: 44px; margin-right: -14px; border: 0; background: none; cursor: pointer; }
 .tools button::before { content: ''; display: block; width: 16px; height: 16px; margin: auto; background: linear-gradient(90deg, var(--fg) 50%, transparent 50%); border: 1.5px solid var(--fg); }
 
-/* ---------- hero ---------- */
+/* hero */
 .hero { min-height: calc(100svh - 88px); padding: 0 var(--pad) 13vh; display: flex; flex-direction: column; justify-content: center; }
 .hero h1 { font-size: clamp(2.3rem, 4.1vw, 4.4rem); font-weight: 750; line-height: 1.04; letter-spacing: -.035em; }
 .hero h1 span { display: block; }
 .hero h1 span:last-child { color: var(--red); }
 .hero p { margin-top: 28px; font-size: 1.125rem; color: var(--soft); }
 
-/* ---------- sections ---------- */
+/* sections */
 section { padding: clamp(72px, 9vw, 150px) var(--pad); }
 .index { padding-top: clamp(32px, 5vw, 80px); min-height: calc(100vh - 88px); }
 .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; margin-bottom: clamp(28px, 3.4vw, 52px); }
@@ -125,6 +124,10 @@ footer p { display: flex; flex-wrap: wrap; gap: 4px 28px; align-items: baseline;
 footer p a { padding: 11px 0; }
 footer p a:hover { color: #fff; }
 footer p span { margin-left: auto; }
+.top { display: flex; align-items: center; gap: 12px; align-self: center; color: #ECECE9; }
+.top b { font-weight: inherit; }
+.top .px { width: 18px; transition: transform .2s steps(3); }
+.top:hover .px { transform: translateY(-5px); color: var(--red); }
 
 @media (min-width: 700px) { dl { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 900px) {
@@ -133,7 +136,7 @@ footer p span { margin-left: auto; }
   .brands { min-height: 0; }
   .grid { grid-template-columns: repeat(3, 1fr); }
 }
-/* phones and small tablets: the chip lives in the page, and the projects are a carousel under it */
+/* phones and small tablets: the chip sits in a .slot and the projects are a carousel */
 @media (max-width: 899px) {
   .slot { display: block; position: relative; margin: 0 calc(var(--pad) * -1); pointer-events: none; }
   .slot .chip { position: absolute; z-index: 0; }
@@ -170,10 +173,13 @@ footer p span { margin-left: auto; }
   .project .art { height: 84px; margin-bottom: 16px; }
   .project .art .px[viewBox='0 0 32 15'] { height: 56px; }
   h3 { font-size: 1.125rem; }
-  footer p span { margin-left: 0; width: 100%; }
+  footer p span { margin-left: 0; width: 100%; order: 2; }
+  .top { margin: 0 -12px 0 auto; padding: 12px !important; }
+  .top b { display: none; }
+  .top .px { width: 22px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .blink, .w2, .w3 { animation: none; }
-  .art .px, .art img { transition: none !important; }
+  .art .px, .art img, .top .px { transition: none !important; }
 }

@@ -6,12 +6,12 @@
   <link rel="canonical" href="https://hache-cervera.github.io/work/es/homelab/" />
   <link rel="alternate" hreflang="en" href="https://hache-cervera.github.io/work/homelab/" />
   <link rel="alternate" hreflang="es" href="https://hache-cervera.github.io/work/es/homelab/" />
-  <title>hacheserver &middot; Caso de infraestructura self-hosted &middot; Hache Cervera</title>
+  <title>hacheserver | Caso de infraestructura self-hosted | Hache Cervera</title>
   <meta
     name="description"
     content="Caso: un mini PC con ocho servicios self-hosted detr&aacute;s de un t&uacute;nel de Cloudflare y una red de Tailscale, sin un solo puerto abierto en el router. Aloja devilfruittcg.com."
   />
-  <meta property="og:title" content="hacheserver &middot; Infraestructura self-hosted" />
+  <meta property="og:title" content="hacheserver | Infraestructura self-hosted" />
   <meta property="og:description" content="Ocho servicios, dos v&iacute;as de acceso, cero puertos abiertos y nueve incidencias documentadas." />
   <meta property="og:image" content="https://hache-cervera.github.io/work/img/og.jpg" />
   <meta property="og:type" content="article" />
@@ -105,7 +105,7 @@
     @media (min-width: 768px) { .wrap { padding: 0 48px; } }
     a { color: inherit; }
 
-    /* ---------- Header ---------- */
+    /* Header */
     header { padding: 24px 0; border-bottom: 1px solid var(--line); }
     header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .back {
@@ -191,7 +191,7 @@
     :root[data-theme="dark"] .tbtn .ray { transform: rotate(var(--r)) translateY(-4px) scale(0.2); opacity: 0; }
     @media (prefers-reduced-motion: reduce) { .tbtn .sky, .tbtn .core, .tbtn .veil, .tbtn .ray { transition: none; } }
 
-    /* ---------- Hero ---------- */
+    /* Hero */
     .hero { position: relative; padding: 80px 24px 56px; }
     .hero > *:not(.glow):not(.deco) { position: relative; z-index: 1; }
     @media (min-width: 768px) { .hero { padding: 112px 48px 72px; } }
@@ -248,7 +248,7 @@
     }
     .alt:hover { color: var(--accent); border-color: var(--accent); }
 
-    /* ---------- Meta grid ---------- */
+    /* Meta grid */
     .meta {
       margin-top: 48px;
       display: grid;
@@ -269,8 +269,7 @@
     }
     .meta dd { margin-top: 4px; font-size: 0.9375rem; font-weight: 500; }
 
-    /* ---------- Sections ---------- */
-    /* overflow:hidden keeps the bleeding .glow circles from widening the page */
+    /* Sections */
     section, .hero { overflow: hidden; }
     section { position: relative; padding: 64px 0 80px; border-top: 1px solid var(--line); }
     section .wrap { position: relative; z-index: 1; }
@@ -310,7 +309,7 @@
       color: var(--accent);
     }
 
-    /* ---------- Panel quote ---------- */
+    /* Panel quote */
     .quote {
       margin-top: 40px;
       background: var(--panel);
@@ -322,7 +321,7 @@
     .quote p { color: rgba(242, 242, 242, 0.82); font-size: 1.0625rem; max-width: 48rem; }
     .quote strong { color: #fff; font-weight: 600; }
 
-    /* ---------- Stats ---------- */
+    /* Stats */
     .stats {
       margin-top: 40px;
       display: grid;
@@ -343,7 +342,7 @@
     }
     .stats span { display: block; margin-top: 8px; font-size: 0.8125rem; color: var(--muted); }
 
-    /* ---------- Sitemap ---------- */
+    /* Sitemap */
     .sitemap { margin-top: 40px; display: grid; gap: 12px; grid-template-columns: 1fr; }
     @media (min-width: 640px) { .sitemap { grid-template-columns: 1fr 1fr; } }
     @media (min-width: 1000px) { .sitemap { grid-template-columns: repeat(4, 1fr); } }
@@ -359,7 +358,7 @@
     .smap .top i { display: block; margin-top: 3px; font-style: normal; font-size: 0.6875rem; font-weight: 400; color: rgba(255, 255, 255, 0.55); }
     .smap .kid { border: 1px solid var(--line); background: var(--surface); padding: 9px 14px; font-size: 0.8125rem; color: var(--muted); }
 
-    /* ---------- Highlights ---------- */
+    /* Highlights */
     .hl { margin-top: 40px; display: grid; gap: 16px; grid-template-columns: 1fr; }
     @media (min-width: 640px) { .hl { grid-template-columns: 1fr 1fr; } }
     @media (min-width: 1000px) { .hl { grid-template-columns: repeat(3, 1fr); } }
@@ -376,7 +375,7 @@
     }
     .hl-item p { margin-top: 8px; font-size: 0.875rem; color: var(--muted); }
 
-    /* ---------- Timeline ---------- */
+    /* Timeline */
     .tl { margin-top: 48px; display: grid; gap: 24px; grid-template-columns: 1fr; list-style: none; }
     @media (min-width: 900px) { .tl { grid-template-columns: repeat(4, 1fr); } }
     .tl-step { border-top: 2px solid var(--line); padding-top: 16px; }
@@ -393,7 +392,7 @@
     .tl-step.now b { color: var(--accent); }
     .tl-step p { margin-top: 8px; font-size: 0.875rem; color: var(--muted); }
 
-    /* ---------- One article, three surfaces ---------- */
+    /* One article, three surfaces */
     .flow { margin-top: 40px; }
     .flow-src {
       border: 1px solid var(--ink);
@@ -417,7 +416,7 @@
     .flow-out b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1rem; }
     .flow-out span { display: block; margin-top: 8px; font-size: 0.875rem; color: var(--muted); }
 
-    /* ---------- Layers ---------- */
+    /* Layers */
     .layers { margin-top: 40px; display: flex; flex-direction: column; gap: 16px; }
     .layer { padding: 24px 26px; border-left: 3px solid; }
     .layer.l-seo { background: var(--seo-w); border-color: var(--seo); }
@@ -449,7 +448,7 @@
     .layer li:last-child { margin-bottom: 0; }
     .layer li strong { color: var(--ink); font-weight: 600; }
 
-    /* ---------- Component cards ---------- */
+    /* Component cards */
     .cards { margin-top: 40px; display: grid; gap: 24px; grid-template-columns: 1fr; }
     @media (min-width: 768px) { .cards { grid-template-columns: 1fr 1fr; } }
     .card { border: 1px solid var(--line); overflow: hidden; transition: border-color 0.3s ease; }
@@ -466,7 +465,7 @@
     .card h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; letter-spacing: -0.02em; }
     .card p { margin-top: 8px; font-size: 0.875rem; color: var(--muted); }
 
-    /* ---------- Stack ---------- */
+    /* Stack */
     .group { margin-top: 32px; }
     .group h3 {
       font-family: var(--font-display);
@@ -490,8 +489,8 @@
     }
     .tags li.key { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 
-    /* ---------- Tables ---------- */
-    /* Migration figures, stated as figures. */
+    /* Tables */
+    /* Migration figures */
     .figs { margin-top: 40px; display: grid; grid-template-columns: repeat(2, 1fr); border: 1px solid var(--line); }
     @media (min-width: 760px) { .figs { grid-template-columns: repeat(5, 1fr); } }
     .figs div { padding: 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -525,7 +524,7 @@
     td strong { color: var(--ink); font-weight: 600; }
     td:first-child { white-space: nowrap; }
 
-    /* ---------- CTA + footer ---------- */
+    /* CTA + footer */
     .cta { position: relative; background: var(--panel); color: #f2f2f2; border-top: none; overflow: hidden; }
     .cta .kicker { color: var(--accent); }
     .cta h2 { color: #fff; }
@@ -538,7 +537,7 @@
     footer .path { font-family: var(--font-display); }
     footer .path span { color: var(--accent); }
 
-    /* ---------- Reveal + lightbox ---------- */
+    /* Reveal + lightbox */
     .rv { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
     .rv.in { opacity: 1; transform: none; }
     @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
@@ -571,7 +570,6 @@
     html:not([data-theme='dark']) .kicker, html:not([data-theme='dark']) .section-label, html:not([data-theme='dark']) main a:not(.btn):not(.alt), html:not([data-theme='dark']) code { color: #AE2812; }
     html:not([data-theme='dark']) .btn { background: #AE2812; border-color: #AE2812; }
     html .cta .kicker { color: var(--accent); }
-    /* hache: cat mark (signature) and profile links */
     .hleft { display: flex; align-items: center; gap: 16px; min-width: 0; }
     .mark { display: inline-flex; flex: none; color: var(--ink); line-height: 0; }
     .mark svg { width: 30px; height: auto; }
@@ -588,7 +586,6 @@
   <script src="/consent.js" defer></script>
   <script src="/stats.js" defer></script>
   <style>
-    /* Solid accent, no gradients: nothing gets clipped at the edges */
     .glow { display: none !important; }
     h1 em { background: none !important; color: var(--accent) !important; -webkit-text-fill-color: currentColor; animation: none !important; padding-right: 0.12em; }
   </style>
@@ -623,13 +620,12 @@
       <span class="glow" style="bottom: -220px; left: -240px; width: 380px; height: 380px;" aria-hidden="true"></span>
       <span class="deco" style="top: 110px; right: 12%; width: 14px; height: 14px;" aria-hidden="true"></span>
       <span class="deco" style="top: 220px; right: 5%; width: 8px; height: 8px; opacity: 0.55; animation-delay: 1.2s;" aria-hidden="true"></span>
-      <p class="kicker">/ Caso &middot; Infraestructura self-hosted</p>
+      <p class="kicker">/ Caso / Infraestructura self-hosted</p>
       <h1>hache<em>server</em></h1>
       <p class="lede">
         Un mini PC de segunda mano en mi sal&oacute;n con ocho servicios en Docker, accesible desde
         internet por un t&uacute;nel saliente de Cloudflare y desde mis dispositivos por Tailscale,
-        sin un solo puerto abierto en el router. Aloja devilfruittcg.com. Y es donde aprend&iacute;
-        esta capa, que b&aacute;sicamente consisti&oacute; en romperla y apuntar por qu&eacute;.
+        sin un solo puerto abierto en el router. Aloja devilfruittcg.com. También es donde he aprendido esta parte, rompiendo cosas y apuntando por qué.
       </p>
       <div class="actions">
         <a class="btn" href="../devilfruittcg/">Ver lo que aloja</a>
@@ -648,12 +644,10 @@
       <p class="note">
         <strong>Lo que no est&aacute; en esta p&aacute;gina:</strong> direcciones, identificadores
         de t&uacute;nel y de dispositivos, subdominios de paneles privados y cualquier cosa con
-        forma de token. Lo interesante es la arquitectura y las decisiones; las coordenadas no, y
-        publicarlas ser&iacute;a justo lo contrario de lo que defiende el montaje.
+        forma de token. Publicarlo abriría justo lo que este montaje cierra.
       </p>
     </div>
 
-    <!-- ============ HIGHLIGHTS ============ -->
     <section id="highlights">
       <span class="glow" style="top: -80px; right: -280px;" aria-hidden="true"></span>
       <div class="wrap">
@@ -681,14 +675,14 @@
               <rect x="3" y="3" width="7.5" height="18" /><rect x="13.5" y="3" width="7.5" height="18" /><path d="M8.2 12v.01M16.3 12v.01" />
             </svg>
             <h3>Dos puertas, funciones distintas</h3>
-            <p>El t&uacute;nel es para las visitas y solo lleva las webs p&uacute;blicas. Tailscale es para m&iacute; y lleva SSH y los paneles. Ninguna puede hacer el trabajo de la otra por accidente.</p>
+            <p>El t&uacute;nel es para las visitas y solo lleva las webs p&uacute;blicas. Tailscale es para m&iacute; y lleva SSH y los paneles. Están separadas a propósito.</p>
           </article>
           <article class="hl-item">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M3 12.5V4a1 1 0 0 1 1-1h8.5L21 11.5 12.5 20 3 12.5Z" /><circle cx="7.5" cy="7.5" r="1.3" />
             </svg>
             <h3>Rutas por nombre de contenedor</h3>
-            <p>Cada ruta del proxy y del t&uacute;nel apunta a un nombre de contenedor. Las IPs cambian en cuanto recreas algo; los nombres no. Dos de las nueve incidencias fueron exactamente esto.</p>
+            <p>Cada ruta del proxy y del t&uacute;nel apunta a un nombre de contenedor. Las IPs cambian en cuanto recreas algo; los nombres no. Dos de las nueve incidencias vinieron de aquí.</p>
           </article>
           <article class="hl-item">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -702,29 +696,28 @@
               <path d="M12 3 3 8l9 5 9-5-9-5Z" /><path d="M3 13l9 5 9-5" /><path d="M3 18l9 5 9-5" />
             </svg>
             <h3>Reconstruible desde ficheros</h3>
-            <p>Cada servicio es un Docker Compose, y el razonamiento vive en un runbook en la propia m&aacute;quina. Rehacerlo es un checkout y un compose up, no una excavaci&oacute;n arqueol&oacute;gica.</p>
+            <p>Cada servicio es un Docker Compose, y el razonamiento vive en un runbook en la propia m&aacute;quina. Rehacerlo es un checkout y un compose up.</p>
           </article>
           <article class="hl-item">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H19v18H5.5A1.5 1.5 0 0 1 4 19.5v-15Z" /><path d="M4 17.5h15M8 7h7M8 10.5h7" />
             </svg>
             <h3>Nueve incidencias escritas</h3>
-            <p>S&iacute;ntoma, causa, soluci&oacute;n, lecci&oacute;n. Escritas en el momento y no reconstruidas despu&eacute;s, porque la lecci&oacute;n es la parte que sobrevive.</p>
+            <p>Síntoma, causa, solución y lección, apuntadas en el momento.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ============ 01 ============ -->
     <section id="doors">
       <span class="glow" style="top: 40px; left: -280px;" aria-hidden="true"></span>
       <div class="wrap">
-        <p class="section-label">/ 01 &middot; Acceso</p>
+        <p class="section-label">/ 01 / Acceso</p>
         <h2>Dos vías de acceso separadas</h2>
         <p class="section-intro">
           Lo obvio para llegar a un servidor de casa desde fuera es abrir puertos en el router. No
           lo hice, por tres razones: la l&iacute;nea puede estar detr&aacute;s de CGNAT, con lo
-          cual quiz&aacute; ni se puede; un puerto abierto es una invitaci&oacute;n permanente; y
+          cual quiz&aacute; ni se puede; un puerto abierto recibe intentos de acceso a todas horas; y
           separar el tr&aacute;fico p&uacute;blico de mi propio acceso hace que un error en un lado
           no pueda exponer el otro.
         </p>
@@ -735,7 +728,7 @@
             <tr><td><strong>Para qui&eacute;n</strong></td><td>Cualquiera que visite las webs p&uacute;blicas</td><td>Solo mis dispositivos</td></tr>
             <tr><td><strong>Qu&eacute; lleva</strong></td><td>La web de WordPress y un rank tracker</td><td>SSH y todos los paneles de administraci&oacute;n</td></tr>
             <tr><td><strong>C&oacute;mo conecta</strong></td><td>Conexiones salientes del servidor hacia Cloudflare</td><td>Una malla privada entre dispositivos autorizados</td></tr>
-            <tr><td><strong>Qu&eacute; a&ntilde;ade</strong></td><td>CDN, WAF y protecci&oacute;n DDoS por delante</td><td>Que no se publica absolutamente nada</td></tr>
+            <tr><td><strong>Qu&eacute; a&ntilde;ade</strong></td><td>CDN, WAF y protecci&oacute;n DDoS por delante</td><td>Nada sale a internet</td></tr>
             <tr><td><strong>Config del router</strong></td><td>Ninguna</td><td>Ninguna</td></tr>
             </tbody>
           </table>
@@ -749,15 +742,13 @@
       </div>
     </section>
 
-    <!-- ============ 02 ============ -->
     <section id="stack">
       <div class="wrap">
-        <p class="section-label">/ 02 &middot; Qu&eacute; corre dentro</p>
+        <p class="section-label">/ 02 / Qu&eacute; corre dentro</p>
         <h2>Ocho servicios, un mini PC</h2>
         <p class="section-intro">
           Todo en Docker, detr&aacute;s de un proxy inverso que se encarga del enrutado y de los
-          certificados. P&uacute;blico y privado est&aacute;n separados a nivel de red, no
-          confiando en que nadie adivine una URL.
+          certificados. P&uacute;blico y privado est&aacute;n separados a nivel de red.
         </p>
         <div class="tbl" tabindex="0" role="region" aria-label="Tabla">
           <table>
@@ -777,16 +768,13 @@
       </div>
     </section>
 
-    <!-- ============ 03 ============ -->
     <section id="incidents">
       <span class="glow" style="top: 0; right: -280px;" aria-hidden="true"></span>
       <div class="wrap">
-        <p class="section-label">/ 03 &middot; Incidencias</p>
+        <p class="section-label">/ 03 / Incidencias</p>
         <h2>Nueve cosas que se rompieron</h2>
         <p class="section-intro">
-          Esta es la parte que yo querr&iacute;a leer de otra persona. Seguir un tutorial hasta que
-          funciona lo hace cualquiera. Lo que enseño aquí es qu&eacute;
-          pas&oacute; cuando no funcion&oacute;, y si la causa se entendió o solo se esquivó.
+          Qué falló, por qué y qué aprendí.
         </p>
         <div class="tbl" tabindex="0" role="region" aria-label="Tabla">
           <table>
@@ -807,20 +795,19 @@
       </div>
     </section>
 
-    <!-- ============ 04 ============ -->
     <section id="value">
       <span class="glow" style="bottom: 0; left: -280px;" aria-hidden="true"></span>
       <div class="wrap">
-        <p class="section-label">/ 04 &middot; Qu&eacute; demuestra</p>
-        <h2>Por qu&eacute; un servidor de casa pinta algo en un portfolio</h2>
+        <p class="section-label">/ 04 / Resumen</p>
+        <h2>Lo que he aprendido con el servidor</h2>
         <div class="tbl" tabindex="0" role="region" aria-label="Tabla">
           <table>
             <thead><tr><th>Afirmaci&oacute;n</th><th>Evidencia</th></tr></thead>
             <tbody>
-            <tr><td><strong>La capa de debajo del CMS</strong></td><td>Sistema operativo, discos y fstab, red de Docker, proxy inverso, TLS, DNS y acceso remoto. No un panel gestionado haciendo de infraestructura.</td></tr>
+            <tr><td><strong>La capa de debajo del CMS</strong></td><td>Sistema operativo, discos y fstab, red de Docker, proxy inverso, TLS, DNS y acceso remoto.</td></tr>
             <tr><td><strong>Seguridad por arquitectura</strong></td><td>Sin puertos abiertos, tr&aacute;fico p&uacute;blico y privado por v&iacute;as distintas, paneles nunca publicados y base de datos nunca expuesta.</td></tr>
             <tr><td><strong>Diagnóstico hasta la causa</strong></td><td>Nueve incidencias con la causa identificada en cada una. Los 502 eran red de Docker, el bucle de redirecciones era un modo de SSL, el fallo de escritura eran permisos del host.</td></tr>
-            <tr><td><strong>Est&aacute; documentado</strong></td><td>Un runbook en la m&aacute;quina y un vault de notas enlazadas, que es la raz&oacute;n de que esta p&aacute;gina se haya podido escribir desde registros y no desde la memoria.</td></tr>
+            <tr><td><strong>Est&aacute; documentado</strong></td><td>Un runbook en la m&aacute;quina y un vault de notas enlazadas. Esta página sale de esas notas.</td></tr>
             <tr><td><strong>Est&aacute; en uso</strong></td><td>devilfruittcg.com se sirve desde ah&iacute;, en p&uacute;blico, y tiene su propio caso.</td></tr>
             </tbody>
           </table>
@@ -828,8 +815,7 @@
         <p class="note">
           <strong>Sigue abierto:</strong> confirmar si la l&iacute;nea est&aacute; detr&aacute;s de
           CGNAT, sacar una copia antigua de fotos del SSD del sistema y terminar la conexi&oacute;n
-          con Search Console del rank tracker. Un homelab sin tareas pendientes es un homelab que
-          no usa nadie.
+          con Search Console del rank tracker.
         </p>
       </div>
     </section>
@@ -844,8 +830,8 @@
     <span class="glow" style="top: -160px; right: -160px;" aria-hidden="true"></span>
     <div class="wrap">
       <p class="kicker">/ Siguiente</p>
-      <h2>Todo conecta.</h2>
-      <p>Esta es la capa que fui a buscar cuando el dise&ntilde;o dej&oacute; de bastarme, y en la que quiero seguir. Si est&aacute;s montando el tuyo y te atascas, escr&iacute;beme.</p>
+      <h2>¿Dudas?</h2>
+      <p>Si est&aacute;s montando el tuyo y te atascas, escr&iacute;beme.</p>
       <div class="actions">
         <a class="btn" href="mailto:hi.hache.cervera@gmail.com?subject=Caso%20homelab">Hablamos</a>
         <a class="alt" href="../">Ver el resto del trabajo</a>
@@ -856,8 +842,7 @@
 
   <footer>
     <div class="wrap">
-      <p class="sign"><svg class="cat" viewBox="0 0 18 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1 0h1v1h-1zM16 0h1v1h-1zM1 1h2v1h-2zM15 1h2v1h-2zM1 2h3v1h-3zM14 2h3v1h-3zM1 3h4v1h-4zM13 3h4v1h-4zM1 4h16v1h-16zM0 5h18v1h-18zM0 6h3v1h-3zM4 6h14v1h-14zM0 7h4v1h-4zM5 7h13v1h-13zM0 8h5v1h-5zM6 8h12v1h-12zM0 9h4v1h-4zM5 9h13v1h-13zM0 10h3v1h-3zM4 10h7v1h-7zM15 10h3v1h-3zM0 11h8v1h-8zM10 11h8v1h-8zM0 12h7v1h-7zM8 12h2v1h-2zM11 12h7v1h-7zM0 13h8v1h-8zM10 13h8v1h-8zM1 14h16v1h-16zM2 15h14v1h-14zM3 16h12v1h-12z"/><path class="acc" d="M11 10h4v1h-4z"/></svg>&copy; 2027 Ada (hache) Cervera. Hecho a mano en Valencia. <a href="#" data-cookies>Cookies</a></p>
-      <p class="path">Infraestructura <span>&rarr;</span> CMS <span>&rarr;</span> B&uacute;squeda <span>&rarr;</span> Operativa</p>
+      <p class="sign"><svg class="cat" viewBox="0 0 18 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1 0h1v1h-1zM16 0h1v1h-1zM1 1h2v1h-2zM15 1h2v1h-2zM1 2h3v1h-3zM14 2h3v1h-3zM1 3h4v1h-4zM13 3h4v1h-4zM1 4h16v1h-16zM0 5h18v1h-18zM0 6h3v1h-3zM4 6h14v1h-14zM0 7h4v1h-4zM5 7h13v1h-13zM0 8h5v1h-5zM6 8h12v1h-12zM0 9h4v1h-4zM5 9h13v1h-13zM0 10h3v1h-3zM4 10h7v1h-7zM15 10h3v1h-3zM0 11h8v1h-8zM10 11h8v1h-8zM0 12h7v1h-7zM8 12h2v1h-2zM11 12h7v1h-7zM0 13h8v1h-8zM10 13h8v1h-8zM1 14h16v1h-16zM2 15h14v1h-14zM3 16h12v1h-12z"/><path class="acc" d="M11 10h4v1h-4z"/></svg>&copy; 2027 Ada (hache) Cervera. Valencia. <a href="#" data-cookies>Cookies</a></p>
       <p class="social"><a href="https://github.com/hache-cervera">GitHub</a><a href="https://www.npmjs.com/~hache-cervera">npm</a><a href="https://www.linkedin.com/in/hache-cervera">LinkedIn</a></p>
     </div>
   </footer>

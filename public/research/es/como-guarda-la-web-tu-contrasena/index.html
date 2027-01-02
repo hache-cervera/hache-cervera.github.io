@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>¿Cuánto tardaría en robar tu contraseña? · Investigación · Hache Cervera</title>
+  <title>¿Cuánto tardaría en robar tu contraseña? | Investigación | Hache Cervera</title>
   <meta name="description" content="Cuando roban la base de datos de una web, ¿qué decide si tu contraseña cae en segundos o no cae nunca? Las mismas 20, guardadas de 4 formas: en MD5 cayeron 3; en bcrypt y Argon2id, ninguna. Manda la configuración." />
   <link rel="canonical" href="https://hache-cervera.github.io/research/es/como-guarda-la-web-tu-contrasena/" />
   <link rel="alternate" hreflang="es" href="https://hache-cervera.github.io/research/es/como-guarda-la-web-tu-contrasena/" />
@@ -98,7 +98,7 @@
     @media (min-width: 768px) { .wrap { padding: 0 48px; } }
     a { color: inherit; }
 
-    /* ---------- Header ---------- */
+    /* Header */
     header { padding: 24px 0; border-bottom: 1px solid var(--line); }
     header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .back {
@@ -184,7 +184,7 @@
     :root[data-theme="dark"] .tbtn .ray { transform: rotate(var(--r)) translateY(-4px) scale(0.2); opacity: 0; }
     @media (prefers-reduced-motion: reduce) { .tbtn .sky, .tbtn .core, .tbtn .veil, .tbtn .ray { transition: none; } }
 
-    /* ---------- Hero ---------- */
+    /* Hero */
     .hero { position: relative; padding: 80px 24px 56px; }
     .hero > *:not(.glow):not(.deco) { position: relative; z-index: 1; }
     @media (min-width: 768px) { .hero { padding: 112px 48px 72px; } }
@@ -241,7 +241,7 @@
     }
     .alt:hover { color: var(--accent); border-color: var(--accent); }
 
-    /* ---------- Meta grid ---------- */
+    /* Meta grid */
     .meta {
       margin-top: 48px;
       display: grid;
@@ -262,8 +262,7 @@
     }
     .meta dd { margin-top: 4px; font-size: 0.9375rem; font-weight: 500; }
 
-    /* ---------- Sections ---------- */
-    /* overflow:hidden keeps the bleeding .glow circles from widening the page */
+    /* Sections */
     section, .hero { overflow: hidden; }
     section { position: relative; padding: 64px 0 80px; border-top: 1px solid var(--line); }
     section .wrap { position: relative; z-index: 1; }
@@ -303,7 +302,7 @@
       color: var(--accent);
     }
 
-    /* ---------- Panel quote ---------- */
+    /* Panel quote */
     .quote {
       margin-top: 40px;
       background: var(--panel);
@@ -315,7 +314,7 @@
     .quote p { color: rgba(242, 242, 242, 0.82); font-size: 1.0625rem; max-width: 48rem; }
     .quote strong { color: #fff; font-weight: 600; }
 
-    /* ---------- Stats ---------- */
+    /* Stats */
     .stats {
       margin-top: 40px;
       display: grid;
@@ -336,7 +335,7 @@
     }
     .stats span { display: block; margin-top: 8px; font-size: 0.8125rem; color: var(--muted); }
 
-    /* ---------- Sitemap ---------- */
+    /* Sitemap */
     .sitemap { margin-top: 40px; display: grid; gap: 12px; grid-template-columns: 1fr; }
     @media (min-width: 640px) { .sitemap { grid-template-columns: 1fr 1fr; } }
     @media (min-width: 1000px) { .sitemap { grid-template-columns: repeat(4, 1fr); } }
@@ -352,7 +351,7 @@
     .smap .top i { display: block; margin-top: 3px; font-style: normal; font-size: 0.6875rem; font-weight: 400; color: rgba(255, 255, 255, 0.55); }
     .smap .kid { border: 1px solid var(--line); background: var(--surface); padding: 9px 14px; font-size: 0.8125rem; color: var(--muted); }
 
-    /* ---------- Highlights ---------- */
+    /* Highlights */
     .hl { margin-top: 40px; display: grid; gap: 16px; grid-template-columns: 1fr; }
     @media (min-width: 640px) { .hl { grid-template-columns: 1fr 1fr; } }
     @media (min-width: 1000px) { .hl { grid-template-columns: repeat(3, 1fr); } }
@@ -369,7 +368,7 @@
     }
     .hl-item p { margin-top: 8px; font-size: 0.875rem; color: var(--muted); }
 
-    /* ---------- Timeline ---------- */
+    /* Timeline */
     .tl { margin-top: 48px; display: grid; gap: 24px; grid-template-columns: 1fr; list-style: none; }
     @media (min-width: 900px) { .tl { grid-template-columns: repeat(4, 1fr); } }
     .tl-step { border-top: 2px solid var(--line); padding-top: 16px; }
@@ -386,7 +385,7 @@
     .tl-step.now b { color: var(--accent); }
     .tl-step p { margin-top: 8px; font-size: 0.875rem; color: var(--muted); }
 
-    /* ---------- One article, three surfaces ---------- */
+    /* One article, three surfaces */
     .flow { margin-top: 40px; }
     .flow-src {
       border: 1px solid var(--ink);
@@ -410,7 +409,7 @@
     .flow-out b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1rem; }
     .flow-out span { display: block; margin-top: 8px; font-size: 0.875rem; color: var(--muted); }
 
-    /* ---------- Layers ---------- */
+    /* Layers */
     .layers { margin-top: 40px; display: flex; flex-direction: column; gap: 16px; }
     .layer { padding: 24px 26px; border-left: 3px solid; }
     .layer.l-seo { background: var(--seo-w); border-color: var(--seo); }
@@ -442,7 +441,7 @@
     .layer li:last-child { margin-bottom: 0; }
     .layer li strong { color: var(--ink); font-weight: 600; }
 
-    /* ---------- Component cards ---------- */
+    /* Component cards */
     .cards { margin-top: 40px; display: grid; gap: 24px; grid-template-columns: 1fr; }
     @media (min-width: 768px) { .cards { grid-template-columns: 1fr 1fr; } }
     .card { border: 1px solid var(--line); overflow: hidden; transition: border-color 0.3s ease; }
@@ -459,7 +458,7 @@
     .card h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; letter-spacing: -0.02em; }
     .card p { margin-top: 8px; font-size: 0.875rem; color: var(--muted); }
 
-    /* ---------- Stack ---------- */
+    /* Stack */
     .group { margin-top: 32px; }
     .group h3 {
       font-family: var(--font-display);
@@ -483,8 +482,8 @@
     }
     .tags li.key { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 
-    /* ---------- Tables ---------- */
-    /* Migration figures, stated as figures. */
+    /* Tables */
+    /* Migration figures */
     .figs { margin-top: 40px; display: grid; grid-template-columns: repeat(2, 1fr); border: 1px solid var(--line); }
     @media (min-width: 760px) { .figs { grid-template-columns: repeat(5, 1fr); } }
     .figs div { padding: 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -518,7 +517,7 @@
     td strong { color: var(--ink); font-weight: 600; }
     td:first-child { white-space: nowrap; }
 
-    /* ---------- CTA + footer ---------- */
+    /* CTA + footer */
     .cta { position: relative; background: var(--panel); color: #f2f2f2; border-top: none; overflow: hidden; }
     .cta .kicker { color: var(--accent); }
     .cta h2 { color: #fff; }
@@ -531,7 +530,7 @@
     footer .path { font-family: var(--font-display); }
     footer .path span { color: var(--accent); }
 
-    /* ---------- Reveal + lightbox ---------- */
+    /* Reveal + lightbox */
     .rv { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
     .rv.in { opacity: 1; transform: none; }
     @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
@@ -581,7 +580,6 @@
     html:not([data-theme='dark']) .kicker, html:not([data-theme='dark']) .section-label, html:not([data-theme='dark']) code { color: #AE2812; }
     html:not([data-theme='dark']) .btn { background: #AE2812; border-color: #AE2812; }
     html .cta .kicker { color: var(--accent); }
-    /* readability: larger body text on every study */
     body { font-size: 1.125rem; line-height: 1.6; }
     .prose, .section-intro, .list li { font-size: 1.125rem; line-height: 1.65; }
     .section-intro, .prose { max-width: 44rem; }
@@ -595,7 +593,6 @@
     .meta dd { font-size: 1.0625rem; }
     .hl-item p, .card p, .tl-step p, .layer li, .flow-out span { font-size: 1rem; }
     footer .wrap { font-size: 0.9375rem; }
-    /* hache: cat mark (signature) and profile links */
     .hleft { display: flex; align-items: center; gap: 16px; min-width: 0; }
     .mark { display: inline-flex; flex: none; color: var(--ink); line-height: 0; }
     .mark svg { width: 30px; height: auto; }
@@ -633,12 +630,10 @@
   <script src="/consent.js" defer></script>
   <script src="/stats.js" defer></script>
   <style>
-    /* Solid accent, no gradients: nothing gets clipped at the edges */
     .glow { display: none !important; }
     h1 em { background: none !important; color: var(--accent) !important; -webkit-text-fill-color: currentColor; animation: none !important; padding-right: 0.12em; }
   </style>
   <style>
-    /* Charts and diagrams: flat bars on theme tokens, no gradients */
     .viz { margin-top: 32px; border: 1px solid var(--line); padding: 24px; }
     .viz + .viz { margin-top: 16px; }
     .viz h3 { font-family: var(--font-display); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
@@ -713,7 +708,6 @@
     th .pw { font-size: 0.8125rem; }
 </style>
   <style>
-    /* article v2: hierarchy, components, tables */
     .prose, .list li { color: color-mix(in srgb, var(--ink) 80%, var(--bg)); }
     .prose strong, .list li strong { color: var(--ink); }
     section h2 { max-width: 44rem; }
@@ -805,10 +799,10 @@
   </header>
   <main>
     <div class="hero wrap">
-      <p class="kicker">/ Investigación · Seguridad web · Noviembre 2026</p>
+      <p class="kicker">/ Investigación / Seguridad web / Noviembre 2026</p>
       <h1>¿Cuánto tardaría en robar tu <em>contraseña?</em></h1>
       <p class="lede">Cuando a una web le roban la base de datos, ¿qué decide si tu contraseña se rompe en segundos o no se rompe nunca? Guardé las mismas 20 contraseñas de las cuatro formas que usan las webs y las ataqué desde un portátil. El resultado depende de <strong>la contraseña y de cómo la guarda la web</strong>, y lo segundo no lo elige quien se registra.</p>
-      <dl class="meta"><div><dt>Contraseñas</dt><dd>20, elegidas a mano en 6 grupos</dd></div><div><dt>Formas de guardarlas</dt><dd>MD5, SHA-256, bcrypt (coste 12) y Argon2id (46 MiB, 1 pasada)</dd></div><div><dt>Equipo</dt><dd>Un portátil con una RTX 4060</dd></div><div><dt>Herramienta</dt><dd>hashcat 7.0.0, de código abierto</dd></div><div><dt>Medido</dt><dd>2 nov 2026</dd></div><div><dt>Datos</dt><dd><a href="../../data/contrasenas-2026-11.csv">CSV</a> · <a href="../../data/contrasenas-2026-11.json">JSON</a></dd></div></dl>
+      <dl class="meta"><div><dt>Contraseñas</dt><dd>20, elegidas a mano en 6 grupos</dd></div><div><dt>Formas de guardarlas</dt><dd>MD5, SHA-256, bcrypt (coste 12) y Argon2id (46 MiB, 1 pasada)</dd></div><div><dt>Equipo</dt><dd>Un portátil con una RTX 4060</dd></div><div><dt>Herramienta</dt><dd>hashcat 7.0.0, de código abierto</dd></div><div><dt>Medido</dt><dd>2 nov 2026</dd></div><div><dt>Datos</dt><dd><a href="../../data/contrasenas-2026-11.csv">CSV</a>, <a href="../../data/contrasenas-2026-11.json">JSON</a></dd></div></dl>
       <p class="note"><strong>Esto es con la base de datos ya robada.</strong> El atacante tiene los hashes en su equipo y prueba sin límite. En un login normal la web puede frenar los intentos, y es otro escenario: aquí no digo que alguien adivine tu Instagram desde la pantalla de inicio de sesión. Tampoco están aquí los comandos exactos ni los hashes.</p>
     </div>
 
@@ -823,7 +817,7 @@
 
     <section id="signup">
       <div class="wrap">
-        <p class="section-label">/ 01 · Al registrarte</p>
+        <p class="section-label">/ 01 / Al registrarte</p>
         <h2>Qué le pasa a tu contraseña cuando te registras</h2>
         <p class="prose">Una web bien hecha no guarda tu contraseña. Guarda un <strong>hash</strong>: el resultado de pasarla por una fórmula de la que no se puede volver atrás. Son cinco pasos.</p>
         <ol class="steps">
@@ -859,7 +853,7 @@
 
     <section id="methods">
       <div class="wrap">
-        <p class="section-label">/ 02 · Las cuatro formas</p>
+        <p class="section-label">/ 02 / Las cuatro formas</p>
         <h2>Qué es cada forma de guardar una contraseña</h2>
         <p class="prose">Las cuatro formas del test calculan un hash, pero se diseñaron para cosas distintas.</p>
         <div class="tbl stack" tabindex="0" role="region" aria-label="Qué es cada forma de guardar una contraseña"><table><thead><tr><th scope="col">Forma</th><th scope="col">Qué es</th><th scope="col">Para qué se diseñó</th><th scope="col">¿Sirve para contraseñas?</th></tr></thead><tbody><tr><th scope="row">MD5</th><td data-label="Qué es">Un resumen de 128 bits, de 1992. Muy rápido de calcular.</td><td data-label="Para qué se diseñó">Comprobar que un archivo no ha cambiado, como una huella. Hoy está roto incluso para eso.</td><td data-label="¿Sirve para contraseñas?"><strong>No.</strong> Es rápido a propósito.</td></tr><tr><th scope="row">SHA-256</th><td data-label="Qué es">Un resumen de 256 bits, de la familia SHA-2 (2001). Rápido y seguro como huella.</td><td data-label="Para qué se diseñó">Firmas digitales, certificados TLS, integridad de archivos.</td><td data-label="¿Sirve para contraseñas?"><strong>Solo, no.</strong> También es rápido a propósito.</td></tr><tr><th scope="row">bcrypt</th><td data-label="Qué es">Una fórmula de 1999 hecha para contraseñas. Lleva sal y un coste: cada punto de coste duplica el trabajo. Coste 12 son 4.096 repeticiones.</td><td data-label="Para qué se diseñó">Guardar contraseñas.</td><td data-label="¿Sirve para contraseñas?"><strong>Sí.</strong> OWASP pide coste 10 como mínimo.</td></tr><tr><th scope="row">Argon2id</th><td data-label="Qué es">La fórmula que ganó el concurso de hashes de contraseñas de 2015. Lleva sal y, además de tiempo, exige memoria en cada intento.</td><td data-label="Para qué se diseñó">Guardar contraseñas, también contra tarjetas gráficas.</td><td data-label="¿Sirve para contraseñas?"><strong>Sí.</strong> Es la primera opción de OWASP.</td></tr></tbody></table></div>
@@ -869,7 +863,7 @@
 
     <section id="speed">
       <div class="wrap">
-        <p class="section-label">/ 03 · Velocidad</p>
+        <p class="section-label">/ 03 / Velocidad</p>
         <h2>El mismo ataque, a cuatro velocidades</h2>
         <p class="prose"><strong>Cuántos intentos por segundo puede hacer el atacante depende solo de la forma que eligió la web.</strong> Estas son las velocidades máximas medidas en el mismo portátil.</p>
         <div class="tbl stack" tabindex="0" role="region" aria-label="El mismo ataque, a cuatro velocidades"><table><thead><tr><th scope="col">Cómo la guarda la web</th><th scope="col">Intentos por segundo</th><th scope="col">Más lento que MD5</th><th scope="col">Lo que MD5 prueba en 1 s</th></tr></thead><tbody><tr><th scope="row">MD5</th><td class="n" data-label="Intentos por segundo">11.351.300.000</td><td class="n" data-label="Más lento que MD5">Referencia</td><td class="n" data-label="Lo que MD5 prueba en 1 s">1 s</td></tr><tr><th scope="row">SHA-256</th><td class="n" data-label="Intentos por segundo">2.878.100.000</td><td class="n" data-label="Más lento que MD5">3,9 veces</td><td class="n" data-label="Lo que MD5 prueba en 1 s">3,9 s</td></tr><tr><th scope="row">Argon2id</th><td class="n" data-label="Intentos por segundo">2.478</td><td class="n" data-label="Más lento que MD5">4,6 millones de veces</td><td class="n" data-label="Lo que MD5 prueba en 1 s">53 días</td></tr><tr><th scope="row">bcrypt</th><td class="n" data-label="Intentos por segundo">317</td><td class="n" data-label="Más lento que MD5">35,8 millones de veces</td><td class="n" data-label="Lo que MD5 prueba en 1 s">414 días</td></tr></tbody></table></div>
@@ -887,7 +881,7 @@
 
     <section id="attack">
       <div class="wrap">
-        <p class="section-label">/ 04 · El ataque</p>
+        <p class="section-label">/ 04 / El ataque</p>
         <h2>Con qué se atacó: una lista filtrada, combinaciones y fuerza bruta</h2>
         <p class="prose">Un atacante no prueba al azar. Empieza por contraseñas que la gente ya ha usado y deja para el final lo de probar carácter a carácter. El test hizo lo mismo, en este orden y con las mismas piezas contra las cuatro formas:</p>
         <ol class="pipe">
@@ -903,7 +897,7 @@
 
     <section id="passwords">
       <div class="wrap">
-        <p class="section-label">/ 05 · Las 20</p>
+        <p class="section-label">/ 05 / Las 20</p>
         <h2>Las 20 contraseñas, por grupos</h2>
         <p class="prose">Ninguna es de nadie: las elegí a mano para probar una idea por grupo. <strong>En rojo, las que cayeron.</strong> Las mismas 20 se guardaron de las cuatro formas.</p>
         <div class="tbl stack" tabindex="0" role="region" aria-label="Las contraseñas"><table><thead><tr><th scope="col">Grupo</th><th scope="col">Por qué</th><th scope="col">Las contraseñas</th><th scope="col">Cayeron con MD5 y SHA-256</th></tr></thead><tbody><tr><th scope="row">Comunes</th><td data-label="Por qué">Esperaba que cayeran al instante.</td><td data-label="Las contraseñas"><span class="pws"><span class="pw fell">ineedapassword</span><span class="pw fell">iforgot</span><span class="pw">PleaseUseMe</span></span></td><td class="n" data-label="Cayeron con MD5 y SHA-256">2 / 3</td></tr><tr><th scope="row">Parecen fuertes</th><td data-label="Por qué">Mayúsculas, símbolos y números con patrón.</td><td data-label="Las contraseñas"><span class="pws"><span class="pw">ZoroGotLostAg@in!404</span><span class="pw">SuuuuperRRRrr!77</span><span class="pw">SniperKing=Usopp?100%</span></span></td><td class="n" data-label="Cayeron con MD5 y SHA-256">0 / 3</td></tr><tr><th scope="row">Bromas de internet</th><td data-label="Por qué">No sabía de qué lado caerían.</td><td data-label="Las contraseñas"><span class="pws"><span class="pw">FBISurveillanceVan</span><span class="pw fell">CrazyCatLady</span><span class="pw">EarlyAlzheimers</span><span class="pw">PorqueFi</span></span></td><td class="n" data-label="Cayeron con MD5 y SHA-256">1 / 4</td></tr><tr><th scope="row">Frases de palabras</th><td data-label="Por qué">Esperaba que aguantaran por largas.</td><td data-label="Las contraseñas"><span class="pws"><span class="pw">memorysucks</span><span class="pw">whydoialwaysforget</span><span class="pw">NoOneHasntDoneXGopu</span><span class="pw">LongHairedFreakyPeopleNeedNotApply</span><span class="pw">DiarrheaIsHereditary.ItRunsN1sJeans.</span></span></td><td class="n" data-label="Cayeron con MD5 y SHA-256">0 / 5</td></tr><tr><th scope="row">La ridícula larga</th><td data-label="Por qué">68 caracteres.</td><td data-label="Las contraseñas"><span class="pws"><span class="pw">IndianMilitaryCyberIntelligenceWing<wbr>CommanderMajorSheeKumarPaPaPa@123</span></span></td><td class="n" data-label="Cayeron con MD5 y SHA-256">0 / 1</td></tr><tr><th scope="row">Aleatorias</th><td data-label="Por qué">De un generador criptográfico: 8, 12, 16 y 20 caracteres.</td><td data-label="Las contraseñas"><span class="pws"><span class="pw">nGA295h{</span><span class="pw">xsor{lR=^yu=</span><span class="pw">jR4(QY5GWgTS^Bm7</span><span class="pw">j%=bQHxw{NTC0GE^^y1=</span></span></td><td class="n" data-label="Cayeron con MD5 y SHA-256">0 / 4</td></tr></tbody></table></div>
@@ -912,7 +906,7 @@
 
     <section id="fell">
       <div class="wrap">
-        <p class="section-label">/ 06 · Qué cayó</p>
+        <p class="section-label">/ 06 / Qué cayó</p>
         <h2>Qué cayó y por qué</h2>
         <p class="prose">Con MD5 y con SHA-256 cayeron las mismas tres. Con bcrypt y Argon2id, ninguna, <strong>ni las que estaban en rockyou.</strong></p>
         <div class="tbl stack" tabindex="0" role="region" aria-label="Qué cayó y por qué"><table><thead><tr><th scope="col">Contraseña</th><th scope="col">Cómo cayó</th><th scope="col">MD5, como mucho</th><th scope="col">SHA-256, como mucho</th><th scope="col">bcrypt y Argon2id</th></tr></thead><tbody><tr><th scope="row"><span class="pw fell">ineedapassword</span></th><td data-label="Cómo cayó">Estaba tal cual en rockyou, una lista de 14,3 millones de contraseñas filtradas que es pública.</td><td class="n" data-label="MD5, como mucho">7,2 s</td><td class="n" data-label="SHA-256, como mucho">24,1 s</td><td class="n" data-label="bcrypt y Argon2id">No cayó</td></tr><tr><th scope="row"><span class="pw fell">iforgot</span></th><td data-label="Cómo cayó">También en rockyou.</td><td class="n" data-label="MD5, como mucho">7,2 s</td><td class="n" data-label="SHA-256, como mucho">24,1 s</td><td class="n" data-label="bcrypt y Argon2id">No cayó</td></tr><tr><th scope="row"><span class="pw fell">CrazyCatLady</span></th><td data-label="Cómo cayó">No estaba en rockyou. La montó un programa combinando palabras comunes de una lista: crazy, cat y lady.</td><td class="n" data-label="MD5, como mucho">27,6 s</td><td class="n" data-label="SHA-256, como mucho">45,1 s</td><td class="n" data-label="bcrypt y Argon2id">No cayó</td></tr></tbody></table></div>
@@ -924,7 +918,7 @@
 
     <section id="parameters">
       <div class="wrap">
-        <p class="section-label">/ 07 · La configuración</p>
+        <p class="section-label">/ 07 / La configuración</p>
         <h2>Manda la configuración del algoritmo</h2>
         <div class="quote"><p><strong>Decir "esta web usa bcrypt" o "usa MD5" no basta.</strong> Lo que fija el precio de cada intento son los parámetros con los que se usa: el coste, la memoria, las pasadas, la sal.</p></div>
         <h3 class="sub">Argon2id, más moderno, aguantó menos que bcrypt</h3>
@@ -938,7 +932,7 @@
 
     <section id="cms">
       <div class="wrap">
-        <p class="section-label">/ 08 · En los CMS</p>
+        <p class="section-label">/ 08 / En los CMS</p>
         <h2>Cómo guardan las contraseñas WordPress, Drupal y compañía</h2>
         <p class="prose">La mayoría de las webs no programan esto: lo hereda el gestor de contenidos. Así ha ido cambiando en los más usados.</p>
         <div class="tbl stack" tabindex="0" role="region" aria-label="Cómo guardan las contraseñas los CMS"><table><thead><tr><th scope="col">CMS</th><th scope="col">Antes</th><th scope="col">Ahora</th><th scope="col">Ojo con</th></tr></thead><tbody>
@@ -957,7 +951,7 @@
 
     <section id="lastpass">
       <div class="wrap">
-        <p class="section-label">/ 09 · El caso LastPass</p>
+        <p class="section-label">/ 09 / El caso LastPass</p>
         <h2>El mismo problema, en un gestor de contraseñas</h2>
         <p class="prose">En 2022 robaron a LastPass copias de seguridad de las cajas fuertes de sus usuarios. No era una web con una tabla de hashes, pero el fallo es el mismo que mide este test: <strong>cuánto trabajo cuesta cada intento.</strong></p>
         <ul class="list">
@@ -974,7 +968,7 @@
 
     <section id="what-to-do">
       <div class="wrap">
-        <p class="section-label">/ 10 · Qué hacer</p>
+        <p class="section-label">/ 10 / Qué hacer</p>
         <h2>Cómo protegerte mejor</h2>
         <div class="cols2"><div><h3>Si tienes cuentas en webs</h3>
         <ul class="list"><li><strong>Una contraseña distinta por sitio.</strong> Si una web la guarda con MD5 y se la roban, esa contraseña cae en segundos. Si es la misma que usas en otros sitios, caen todos.</li><li><strong>Un gestor de contraseñas que las guarde.</strong> Así puedes tener una distinta y aleatoria para cada sitio sin memorizarlas. La contraseña maestra, larga y que no uses en ningún otro sitio: en LastPass, la llave de cada caja salía de ella.</li><li><strong>Para las que memorizas, una frase larga</strong> y tuya, mejor que algo tipo P@ssw0rd!. Que no esté hecha de piezas que usa cualquiera.</li><li><strong>Segundo factor donde se pueda.</strong> No salva la contraseña robada, pero impide entrar solo con ella.</li></ul></div>
@@ -985,7 +979,7 @@
 
     <section id="method">
       <div class="wrap">
-        <p class="section-label">/ 11 · Método</p>
+        <p class="section-label">/ 11 / Método</p>
         <h2>Cómo se midió y sus límites</h2>
         <ul class="list"><li><strong>20 contraseñas no son una muestra.</strong> Están elegidas a mano para probar ideas; los resultados describen estas 20, no a todas.</li><li><strong>Las mismas 20, guardadas de las cuatro formas</strong> con Python (hashlib, bcrypt y argon2-cffi): MD5 y SHA-256 sin sal, bcrypt con coste 12 y Argon2id con 46 MiB, 1 pasada y 1 hilo.</li><li><strong>Un portátil con una RTX 4060</strong> y hashcat 7.0.0. Las velocidades son las medidas durante el ataque.</li><li><strong>Tres fases por forma de guardar</strong>: rockyou con las reglas best66; combinaciones de la lista de 354 piezas con princeprocessor (ninguna de las 20 estaba en ella, comprobado por código); y fuerza bruta por máscara solo para MD5 y SHA-256.</li><li><strong>Tiempo limitado</strong>: unos 20 minutos de fuerza bruta en MD5 y SHA-256 (21 y 25 minutos reales), 10 minutos por fase en bcrypt y Argon2id. Que una contraseña no caiga significa que no cayó en ese tiempo.</li><li><strong>Los 35 y 4 días, el 1,4 millones de phpass y los tiempos de fuerza bruta son cálculos</strong>, no mediciones.</li><li><strong>Los datos de los CMS y de LastPass</strong> salen de las fuentes de abajo y del código publicado de Joomla y PrestaShop, no de este test.</li></ul>
         <h3 class="sub">Fuentes</h3>
@@ -1000,7 +994,7 @@
 <section class="cta" id="contact">
     <div class="wrap">
       <p class="kicker">/ Siguiente</p>
-      <h2>Compruebo antes de publicar.</h2>
+      <h2>¿Dudas?</h2>
       <p>Cada cifra de esta página sale de los registros del ataque y se puede comprobar con los datos descargables. Si tu web guarda contraseñas y no sabes cómo, escríbeme.</p>
       <div class="actions">
         <a class="btn" href="mailto:hi.hache.cervera@gmail.com?subject=Contrase%C3%B1as">Escríbeme</a>
@@ -1011,8 +1005,7 @@
   </main>
   <footer>
     <div class="wrap">
-      <p class="sign"><svg class="cat" viewBox="0 0 18 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1 0h1v1h-1zM16 0h1v1h-1zM1 1h2v1h-2zM15 1h2v1h-2zM1 2h3v1h-3zM14 2h3v1h-3zM1 3h4v1h-4zM13 3h4v1h-4zM1 4h16v1h-16zM0 5h18v1h-18zM0 6h3v1h-3zM4 6h14v1h-14zM0 7h4v1h-4zM5 7h13v1h-13zM0 8h5v1h-5zM6 8h12v1h-12zM0 9h4v1h-4zM5 9h13v1h-13zM0 10h3v1h-3zM4 10h7v1h-7zM15 10h3v1h-3zM0 11h8v1h-8zM10 11h8v1h-8zM0 12h7v1h-7zM8 12h2v1h-2zM11 12h7v1h-7zM0 13h8v1h-8zM10 13h8v1h-8zM1 14h16v1h-16zM2 15h14v1h-14zM3 16h12v1h-12z"/><path class="acc" d="M11 10h4v1h-4z"/></svg>&copy; 2027 Ada (hache) Cervera. Hecho a mano en Valencia. <a href="#" data-cookies>Cookies</a></p>
-      <p class="path">Infrastructure <span>&rarr;</span> CMS <span>&rarr;</span> Search <span>&rarr;</span> Operations</p>
+      <p class="sign"><svg class="cat" viewBox="0 0 18 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1 0h1v1h-1zM16 0h1v1h-1zM1 1h2v1h-2zM15 1h2v1h-2zM1 2h3v1h-3zM14 2h3v1h-3zM1 3h4v1h-4zM13 3h4v1h-4zM1 4h16v1h-16zM0 5h18v1h-18zM0 6h3v1h-3zM4 6h14v1h-14zM0 7h4v1h-4zM5 7h13v1h-13zM0 8h5v1h-5zM6 8h12v1h-12zM0 9h4v1h-4zM5 9h13v1h-13zM0 10h3v1h-3zM4 10h7v1h-7zM15 10h3v1h-3zM0 11h8v1h-8zM10 11h8v1h-8zM0 12h7v1h-7zM8 12h2v1h-2zM11 12h7v1h-7zM0 13h8v1h-8zM10 13h8v1h-8zM1 14h16v1h-16zM2 15h14v1h-14zM3 16h12v1h-12z"/><path class="acc" d="M11 10h4v1h-4z"/></svg>&copy; 2027 Ada (hache) Cervera. Valencia. <a href="#" data-cookies>Cookies</a></p>
       <p class="social"><a href="https://github.com/hache-cervera">GitHub</a><a href="https://www.npmjs.com/~hache-cervera">npm</a><a href="https://www.linkedin.com/in/hache-cervera">LinkedIn</a></p>
     </div>
   </footer>

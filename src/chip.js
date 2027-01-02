@@ -1,9 +1,8 @@
-// The object that travels down the page: a microchip with Hache's cat in relief.
-// Wide windows: a fixed transparent canvas between the section backgrounds and the text. Each element with data-chip="pose" says where the chip rests when that element reaches
-// the top of the window; between two of them the chip moves with the scroll.
-// Phones: no travelling. The canvas is placed inside a .slot (hero, projects, footer) and scrolls with the
-// page like a picture. In the hero and the footer it is always the cat; in the projects it is the screen of
-// a carousel, and draws the project the reader has swiped to.
+// The 3D chip with the cat.
+// From 900 px: a fixed canvas between the section backgrounds and the text. data-chip="pose" on an element
+// sets the pose for when it reaches the top of the window; in between, the chip moves with the scroll.
+// Under 900 px: the canvas goes inside a .slot (hero, projects, footer) and scrolls with the page.
+// Hero and footer show the cat; in the projects it draws the one in the middle of the carousel.
 import {
   AmbientLight, BoxGeometry, BufferGeometry, Color, DirectionalLight, Group, InstancedMesh, Line, LineBasicMaterial, MeshBasicMaterial,
   Matrix4, Mesh, MeshStandardMaterial, PerspectiveCamera, QuadraticBezierCurve3, Scene, sRGBEncoding, Vector3, WebGLRenderer,
@@ -24,7 +23,7 @@ const WIDE = {
   about:    { x: 3.3,  y: -0.1,  rx: 1.02, ry: TURN * 3 - 0.35, scale: 0.78, lit: 5 },
   contact:  { x: 0,    y: 1,     rx: 1.02, ry: TURN * 4, scale: 0.98, lit: 6 },
 };
-// ---------- the screen: cubes that leave one drawing and land in another ----------
+// The drawing on the chip: cubes that move from one drawing to the next.
 const INK = { f: 0xdcdcd8, a: RED, m: 0x77797a, p: 0xff2e7e };
 const cells = (() => {
   const cache = {};
@@ -116,7 +115,7 @@ function build() {
   const relief = pixelRelief();
   g.add(relief.mesh);
 
-  // six pixels wired to the chip, lit one by one on the way down
+  // six pixels wired to the chip; `lit` says how many are on
   const nodes = [0.55, -0.4, 0.7, -0.55, 0.45, -0.3].map((h, i) => {
     const a = (i / 6) * TURN + 0.5, end = new Vector3(Math.cos(a) * 2.35, h, Math.sin(a) * 2.35), start = new Vector3(Math.cos(a) * 1.3, 0, Math.sin(a) * 1.3);
     const mat = new MeshStandardMaterial({ color: hex(0x8b8d89), emissive: hex(RED), emissiveIntensity: 0, roughness: 0.5 });
@@ -151,7 +150,7 @@ export function start(canvas) {
   const slots = [...document.querySelectorAll('.slot')], deck = document.querySelector('.deck .slot'), rail = document.querySelector('.grid');
   const seen = new Map();
   let phone = false, slot = null, wantShown = 'cat';
-  document.documentElement.classList.add('chip-on'); // turns the projects into a carousel on phones
+  document.documentElement.classList.add('chip-on'); // enables the carousel on phones
 
   function resize() {
     phone = innerWidth < 900 && slots.length > 0;
@@ -206,7 +205,7 @@ export function start(canvas) {
     return p;
   }
 
-  // What the chip draws: whatever the reader points at, and the cat the rest of the time.
+  // Draws the item hovered or focused, and the cat otherwise.
   let started = false, clock = 0, timer, spin = 0, spinV = 0, kick = 0, held = null;
   const ask = (id, after) => { clearTimeout(timer); timer = setTimeout(() => { wantShown = id; }, after); };
   document.querySelectorAll('[data-show]').forEach((el) => {
@@ -216,7 +215,7 @@ export function start(canvas) {
     el.addEventListener('focus', () => { if (el.matches(':focus-visible')) on(); }); el.addEventListener('blur', out);
   });
 
-  // Touch it: a tap throws the cubes in the air and they fall back in place, a mouse drag spins it.
+  // A tap throws the cubes up and they fall back; a mouse drag spins the chip.
   const spot = new Vector3();
   const hits = (e) => {
     if (e.target.closest?.('a, button, .project')) return false;
@@ -224,7 +223,7 @@ export function start(canvas) {
     spot.copy(g.position).project(camera);
     return Math.hypot(box.left + ((spot.x + 1) * box.width) / 2 - e.clientX, box.top + ((1 - spot.y) * box.height) / 2 - e.clientY) < 1.45 * g.scale.x * px;
   };
-  // pointer events and not click: iPhones send no click on things that are not links
+  // pointer events because iPhones send no click on elements that are not links
   let touch = null;
   addEventListener('pointerdown', (e) => {
     touch = e.isPrimary && e.button === 0 && hits(e) ? { x: e.clientX, y: e.clientY, at: performance.now() } : null;
@@ -252,7 +251,7 @@ export function start(canvas) {
     if (phone && !seen.get(slot)) return; // off screen: nothing to draw
     if (wantShown !== relief.shown) relief.show(wantShown, t);
     relief.tick(t, calm);
-    if (!held) { // let go: it keeps turning, then settles facing the reader
+    if (!held) { // after a drag it slows down and faces front again
       spin += spinV; spinV *= 0.95;
       spinV += (Math.round(spin / TURN) * TURN - spin) * 0.006;
     }
@@ -284,4 +283,4 @@ export function start(canvas) {
 }
 
 const canvas = document.querySelector('canvas.chip');
-if (canvas) try { start(canvas); } catch (e) { canvas.remove(); console.info("chip off:", e.message); /* no WebGL: the page reads the same without it */ }
+if (canvas) try { start(canvas); } catch (e) { canvas.remove(); console.info("chip off:", e.message); /* no WebGL */ }

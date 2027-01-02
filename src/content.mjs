@@ -1,5 +1,5 @@
 // All the copy of the home and of /research/, one object per language.
-// Keep it short: a name, a figure, a few words. The studies and cases tell the rest.
+// Keep it short: a name, a figure, a few words.
 // A new study goes first in `studies`; the home shows the first three with `home: true`.
 const study = (o) => o;
 
@@ -54,7 +54,7 @@ export const copy = {
     title: 'Hache Cervera | Web, infrastructure and security',
     desc: 'Research and projects by Ada (Hache) Cervera: web, infrastructure, security and electronics. Valencia.',
     researchDesc: 'Studies by Hache Cervera on web security, infrastructure and performance, with their method and data.',
-    skip: 'Skip to content', menu: 'Main', theme: 'Switch between light and dark',
+    skip: 'Skip to content', top: 'Back to top', menu: 'Main', theme: 'Switch between light and dark',
     nav: { research: 'Research', projects: 'Projects', about: 'About' },
     h1: ["I don't make pretty things.", 'I make things that work,', 'and happen to be pretty.'],
     field: 'Web, infrastructure and security',
@@ -65,8 +65,6 @@ export const copy = {
     facts: [
       ['Work', ['Web platform', 'Infrastructure', 'Security', 'WordPress']],
       ['Before', ['Neurona Digital, 2024 to 2026', 'Jump Yard, 2024 to 2025']],
-      ['Studies', ['Graphic design', "Master's in digital marketing and big data"]],
-      ['Languages', ['Spanish', 'Valencian', 'English']],
     ],
     learning: ['Learning', 'Hardware and electronics'],
   },
@@ -75,7 +73,7 @@ export const copy = {
     title: 'Hache Cervera | Web, infraestructura y seguridad',
     desc: 'Investigaciones y proyectos de Ada (Hache) Cervera: web, infraestructura, seguridad y electrónica. Valencia.',
     researchDesc: 'Estudios de Hache Cervera sobre seguridad, infraestructura y rendimiento web, con su método y sus datos.',
-    skip: 'Saltar al contenido', menu: 'Principal', theme: 'Cambiar entre claro y oscuro',
+    skip: 'Saltar al contenido', top: 'Volver arriba', menu: 'Principal', theme: 'Cambiar entre claro y oscuro',
     nav: { research: 'Investigaciones', projects: 'Proyectos', about: 'Sobre mí' },
     h1: ['No hago cosas bonitas.', 'Hago cosas que funcionan,', 'y de paso son bonitas.'],
     field: 'Web, infraestructura y seguridad',
@@ -86,8 +84,6 @@ export const copy = {
     facts: [
       ['Trabajo', ['Plataforma web', 'Infraestructura', 'Seguridad', 'WordPress']],
       ['Antes', ['Neurona Digital, 2024 a 2026', 'Jump Yard, 2024 a 2025']],
-      ['Estudios', ['Diseño gráfico', 'Máster en marketing digital y big data']],
-      ['Idiomas', ['Castellano', 'Valenciano', 'Inglés']],
     ],
     learning: ['Aprendiendo', 'Hardware y electrónica'],
   },

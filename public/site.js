@@ -1,4 +1,4 @@
-// Theme button and language memory. Everything else on the page is plain HTML.
+// Theme button and language memory.
 (function () {
   function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   var root = document.documentElement;
@@ -7,7 +7,7 @@
   } catch (e) {}
   save('lang', root.lang);
 
-  // Before following the link, or "/" would send the visitor back to Spanish.
+  // Saved before the link opens, or "/" would send the visitor back to Spanish.
   document.querySelectorAll('[data-lang]').forEach(function (a) {
     a.addEventListener('click', function () { save('lang', a.dataset.lang); });
   });

@@ -76,6 +76,8 @@ dimensions reserves no space and causes layout shift.
 
 - No em-dashes. No emojis in the interface; inline stroke SVG icons instead.
 - Say what something is, not what it is like. No agency-brochure register.
+- No "X, not Y" contrasts, no closing morals, no middle dots, arrows or curly quotes in the copy. Code comments
+  follow the same rule: what it does, or why, in one line.
 - Numbers beat adjectives. If a figure exists in the source material, use it.
 - Claims stay checkable. When something has not been measured yet, say so on the
   page rather than implying a result.

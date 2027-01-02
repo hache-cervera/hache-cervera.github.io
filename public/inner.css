@@ -1,5 +1,4 @@
-/* Shared by the studies and the case pages, on top of each page's own styles:
-   same look as the home (site.css), flat and without decoration. */
+/* Studies and case pages: loaded after each page's own styles to match the home (site.css). */
 .glow, .deco, .grain { display: none !important; }
 body { font-weight: 450; }
 h1, .hero h1 { font-weight: 750 !important; letter-spacing: -0.035em !important; line-height: 1.04 !important; }

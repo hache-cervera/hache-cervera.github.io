@@ -35,4 +35,4 @@ Until January 2027 the home was a CV. That version is kept in the `version-cv` b
 
 ## How it's made
 
-I designed and built it pair-programming with Claude. I decide what gets built, question what the tool suggests and read every line that ships. The research scripts are made the same way; choosing what to measure and checking the odd cases by hand stays with me.
+I build it pair-programming with Claude. I decide what goes in and review the changes before they ship. The research scripts are made the same way, and I check the odd cases by hand.

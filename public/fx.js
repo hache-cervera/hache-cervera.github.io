@@ -1,15 +1,13 @@
-// What moves apart from the chip. Nothing here carries content: without it the page reads the same.
-// 1 letters   2 titles that widen with the scroll   3 drawings that assemble and figures that decode
-// 4 the pixels under the cursor   5 the page dissolving into the black footer   6 the theme switch
+// Decorative motion, off with prefers-reduced-motion. The chip is in src/chip.js.
 (function () {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var root = document.documentElement, $ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
   var clamp = function (v) { return Math.max(0, Math.min(1, v)); };
-  // fixed noise, so a pixel keeps its turn while the page moves back and forth
+  // same value for the same pixel every time, so scrolling back undoes the effect
   var noise = function (x, y) { var n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return n - Math.floor(n); };
   root.classList.add('fx');
 
-  /* 1. Hero: each letter is a span. They open one after another, and thin out near the cursor. */
+  /* 1. Hero: one element per letter, opened in order; they get thinner near the cursor. */
   var h1 = document.querySelector('.hero h1'), letters = [];
   if (h1) {
     h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim());
@@ -35,7 +33,7 @@
     });
   }
 
-  /* 2. Section titles go from narrow to wide as they come up. */
+  /* 2. Section titles widen with the scroll. */
   var titles = $('.head h1, .head h2');
   function widen() {
     titles.forEach(function (t) {
@@ -45,7 +43,7 @@
     });
   }
 
-  /* 3. Drawings put themselves together, figures decode. Once each. */
+  /* 3. Drawings appear piece by piece and figures shuffle, once each. */
   var DIGITS = '0123456789';
   $('.study .px, .project .px').forEach(function (svg) {
     [].forEach.call(svg.querySelectorAll('rect, g, path'), function (r, i, all) { r.style.setProperty('--d', Math.round(Math.random() * 420 + (i / all.length) * 260) + 'ms'); });
@@ -65,7 +63,7 @@
   }, { threshold: 0.35 });
   $('.study, .project').forEach(function (el) { show.observe(el); });
 
-  /* 4. The ground: a grid that only shows where the cursor has just been. */
+  /* 4. Pixel trail under the cursor. */
   var ground = document.createElement('canvas'), gx = ground.getContext('2d'), CELL = 26, lit = new Map(), last = null;
   ground.className = 'ground'; ground.setAttribute('aria-hidden', 'true'); document.body.prepend(ground);
   function light(x, y) {
@@ -77,7 +75,7 @@
     gx.clearRect(0, 0, ground.width, ground.height);
     lit.forEach(function (p, key) {
       p.k -= 0.017; if (p.k <= 0) { lit.delete(key); return; }
-      // steps, not a smooth fade: it goes out like a screen
+      // fades in 5 steps
       var a = Math.ceil(p.k * 5) / 5;
       gx.fillStyle = p.red ? 'rgba(236,65,40,' + a * 0.85 + ')' : 'rgba(128,130,126,' + a * 0.2 + ')';
       gx.fillRect(p.c * CELL, p.r * CELL, CELL - 2, CELL - 2);
@@ -90,7 +88,7 @@
   }, { passive: true });
   root.addEventListener('pointerleave', function () { last = null; thin(0, null); });
 
-  /* 5. The end of the page breaks into pixels until it is the black footer. */
+  /* 5. Black pixels fill the end of the page as the footer comes up. */
   var foot = document.querySelector('footer'), edge = document.createElement('canvas'), ex = edge.getContext('2d'), cols, rows, size, drawn = -1;
   edge.className = 'edge'; edge.setAttribute('aria-hidden', 'true'); foot.prepend(edge);
   function dissolve() {
@@ -98,12 +96,12 @@
     k = Math.round(k * 120) / 120; if (k === drawn) return; drawn = k;
     ex.clearRect(0, 0, edge.width, edge.height); ex.fillStyle = '#0F0F10';
     for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) {
-      var depth = (y + 1) / rows; // the rows by the footer fill first
-      if (noise(x, y) < depth * depth * 0.25 + k * 1.5 * depth - 0.28) { var l = Math.round(x * size), t = Math.round(y * size); ex.fillRect(l, t, Math.round((x + 1) * size) - l, Math.round((y + 1) * size) - t); } // whole pixels, no seams
+      var depth = (y + 1) / rows; // rows next to the footer fill first
+      if (noise(x, y) < depth * depth * 0.25 + k * 1.5 * depth - 0.28) { var l = Math.round(x * size), t = Math.round(y * size); ex.fillRect(l, t, Math.round((x + 1) * size) - l, Math.round((y + 1) * size) - t); } // rounded to avoid seams
     }
   }
 
-  /* 6. Theme: the new colour arrives in pixels from the button. */
+  /* 6. Theme switch: the new colour spreads in pixels from the button. */
   var cover = document.createElement('canvas'), cx = cover.getContext('2d'), busy = false;
   cover.className = 'cover'; cover.setAttribute('aria-hidden', 'true');
   window.pixelSwitch = function (from, colour, change) {

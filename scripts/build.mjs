@@ -5,7 +5,7 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto';
 import { buildSync } from 'esbuild';
 import { brands, copy, projects, studies } from '../src/content.mjs';
-import { art, cat, field } from '../src/pixels.mjs';
+import { art, cat, field, up } from '../src/pixels.mjs';
 
 const SITE = 'https://hache-cervera.github.io';
 const hash = (f) => createHash('sha256').update(readFileSync(f)).digest('hex').slice(0, 8);
@@ -28,7 +28,7 @@ const studyArt = {
   ibex: field(35, 0, 7),
 };
 
-// what the chip draws when a study is pointed at
+// Drawing the chip shows when a study is hovered or focused.
 const onChip = { quantum: 'fifteen', passwords: 'lock', certificates: 'paper', catalogues: 'photo', councils: 'hall', ibex: 'bot' };
 
 const studyRow = (s, lang, h) => {
@@ -113,6 +113,7 @@ ${main}
       <a href="https://www.npmjs.com/~hache-cervera">npm</a>${isHome ? '' : `
       <a href="#" data-cookies>Cookies</a>`}
       <span>© 2027 Ada (Hache) Cervera, Valencia</span>
+      <a class="top" href="#" aria-label="${t.top}"><b>${t.top}</b>${up}</a>
     </p>
   </footer>
 </body>

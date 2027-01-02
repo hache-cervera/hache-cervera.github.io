@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>¿Cómo de lentas y accesibles son las webs de los ayuntamientos? · Investigación · Hache Cervera</title>
+  <title>¿Cómo de lentas y accesibles son las webs de los ayuntamientos? | Investigación | Hache Cervera</title>
   <meta name="description" content="Investigación propia: velocidad (Lighthouse, móvil) y accesibilidad (axe, WCAG 2.1 AA) de las webs de los ayuntamientos de las 50 capitales de provincia, con los datos para descargar." />
   <link rel="canonical" href="https://hache-cervera.github.io/research/es/ayuntamientos/" />
   <link rel="alternate" hreflang="es" href="https://hache-cervera.github.io/research/es/ayuntamientos/" />
@@ -98,7 +98,7 @@
     @media (min-width: 768px) { .wrap { padding: 0 48px; } }
     a { color: inherit; }
 
-    /* ---------- Header ---------- */
+    /* Header */
     header { padding: 24px 0; border-bottom: 1px solid var(--line); }
     header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .back {
@@ -184,7 +184,7 @@
     :root[data-theme="dark"] .tbtn .ray { transform: rotate(var(--r)) translateY(-4px) scale(0.2); opacity: 0; }
     @media (prefers-reduced-motion: reduce) { .tbtn .sky, .tbtn .core, .tbtn .veil, .tbtn .ray { transition: none; } }
 
-    /* ---------- Hero ---------- */
+    /* Hero */
     .hero { position: relative; padding: 80px 24px 56px; }
     .hero > *:not(.glow):not(.deco) { position: relative; z-index: 1; }
     @media (min-width: 768px) { .hero { padding: 112px 48px 72px; } }
@@ -241,7 +241,7 @@
     }
     .alt:hover { color: var(--accent); border-color: var(--accent); }
 
-    /* ---------- Meta grid ---------- */
+    /* Meta grid */
     .meta {
       margin-top: 48px;
       display: grid;
@@ -262,8 +262,7 @@
     }
     .meta dd { margin-top: 4px; font-size: 0.9375rem; font-weight: 500; }
 
-    /* ---------- Sections ---------- */
-    /* overflow:hidden keeps the bleeding .glow circles from widening the page */
+    /* Sections */
     section, .hero { overflow: hidden; }
     section { position: relative; padding: 64px 0 80px; border-top: 1px solid var(--line); }
     section .wrap { position: relative; z-index: 1; }
@@ -303,7 +302,7 @@
       color: var(--accent);
     }
 
-    /* ---------- Panel quote ---------- */
+    /* Panel quote */
     .quote {
       margin-top: 40px;
       background: var(--panel);
@@ -315,7 +314,7 @@
     .quote p { color: rgba(242, 242, 242, 0.82); font-size: 1.0625rem; max-width: 48rem; }
     .quote strong { color: #fff; font-weight: 600; }
 
-    /* ---------- Stats ---------- */
+    /* Stats */
     .stats {
       margin-top: 40px;
       display: grid;
@@ -336,7 +335,7 @@
     }
     .stats span { display: block; margin-top: 8px; font-size: 0.8125rem; color: var(--muted); }
 
-    /* ---------- Sitemap ---------- */
+    /* Sitemap */
     .sitemap { margin-top: 40px; display: grid; gap: 12px; grid-template-columns: 1fr; }
     @media (min-width: 640px) { .sitemap { grid-template-columns: 1fr 1fr; } }
     @media (min-width: 1000px) { .sitemap { grid-template-columns: repeat(4, 1fr); } }
@@ -352,7 +351,7 @@
     .smap .top i { display: block; margin-top: 3px; font-style: normal; font-size: 0.6875rem; font-weight: 400; color: rgba(255, 255, 255, 0.55); }
     .smap .kid { border: 1px solid var(--line); background: var(--surface); padding: 9px 14px; font-size: 0.8125rem; color: var(--muted); }
 
-    /* ---------- Highlights ---------- */
+    /* Highlights */
     .hl { margin-top: 40px; display: grid; gap: 16px; grid-template-columns: 1fr; }
     @media (min-width: 640px) { .hl { grid-template-columns: 1fr 1fr; } }
     @media (min-width: 1000px) { .hl { grid-template-columns: repeat(3, 1fr); } }
@@ -369,7 +368,7 @@
     }
     .hl-item p { margin-top: 8px; font-size: 0.875rem; color: var(--muted); }
 
-    /* ---------- Timeline ---------- */
+    /* Timeline */
     .tl { margin-top: 48px; display: grid; gap: 24px; grid-template-columns: 1fr; list-style: none; }
     @media (min-width: 900px) { .tl { grid-template-columns: repeat(4, 1fr); } }
     .tl-step { border-top: 2px solid var(--line); padding-top: 16px; }
@@ -386,7 +385,7 @@
     .tl-step.now b { color: var(--accent); }
     .tl-step p { margin-top: 8px; font-size: 0.875rem; color: var(--muted); }
 
-    /* ---------- One article, three surfaces ---------- */
+    /* One article, three surfaces */
     .flow { margin-top: 40px; }
     .flow-src {
       border: 1px solid var(--ink);
@@ -410,7 +409,7 @@
     .flow-out b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1rem; }
     .flow-out span { display: block; margin-top: 8px; font-size: 0.875rem; color: var(--muted); }
 
-    /* ---------- Layers ---------- */
+    /* Layers */
     .layers { margin-top: 40px; display: flex; flex-direction: column; gap: 16px; }
     .layer { padding: 24px 26px; border-left: 3px solid; }
     .layer.l-seo { background: var(--seo-w); border-color: var(--seo); }
@@ -442,7 +441,7 @@
     .layer li:last-child { margin-bottom: 0; }
     .layer li strong { color: var(--ink); font-weight: 600; }
 
-    /* ---------- Component cards ---------- */
+    /* Component cards */
     .cards { margin-top: 40px; display: grid; gap: 24px; grid-template-columns: 1fr; }
     @media (min-width: 768px) { .cards { grid-template-columns: 1fr 1fr; } }
     .card { border: 1px solid var(--line); overflow: hidden; transition: border-color 0.3s ease; }
@@ -459,7 +458,7 @@
     .card h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; letter-spacing: -0.02em; }
     .card p { margin-top: 8px; font-size: 0.875rem; color: var(--muted); }
 
-    /* ---------- Stack ---------- */
+    /* Stack */
     .group { margin-top: 32px; }
     .group h3 {
       font-family: var(--font-display);
@@ -483,8 +482,8 @@
     }
     .tags li.key { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 
-    /* ---------- Tables ---------- */
-    /* Migration figures, stated as figures. */
+    /* Tables */
+    /* Migration figures */
     .figs { margin-top: 40px; display: grid; grid-template-columns: repeat(2, 1fr); border: 1px solid var(--line); }
     @media (min-width: 760px) { .figs { grid-template-columns: repeat(5, 1fr); } }
     .figs div { padding: 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -518,7 +517,7 @@
     td strong { color: var(--ink); font-weight: 600; }
     td:first-child { white-space: nowrap; }
 
-    /* ---------- CTA + footer ---------- */
+    /* CTA + footer */
     .cta { position: relative; background: var(--panel); color: #f2f2f2; border-top: none; overflow: hidden; }
     .cta .kicker { color: var(--accent); }
     .cta h2 { color: #fff; }
@@ -531,7 +530,7 @@
     footer .path { font-family: var(--font-display); }
     footer .path span { color: var(--accent); }
 
-    /* ---------- Reveal + lightbox ---------- */
+    /* Reveal + lightbox */
     .rv { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
     .rv.in { opacity: 1; transform: none; }
     @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
@@ -581,7 +580,6 @@
     html:not([data-theme='dark']) .kicker, html:not([data-theme='dark']) .section-label, html:not([data-theme='dark']) code { color: #AE2812; }
     html:not([data-theme='dark']) .btn { background: #AE2812; border-color: #AE2812; }
     html .cta .kicker { color: var(--accent); }
-    /* readability: larger body text on every study */
     body { font-size: 1.125rem; line-height: 1.6; }
     .prose, .section-intro, .list li { font-size: 1.125rem; line-height: 1.65; }
     .section-intro, .prose { max-width: 44rem; }
@@ -595,7 +593,6 @@
     .meta dd { font-size: 1.0625rem; }
     .hl-item p, .card p, .tl-step p, .layer li, .flow-out span { font-size: 1rem; }
     footer .wrap { font-size: 0.9375rem; }
-    /* hache: cat mark (signature) and profile links */
     .hleft { display: flex; align-items: center; gap: 16px; min-width: 0; }
     .mark { display: inline-flex; flex: none; color: var(--ink); line-height: 0; }
     .mark svg { width: 30px; height: auto; }
@@ -633,7 +630,6 @@
   <script src="/consent.js" defer></script>
   <script src="/stats.js" defer></script>
   <style>
-    /* Solid accent, no gradients: nothing gets clipped at the edges */
     .glow { display: none !important; }
     h1 em { background: none !important; color: var(--accent) !important; -webkit-text-fill-color: currentColor; animation: none !important; padding-right: 0.12em; }
   </style>
@@ -658,11 +654,11 @@
   <main>
     <div class="hero wrap">
       <span class="glow" style="top: -140px; right: -160px;" aria-hidden="true"></span>
-      <p class="kicker">/ Investigación · Webs públicas · Octubre 2026</p>
+      <p class="kicker">/ Investigación / Webs públicas / Octubre 2026</p>
       <h1>¿Cómo de lentas y <em>accesibles</em> son las webs de los ayuntamientos?</h1>
       <p class="lede">He medido las portadas de los ayuntamientos de las 50 capitales de provincia: cuánto tardan en un móvil normalito, cuánto pesan y cómo funcionan para alguien que no ve la pantalla. Son webs públicas: la gente las necesita para pedir cita o descargar un certificado.</p>
-      <dl class="meta"><div><dt>Webs</dt><dd>50, una por capital de provincia</dd></div><div><dt>Velocidad</dt><dd>Lighthouse, móvil simulado con 4G lenta, 3 veces, mediana. 4-oct-2026</dd></div><div><dt>Accesibilidad</dt><dd>axe-core contra WCAG 2.1 A y AA, escritorio el 4-oct, móvil el 5-oct</dd></div><div><dt>Revisado a mano</dt><dd>Botones, declaraciones y reflow a 320 px, 6-oct</dd></div><div><dt>Alcance</dt><dd>Solo la portada oficial</dd></div><div><dt>Datos</dt><dd><a href="../../data/city-councils-2026-10.csv">CSV</a> · <a href="../../data/city-councils-2026-10.json">JSON</a></dd></div></dl>
-      <p class="note"><strong>Lo que no está en esta página:</strong> culpables. No tengo datos de quién hizo cada web ni de qué se le pidió, así que no lo adivino.</p>
+      <dl class="meta"><div><dt>Webs</dt><dd>50, una por capital de provincia</dd></div><div><dt>Velocidad</dt><dd>Lighthouse, móvil simulado con 4G lenta, 3 veces, mediana. 4-oct-2026</dd></div><div><dt>Accesibilidad</dt><dd>axe-core contra WCAG 2.1 A y AA, escritorio el 4-oct, móvil el 5-oct</dd></div><div><dt>Revisado a mano</dt><dd>Botones, declaraciones y reflow a 320 px, 6-oct</dd></div><div><dt>Alcance</dt><dd>Solo la portada oficial</dd></div><div><dt>Datos</dt><dd><a href="../../data/city-councils-2026-10.csv">CSV</a>, <a href="../../data/city-councils-2026-10.json">JSON</a></dd></div></dl>
+      <p class="note"><strong>Sin culpables.</strong> No tengo datos de quién hizo cada web ni de qué se le pidió, así que no lo adivino.</p>
     </div>
 
     <section id="highlights">
@@ -683,23 +679,23 @@
 
     <section id="speed">
       <div class="wrap">
-        <p class="section-label">/ 01 · Velocidad</p>
-        <h2>Una experiencia nacional, medida</h2>
-        <p class="prose">La nota mediana en el móvil es 56 sobre 100 y 11 capitales no llegan a 50. Para ver lo principal de la portada, la mediana tarda 17 segundos, y Google lo considera lento a partir de 4. La portada mediana pesa casi 6 MB y 12 pasan de 10. Bilbao y Vitoria-Gasteiz fueron las más rápidas en esta medición.</p><p class="prose">La portada más pesada es la de Valladolid, con 34 MB, y aun así saca un 57: 32 de esos megas son dos vídeos que se descargan solos, pero la portada aparece en 13 segundos. Murcia pesa 30 MB, saca un 4 y, en la simulación, tarda más de dos minutos. La nota mide cuándo ves y puedes usar la página, no cuánto pesa.</p><p class="prose">En Salamanca, una sola foto de un coche eléctrico pesa 21,8 MB, más que 46 de las 50 portadas enteras. En Murcia, la foto de una nota de prensa pesa 5,9 MB. Imágenes subidas sin que nadie mire cuánto pesan.</p>
+        <p class="section-label">/ 01 / Velocidad</p>
+        <h2>17 segundos hasta ver lo principal</h2>
+        <p class="prose">La nota mediana en el móvil es 56 sobre 100 y 11 capitales no llegan a 50. Para ver lo principal de la portada, la mediana tarda 17 segundos, y Google lo considera lento a partir de 4. La portada mediana pesa casi 6 MB y 12 pasan de 10. Bilbao y Vitoria-Gasteiz fueron las más rápidas en esta medición.</p><p class="prose">La portada más pesada es la de Valladolid, con 34 MB, y aun así saca un 57: 32 de esos megas son dos vídeos que se descargan solos, pero la portada aparece en 13 segundos. Murcia pesa 30 MB, saca un 4 y, en la simulación, tarda más de dos minutos. La nota mide cuándo ves y puedes usar la página, no cuánto pesa.</p><p class="prose">En Salamanca, una sola foto de un coche eléctrico pesa 21,8 MB, más que 46 de las 50 portadas enteras. En Murcia, la foto de una nota de prensa pesa 5,9 MB.</p>
       </div>
     </section>
 
     <section id="accessibility">
       <div class="wrap">
-        <p class="section-label">/ 02 · Accesibilidad</p>
+        <p class="section-label">/ 02 / Accesibilidad</p>
         <h2>Usarlas sin ver la pantalla</h2>
-        <p class="prose">axe encontró errores WCAG 2.1 en 42 de 49 portadas en escritorio (23 con errores críticos) y en 46 de 49 en móvil (28 críticos). Toledo estaba caída en la medición de escritorio y Huesca en la de móvil. Las pruebas automáticas solo encuentran una parte: Deque midió en torno al 57 % de los problemas en volumen, así que la realidad es peor, no mejor.</p><p class="prose">El caso más claro: en el móvil, el botón del menú de Donostia, Huelva y Toledo no tiene nombre, y el lector de pantalla solo dice "botón". En Huelva el botón sí trae el texto "Toggle navigation" para lectores de pantalla, pero una regla del CSS para móvil, <code>.navbar-toggle span { display: none !important }</code>, lo oculta y el nombre accesible queda vacío. En Palma, axe marca 146 elementos, la mayoría enlaces sin texto: iconos de servicios con el nombre fuera del enlace.</p><div class="tbl fit" tabindex="0" role="region" aria-label="Lo que más falla (webs con al menos un fallo de cada tipo, de 49)"><table><thead><tr><th scope="col">Lo que más falla (webs con al menos un fallo de cada tipo, de 49)</th><th scope="col">/49</th></tr></thead><tbody><tr><th scope="row">Texto con poco contraste</th><td class="n">32</td></tr><tr><th scope="row">Código ARIA mal hecho</th><td class="n">22</td></tr><tr><th scope="row">Enlaces sin texto</th><td class="n">21</td></tr><tr><th scope="row">Botones sin nombre</th><td class="n">8</td></tr><tr><th scope="row">Imágenes sin texto alternativo</th><td class="n">7</td></tr><tr><th scope="row">Formularios sin etiqueta</th><td class="n">5</td></tr></tbody></table></div><p class="prose">A 320 px de ancho (WCAG 1.4.10, lo mismo que ampliar al 400 %), 12 webs obligan a desplazarse en horizontal y 5 no se adaptan al móvil: Ávila, Granada, Jaén, Soria y Bilbao. Declaraciones de accesibilidad: 24 dicen "parcialmente conforme", ninguna dice cumplir del todo, 6 citan normas ya sustituidas, 13 no se encuentran desde la portada y 7 no dicen su grado.</p>
+        <p class="prose">axe encontró errores WCAG 2.1 en 42 de 49 portadas en escritorio (23 con errores críticos) y en 46 de 49 en móvil (28 críticos). Toledo estaba caída en la medición de escritorio y Huesca en la de móvil. Las pruebas automáticas solo encuentran una parte: Deque midió en torno al 57 % de los problemas en volumen, así que habrá más de los que salen aquí.</p><p class="prose">El caso más claro: en el móvil, el botón del menú de Donostia, Huelva y Toledo no tiene nombre, y el lector de pantalla solo dice "botón". En Huelva el botón sí trae el texto "Toggle navigation" para lectores de pantalla, pero una regla del CSS para móvil, <code>.navbar-toggle span { display: none !important }</code>, lo oculta y el nombre accesible queda vacío. En Palma, axe marca 146 elementos, la mayoría enlaces sin texto: iconos de servicios con el nombre fuera del enlace.</p><div class="tbl fit" tabindex="0" role="region" aria-label="Lo que más falla (webs con al menos un fallo de cada tipo, de 49)"><table><thead><tr><th scope="col">Lo que más falla (webs con al menos un fallo de cada tipo, de 49)</th><th scope="col">/49</th></tr></thead><tbody><tr><th scope="row">Texto con poco contraste</th><td class="n">32</td></tr><tr><th scope="row">Código ARIA mal hecho</th><td class="n">22</td></tr><tr><th scope="row">Enlaces sin texto</th><td class="n">21</td></tr><tr><th scope="row">Botones sin nombre</th><td class="n">8</td></tr><tr><th scope="row">Imágenes sin texto alternativo</th><td class="n">7</td></tr><tr><th scope="row">Formularios sin etiqueta</th><td class="n">5</td></tr></tbody></table></div><p class="prose">A 320 px de ancho (WCAG 1.4.10, lo mismo que ampliar al 400 %), 12 webs obligan a desplazarse en horizontal y 5 no se adaptan al móvil: Ávila, Granada, Jaén, Soria y Bilbao. Declaraciones de accesibilidad: 24 dicen "parcialmente conforme", ninguna dice cumplir del todo, 6 citan normas ya sustituidas, 13 no se encuentran desde la portada y 7 no dicen su grado.</p>
       </div>
     </section>
 
     <section id="cities">
       <div class="wrap">
-        <p class="section-label">/ 03 · Las 50 capitales</p>
+        <p class="section-label">/ 03 / Las 50 capitales</p>
         <h2>Ciudad a ciudad, los dos estudios</h2>
         <div class="tbl stack grid" tabindex="0" role="region" aria-label="Ciudad"><table><caption>Nota y segundos: Lighthouse en móvil, 4-oct-2026. WCAG: elementos que fallan WCAG 2.1 A/AA según axe; en rojo, alguno crítico. Vacío: sin medir (León y Toledo daban error de servidor en la medición de velocidad; Toledo y Huesca estaban caídas en una de las de accesibilidad).</caption><thead><tr><th scope="col">Ciudad</th><th scope="col">Nota</th><th scope="col">Segundos</th><th scope="col">MB</th><th scope="col">WCAG escritorio</th><th scope="col">WCAG móvil</th><th scope="col">Declaración</th></tr></thead><tbody><tr><th scope="row">A Coruña</th><td class="n bad" data-label="Nota">38</td><td class="n" data-label="Segundos">17,2</td><td class="n" data-label="MB">2,7</td><td class="n" data-label="WCAG escritorio">5</td><td class="n" data-label="WCAG móvil">4</td><td data-label="Declaración">antigua</td></tr><tr><th scope="row">Albacete</th><td class="n bad" data-label="Nota">28</td><td class="n" data-label="Segundos">21,3</td><td class="n" data-label="MB">3,8</td><td class="n bad" data-label="WCAG escritorio">100</td><td class="n bad" data-label="WCAG móvil">53</td><td data-label="Declaración">antigua</td></tr><tr><th scope="row">Alicante</th><td class="n" data-label="Nota">62</td><td class="n" data-label="Segundos">8,2</td><td class="n" data-label="MB">1,4</td><td class="n" data-label="WCAG escritorio">0</td><td class="n" data-label="WCAG móvil">0</td><td data-label="Declaración">parcial</td></tr><tr><th scope="row">Almería</th><td class="n bad" data-label="Nota">46</td><td class="n" data-label="Segundos">12,1</td><td class="n" data-label="MB">4,7</td><td class="n bad" data-label="WCAG escritorio">10</td><td class="n bad" data-label="WCAG móvil">13</td><td data-label="Declaración">no vista</td></tr><tr><th scope="row">Ávila</th><td class="n" data-label="Nota">65</td><td class="n" data-label="Segundos">6,9</td><td class="n" data-label="MB">1,0</td><td class="n" data-label="WCAG escritorio">28</td><td class="n" data-label="WCAG móvil">28</td><td data-label="Declaración">no vista</td></tr><tr><th scope="row">Badajoz</th><td class="n bad" data-label="Nota">49</td><td class="n" data-label="Segundos">6,7</td><td class="n" data-label="MB">6,8</td><td class="n" data-label="WCAG escritorio">17</td><td class="n" data-label="WCAG móvil">8</td><td data-label="Declaración">parcial</td></tr><tr><th scope="row">Barcelona</th><td class="n" data-label="Nota">56</td><td class="n" data-label="Segundos">19,4</td><td class="n" data-label="MB">5,9</td><td class="n bad" data-label="WCAG escritorio">17</td><td class="n bad" data-label="WCAG móvil">19</td><td data-label="Declaración">parcial</td></tr><tr><th scope="row">Bilbao</th><td class="n" data-label="Nota">81</td><td class="n" data-label="Segundos">3,5</td><td class="n" data-label="MB">2,2</td><td class="n bad" data-label="WCAG escritorio">4</td><td class="n bad" data-label="WCAG móvil">4</td><td data-label="Declaración">no dice</td></tr><tr><th scope="row">Burgos</th><td class="n" data-label="Nota">55</td><td class="n" data-label="Segundos">21,2</td><td class="n" data-label="MB">7,2</td><td class="n bad" data-label="WCAG escritorio">14</td><td class="n bad" data-label="WCAG móvil">7</td><td data-label="Declaración">antigua</td></tr><tr><th scope="row">Cáceres</th><td class="n" data-label="Nota">55</td><td class="n" data-label="Segundos">19,4</td><td class="n" data-label="MB">22,4</td><td class="n" data-label="WCAG escritorio">38</td><td class="n bad" data-label="WCAG móvil">48</td><td data-label="Declaración">no vista</td></tr><tr><th scope="row">Cádiz</th><td class="n" data-label="Nota">64</td><td class="n" data-label="Segundos">7,1</td><td class="n" data-label="MB">1,9</td><td class="n" data-label="WCAG escritorio">11</td><td class="n" data-label="WCAG móvil">11</td><td data-label="Declaración">parcial</td></tr><tr><th scope="row">Castellón de la Plana</th><td class="n" data-label="Nota">55</td><td class="n" data-label="Segundos">17,2</td><td class="n" data-label="MB">3,1</td><td class="n" data-label="WCAG escritorio">14</td><td class="n" data-label="WCAG móvil">16</td><td data-label="Declaración">parcial</td></tr><tr><th scope="row">Ciudad Real</th><td class="n" data-label="Nota">53</td><td class="n" data-label="Segundos">23,5</td><td class="n" data-label="MB">9,0</td><td class="n" data-label="WCAG escritorio">7</td><td class="n" data-label="WCAG móvil">7</td><td data-label="Declaración">no dice</td></tr><tr><th scope="row">Córdoba</th><td class="n" data-label="Nota">51</td><td class="n" data-label="Segundos">12,6</td><td class="n" data-label="MB">14,6</td><td class="n" data-label="WCAG escritorio">3</td><td class="n" data-label="WCAG móvil">2</td><td data-label="Declaración">parcial</td></tr><tr><th scope="row">Cuenca</th><td class="n" data-label="Nota">61</td><td class="n" data-label="Segundos">12,1</td><td class="n" data-label="MB">1,8</td><td class="n bad" data-label="WCAG escritorio">15</td><td class="n bad" data-label="WCAG móvil">16</td><td data-label="Declaración">parcial</td></tr><tr><th scope="row">Donostia-San Sebastián</th><td class="n bad" data-label="Nota">45</td><td class="n" data-label="Segundos">8,8</td><td class="n" data-label="MB">2,4</td><td class="n bad" data-label="WCAG escritorio">12</td><td class="n bad" data-label="WCAG móvil">4</td><td data-label="Declaración">no dice</td></tr><tr><th scope="row">Girona</th><td class="n" data-label="Nota">58</td><td class="n" data-label="Segundos">13,4</td><td class="n" data-label="MB">2,4</td><td class="n bad" data-label="WCAG escritorio">31</td><td class="n bad" data-label="WCAG móvil">35</td><td data-label="Declaración">no vista</td></tr><tr><th scope="row">Granada</th><td class="n" data-label="Nota">62</td><td class="n" data-label="Segundos">8,5</td><td class="n" data-label="MB">1,1</td><td class="n bad" data-label="WCAG escritorio">4</td><td class="n bad" data-label="WCAG móvil">4</td><td data-label="Declaración">no dice</td></tr><tr><th scope="row">Guadalajara</th><td class="n" data-label="Nota">59</td><td class="n" data-label="Segundos">16,7</td><td class="n" data-label="MB">2,8</td><td class="n bad" data-label="WCAG escritorio">31</td><td class="n" data-label="WCAG móvil">26</td><td data-label="Declaración">no dice</td></tr><tr><th scope="row">Huelva</th><td class="n bad" data-label="Nota">46</td><td class="n" data-label="Segundos">23,3</td><td class="n" data-label="MB">7,3</td><td class="n" data-label="WCAG escritorio">0</td><td class="n bad" data-label="WCAG móvil">1</td><td data-label="Declaración">no vista</td></tr><tr><th scope="row">Huesca</th><td class="n" data-label="Nota">52</td><td class="n" data-label="Segundos">53,8</td><td class="n" data-label="MB">14,8</td><td class="n bad" data-label="WCAG escritorio">18</td><td class="n" data-label="WCAG móvil"></td><td data-label="Declaración">no vista</td></tr><tr><th scope="row">Jaén</th><td class="n" data-label="Nota">64</td><td class="n" data-label="Segundos">46,2</td><td class="n" data-label="MB">8,4</td><td class="n bad" data-label="WCAG escritorio">9</td><td class="n bad" data-label="WCAG móvil">9</td><td data-label="Declaración">no vista</td></tr><tr><th scope="row">Las Palmas de Gran Canaria</th><td class="n bad" data-label="Nota">26</td><td class="n" data-label="Segundos">40,9</td><td class="n" data-label="MB">15,9</td><td class="n" data-label="WCAG escritorio">27</td><td class="n" data-label="WCAG móvil">24</td><td data-label="Declaración">parcial</td></tr><tr><th scope="row">León</th><td class="n" data-label="Nota"></td><td class="n" data-label="Segundos"></td><td class="n" data-label="MB"></td><td class="n" data-label="WCAG escritorio">5</td><td class="n bad" data-label="WCAG móvil">12</td><td data-label="Declaración">no vista</td></tr><tr><th scope="row">Lleida</th><td class="n" data-label="Nota">55</td><td class="n" data-label="Segundos">39,8</td><td class="n" data-label="MB">11,1</td><td class="n" data-label="WCAG escritorio">2</td><td class="n bad" data-label="WCAG móvil">2</td><td data-label="Declaración">parcial</td></tr><tr><th scope="row">Logroño</th><td class="n bad" data-label="Nota">42</td><td class="n" data-label="Segundos">35,9</td><td class="n" data-label="MB">19,0</td><td class="n" data-label="WCAG escritorio">0</td><td class="n" data-label="WCAG móvil">0</td><td data-label="Declaración">no dice</td></tr><tr><th scope="row">Lugo</th><td class="n" data-label="Nota">56</td><td class="n" data-label="Segundos">19,3</td><td class="n" data-label="MB">4,1</td><td class="n" data-label="WCAG escritorio">44</td><td class="n" data-label="WCAG móvil">38</td><td data-label="Declaración">no vista</td></tr><tr><th scope="row">Madrid</th><td class="n" data-label="Nota">63</td><td class="n" data-label="Segundos">14,1</td><td class="n" data-label="MB">3,3</td><td class="n bad" data-label="WCAG escritorio">12</td><td class="n bad" data-label="WCAG móvil">15</td><td data-label="Declaración">parcial</td></tr><tr><th scope="row">Málaga</th><td class="n bad" data-label="Nota">28</td><td class="n" data-label="Segundos">39,4</td><td class="n" data-label="MB">9,3</td><td class="n bad" data-label="WCAG escritorio">11</td><td class="n bad" data-label="WCAG móvil">7</td><td data-label="Declaración">parcial</td></tr><tr><th scope="row">Murcia</th><td class="n bad" data-label="Nota">4</td><td class="n" data-label="Segundos">124,2</td><td class="n" data-label="MB">30,5</td><td class="n" data-label="WCAG escritorio">14</td><td class="n" data-label="WCAG móvil">12</td><td data-label="Declaración">no dice</td></tr><tr><th scope="row">Ourense</th><td class="n" data-label="Nota">62</td><td class="n" data-label="Segundos">6,5</td><td class="n" data-label="MB">8,9</td><td class="n" data-label="WCAG escritorio">21</td><td class="n" data-label="WCAG móvil">4</td><td data-label="Declaración">parcial</td></tr><tr><th scope="row">Oviedo</th><td class="n" data-label="Nota">58</td><td class="n" data-label="Segundos">14,6</td><td class="n" data-label="MB">3,7</td><td class="n bad" data-label="WCAG escritorio">52</td><td class="n bad" data-label="WCAG móvil">42</td><td data-label="Declaración">no vista</td></tr><tr><th scope="row">Palencia</th><td class="n" data-label="Nota">58</td><td class="n" data-label="Segundos">6,8</td><td class="n" data-label="MB">20,9</td><td class="n" data-label="WCAG escritorio">0</td><td class="n" data-label="WCAG móvil">1</td><td data-label="Declaración">parcial</td></tr><tr><th scope="row">Palma</th><td class="n" data-label="Nota">53</td><td class="n" data-label="Segundos">14,8</td><td class="n" data-label="MB">5,6</td><td class="n bad" data-label="WCAG escritorio">146</td><td class="n bad" data-label="WCAG móvil">133</td><td data-label="Declaración">antigua</td></tr><tr><th scope="row">Pamplona</th><td class="n" data-label="Nota">58</td><td class="n" data-label="Segundos">32,6</td><td class="n" data-label="MB">7,8</td><td class="n bad" data-label="WCAG escritorio">7</td><td class="n bad" data-label="WCAG móvil">15</td><td data-label="Declaración">parcial</td></tr><tr><th scope="row">Pontevedra</th><td class="n" data-label="Nota">54</td><td class="n" data-label="Segundos">10,7</td><td class="n" data-label="MB">1,5</td><td class="n bad" data-label="WCAG escritorio">3</td><td class="n" data-label="WCAG móvil">3</td><td data-label="Declaración">parcial</td></tr><tr><th scope="row">Salamanca</th><td class="n" data-label="Nota">54</td><td class="n" data-label="Segundos">89,2</td><td class="n" data-label="MB">30,4</td><td class="n" data-label="WCAG escritorio">1</td><td class="n" data-label="WCAG móvil">1</td><td data-label="Declaración">parcial</td></tr><tr><th scope="row">Santa Cruz de Tenerife</th><td class="n" data-label="Nota">53</td><td class="n" data-label="Segundos">38,4</td><td class="n" data-label="MB">13,3</td><td class="n" data-label="WCAG escritorio">43</td><td class="n" data-label="WCAG móvil">39</td><td data-label="Declaración">parcial</td></tr><tr><th scope="row">Santander</th><td class="n" data-label="Nota">56</td><td class="n" data-label="Segundos">19,1</td><td class="n" data-label="MB">3,2</td><td class="n bad" data-label="WCAG escritorio">14</td><td class="n bad" data-label="WCAG móvil">17</td><td data-label="Declaración">no vista</td></tr><tr><th scope="row">Segovia</th><td class="n" data-label="Nota">59</td><td class="n" data-label="Segundos">11,3</td><td class="n" data-label="MB">1,3</td><td class="n bad" data-label="WCAG escritorio">2</td><td class="n bad" data-label="WCAG móvil">1</td><td data-label="Declaración">parcial</td></tr><tr><th scope="row">Sevilla</th><td class="n" data-label="Nota">56</td><td class="n" data-label="Segundos">26,9</td><td class="n" data-label="MB">4,7</td><td class="n" data-label="WCAG escritorio">7</td><td class="n" data-label="WCAG móvil">11</td><td data-label="Declaración">parcial</td></tr><tr><th scope="row">Soria</th><td class="n" data-label="Nota">69</td><td class="n" data-label="Segundos">7,3</td><td class="n" data-label="MB">0,8</td><td class="n bad" data-label="WCAG escritorio">3</td><td class="n bad" data-label="WCAG móvil">3</td><td data-label="Declaración">no vista</td></tr><tr><th scope="row">Tarragona</th><td class="n" data-label="Nota">51</td><td class="n" data-label="Segundos">32,6</td><td class="n" data-label="MB">6,6</td><td class="n" data-label="WCAG escritorio">0</td><td class="n bad" data-label="WCAG móvil">1</td><td data-label="Declaración">parcial</td></tr><tr><th scope="row">Teruel</th><td class="n" data-label="Nota">64</td><td class="n" data-label="Segundos">34,5</td><td class="n" data-label="MB">9,6</td><td class="n bad" data-label="WCAG escritorio">17</td><td class="n bad" data-label="WCAG móvil">17</td><td data-label="Declaración">antigua</td></tr><tr><th scope="row">Toledo</th><td class="n" data-label="Nota"></td><td class="n" data-label="Segundos"></td><td class="n" data-label="MB"></td><td class="n" data-label="WCAG escritorio"></td><td class="n bad" data-label="WCAG móvil">24</td><td data-label="Declaración">antigua</td></tr><tr><th scope="row">Valencia</th><td class="n bad" data-label="Nota">49</td><td class="n" data-label="Segundos">27,0</td><td class="n" data-label="MB">14,1</td><td class="n" data-label="WCAG escritorio">0</td><td class="n bad" data-label="WCAG móvil">2</td><td data-label="Declaración">parcial</td></tr><tr><th scope="row">Valladolid</th><td class="n" data-label="Nota">57</td><td class="n" data-label="Segundos">13,2</td><td class="n" data-label="MB">34,2</td><td class="n" data-label="WCAG escritorio">3</td><td class="n bad" data-label="WCAG móvil">4</td><td data-label="Declaración">parcial</td></tr><tr><th scope="row">Vitoria-Gasteiz</th><td class="n" data-label="Nota">92</td><td class="n" data-label="Segundos">3,1</td><td class="n" data-label="MB">1,0</td><td class="n" data-label="WCAG escritorio">0</td><td class="n" data-label="WCAG móvil">0</td><td data-label="Declaración">parcial</td></tr><tr><th scope="row">Zamora</th><td class="n" data-label="Nota">55</td><td class="n" data-label="Segundos">25,3</td><td class="n" data-label="MB">9,0</td><td class="n bad" data-label="WCAG escritorio">35</td><td class="n bad" data-label="WCAG móvil">30</td><td data-label="Declaración">no vista</td></tr><tr><th scope="row">Zaragoza</th><td class="n" data-label="Nota">63</td><td class="n" data-label="Segundos">16,6</td><td class="n" data-label="MB">5,3</td><td class="n" data-label="WCAG escritorio">4</td><td class="n" data-label="WCAG móvil">4</td><td data-label="Declaración">parcial</td></tr></tbody></table></div>
       </div>
@@ -707,7 +703,7 @@
 
     <section id="wcag">
       <div class="wrap">
-        <p class="section-label">/ 04 · WCAG</p>
+        <p class="section-label">/ 04 / WCAG</p>
         <h2>Qué son las WCAG, versión a versión</h2>
         <p class="prose">Las Pautas de Accesibilidad para el Contenido Web (WCAG) son la norma técnica del W3C para que una web la puedan usar personas con discapacidad: personas ciegas con lector de pantalla, quien navega solo con el teclado, personas con baja visión, personas sordas, personas con discapacidad cognitiva. Se ordenan en cuatro principios: el contenido tiene que ser perceptible, operable, comprensible y robusto.</p><p class="prose">Cada regla es un "criterio de conformidad" con un nivel: A (el mínimo), AA y AAA. Las leyes piden el <strong>nivel AA</strong>, que significa cumplir todos los criterios A y AA. Ninguna ley exige el AAA completo.</p><div class="tbl stack" tabindex="0" role="region" aria-label="Versión"><table><thead><tr><th scope="col">Versión</th><th scope="col">Año</th><th scope="col">Qué añadió</th></tr></thead><tbody><tr><th scope="row">WCAG 1.0</th><td class="n" data-label="Año">1999</td><td data-label="Qué añadió">La primera, pensada para el HTML de la época. Sustituida.</td></tr><tr><th scope="row">WCAG 2.0</th><td class="n" data-label="Año">2008</td><td data-label="Qué añadió">Reglas independientes de la tecnología y los niveles A/AA/AAA. También es la ISO/IEC 40500:2012.</td></tr><tr><th scope="row">WCAG 2.1</th><td class="n" data-label="Año">2018</td><td data-label="Qué añadió">17 criterios nuevos para móvil, baja visión y discapacidad cognitiva: adaptarse a 320 px (1.4.10), contraste de iconos y controles (1.4.11), espaciado del texto, orientación de la pantalla, gestos con el puntero, mensajes de estado.</td></tr><tr><th scope="row">WCAG 2.2</th><td class="n" data-label="Año">2023</td><td data-label="Qué añadió">9 criterios nuevos: que el foco no quede tapado por barras fijas (2.4.11), alternativas a arrastrar (2.5.7), objetivos de al menos 24 px (2.5.8), ayuda siempre en el mismo sitio, no pedir dos veces el mismo dato y accesos sin acertijos (3.3.8). Elimina el 4.1.1, Procesamiento.</td></tr><tr><th scope="row">WCAG 3.0</th><td class="n" data-label="Año">borrador</td><td data-label="Qué añadió">Una reescritura completa que el W3C aún está preparando. Todavía no es norma.</td></tr></tbody></table></div>
         <h3 class="subh">¿Una carga? Lo que piden y lo que no</h3>
@@ -719,23 +715,23 @@
           <li><strong>Webs más fáciles de usar.</strong> Contraste para leer con el sol de frente, subtítulos para ver un vídeo sin sonido, páginas que no se rompen al ampliar.</li>
           <li><strong>Un criterio que se puede comprobar.</strong> Sin WCAG, "accesible" sería una opinión. Con ellas hay una lista que se puede pedir al encargar una web y revisar al entregarla.</li>
         </ul>
-        <p class="prose">También tienen costes, y conviene decirlo: una paleta de marca muy clara puede no llegar al contraste que pide el texto, subtitular vídeos lleva tiempo y arreglar una web vieja que se hizo mal sale caro. Si se tienen en cuenta desde el principio, el coste es mucho menor.</p>
+        <p class="prose">También tienen costes: una paleta de marca muy clara puede no llegar al contraste que pide el texto, subtitular vídeos lleva tiempo y arreglar una web vieja que se hizo mal sale caro. Si se tienen en cuenta desde el principio, el coste es mucho menor.</p>
       </div>
     </section>
 
     <section id="law">
       <div class="wrap">
-        <p class="section-label">/ 05 · La ley</p>
+        <p class="section-label">/ 05 / La ley</p>
         <h2>Qué versión es obligatoria, y dónde</h2>
-        <div class="tbl stack" tabindex="0" role="region" aria-label="Dónde"><table><thead><tr><th scope="col">Dónde</th><th scope="col">A quién</th><th scope="col">Qué exige</th></tr></thead><tbody><tr><th scope="row">España, sector público</th><td data-label="A quién">Webs y apps de las administraciones (RD 1112/2018, que traspone la Directiva europea 2016/2102)</td><td data-label="Qué exige">WCAG 2.1 AA a través de la EN 301 549 v3.2.1, declaración de accesibilidad enlazada como "Accesibilidad" desde todas las páginas, canal de quejas y revisiones periódicas</td></tr><tr><th scope="row">España, sector privado</th><td data-label="A quién">Ciertos productos y servicios: comercio electrónico, banca, transporte, libros electrónicos, telecomunicaciones (Ley 11/2023, que traspone la Ley Europea de Accesibilidad 2019/882), aplicable desde el 28 de junio de 2025</td><td data-label="Qué exige">La misma norma EN 301 549. Las microempresas que prestan servicios están exentas</td></tr><tr><th scope="row">Unión Europea, lo próximo</th><td data-label="A quién">Los dos casos anteriores</td><td data-label="Qué exige">La EN 301 549 v4.1.1, publicada el 2 de septiembre de 2026, pasa a WCAG 2.2. Será obligatoria cuando se cite en el Diario Oficial de la UE, previsto para el 16 de diciembre de 2026</td></tr><tr><th scope="row">Reino Unido</th><td data-label="A quién">Organismos del sector público</td><td data-label="Qué exige">WCAG 2.2 AA</td></tr><tr><th scope="row">Estados Unidos</th><td data-label="A quién">Gobiernos estatales y locales (ADA, título II, norma de 2024)</td><td data-label="Qué exige">WCAG 2.1 AA. Una norma provisional de abril de 2026 retrasó los plazos a abril de 2027 (más de 50.000 habitantes) y abril de 2028 (el resto)</td></tr></tbody></table></div><p class="prose">Así que los 50 ayuntamientos de este estudio tienen que cumplir las WCAG 2.1 AA desde 2018, y las 2.2 cuando se cite la nueva norma. Las WCAG son el suelo, no el techo, y muchas de estas webs no llegan ni al suelo.</p>
+        <div class="tbl stack" tabindex="0" role="region" aria-label="Dónde"><table><thead><tr><th scope="col">Dónde</th><th scope="col">A quién</th><th scope="col">Qué exige</th></tr></thead><tbody><tr><th scope="row">España, sector público</th><td data-label="A quién">Webs y apps de las administraciones (RD 1112/2018, que traspone la Directiva europea 2016/2102)</td><td data-label="Qué exige">WCAG 2.1 AA a través de la EN 301 549 v3.2.1, declaración de accesibilidad enlazada como "Accesibilidad" desde todas las páginas, canal de quejas y revisiones periódicas</td></tr><tr><th scope="row">España, sector privado</th><td data-label="A quién">Ciertos productos y servicios: comercio electrónico, banca, transporte, libros electrónicos, telecomunicaciones (Ley 11/2023, que traspone la Ley Europea de Accesibilidad 2019/882), aplicable desde el 28 de junio de 2025</td><td data-label="Qué exige">La misma norma EN 301 549. Las microempresas que prestan servicios están exentas</td></tr><tr><th scope="row">Unión Europea, lo próximo</th><td data-label="A quién">Los dos casos anteriores</td><td data-label="Qué exige">La EN 301 549 v4.1.1, publicada el 2 de septiembre de 2026, pasa a WCAG 2.2. Será obligatoria cuando se cite en el Diario Oficial de la UE, previsto para el 16 de diciembre de 2026</td></tr><tr><th scope="row">Reino Unido</th><td data-label="A quién">Organismos del sector público</td><td data-label="Qué exige">WCAG 2.2 AA</td></tr><tr><th scope="row">Estados Unidos</th><td data-label="A quién">Gobiernos estatales y locales (ADA, título II, norma de 2024)</td><td data-label="Qué exige">WCAG 2.1 AA. Una norma provisional de abril de 2026 retrasó los plazos a abril de 2027 (más de 50.000 habitantes) y abril de 2028 (el resto)</td></tr></tbody></table></div><p class="prose">Así que los 50 ayuntamientos de este estudio tienen que cumplir las WCAG 2.1 AA desde 2018, y las 2.2 cuando se cite la nueva norma. Las WCAG son el mínimo, y muchas de estas webs no llegan.</p>
       </div>
     </section>
 
     <section id="method">
       <div class="wrap">
-        <p class="section-label">/ 06 · Método</p>
+        <p class="section-label">/ 06 / Método</p>
         <h2>Cómo lo medí y sus límites</h2>
-        <ul class="list"><li>Velocidad: Lighthouse, el motor de PageSpeed Insights, con un móvil normalito simulado y 4G lenta. Cada web, tres veces, y me quedo con la mediana: unas 150 mediciones. Lo repetí a mano en PageSpeed: casi todas se movieron menos de 10 puntos; la que más, Vitoria, de 92 a 65. Fíate más del orden que del número exacto.</li><li>El peso es el dato más estable: 30 MB son 30 MB, mida quien mida.</li><li>Es una prueba de laboratorio con un móvil simulado, no datos de usuarios reales, y solo de la portada.</li><li>almeria.es no es el Ayuntamiento, es la Diputación: la web correcta hubo que buscarla a mano.</li><li>Accesibilidad: axe-core 4.13 contra WCAG 2.1 A y AA. Descarté dos detectores por no ser fiables: el del foco invisible y el de "saltar al contenido".</li></ul><p class="prose"><strong>Fuentes:</strong> <a href="https://www.w3.org/WAI/standards-guidelines/wcag/">W3C: resumen de las WCAG</a> · <a href="https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/">Novedades de las WCAG 2.2</a> · <a href="https://www.deque.com/blog/en-301-549-v4-1-1-is-final-what-changed-what-it-means-and-what-you-should-do/">EN 301 549 v4.1.1 (Deque)</a> · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2018-12699">RD 1112/2018 (BOE)</a> · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2023-11022">Ley 11/2023 (BOE)</a> · <a href="https://www.jdsupra.com/legalnews/department-of-justice-delays-compliance-2688927/">Plazos del ADA, título II (JD Supra)</a></p>
+        <ul class="list"><li>Velocidad: Lighthouse, el motor de PageSpeed Insights, con un móvil normalito simulado y 4G lenta. Cada web, tres veces, y me quedo con la mediana: unas 150 mediciones. Lo repetí a mano en PageSpeed: casi todas se movieron menos de 10 puntos; la que más, Vitoria, de 92 a 65. Fíate más del orden que del número exacto.</li><li>El peso es el dato más estable: 30 MB son 30 MB, mida quien mida.</li><li>Es una prueba de laboratorio con un móvil simulado, no datos de usuarios reales, y solo de la portada.</li><li>almeria.es no es el Ayuntamiento, es la Diputación: la web correcta hubo que buscarla a mano.</li><li>Accesibilidad: axe-core 4.13 contra WCAG 2.1 A y AA. Descarté dos detectores por no ser fiables: el del foco invisible y el de "saltar al contenido".</li></ul><p class="prose"><strong>Fuentes:</strong> <a href="https://www.w3.org/WAI/standards-guidelines/wcag/">W3C: resumen de las WCAG</a>, <a href="https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/">Novedades de las WCAG 2.2</a>, <a href="https://www.deque.com/blog/en-301-549-v4-1-1-is-final-what-changed-what-it-means-and-what-you-should-do/">EN 301 549 v4.1.1 (Deque)</a>, <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2018-12699">RD 1112/2018 (BOE)</a>, <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2023-11022">Ley 11/2023 (BOE)</a>, <a href="https://www.jdsupra.com/legalnews/department-of-justice-delays-compliance-2688927/">Plazos del ADA, título II (JD Supra)</a></p>
       </div>
     </section>
 
@@ -746,8 +742,8 @@
   <section class="cta" id="contact">
     <div class="wrap">
       <p class="kicker">/ Siguiente</p>
-      <h2>Compruebo antes de publicar.</h2>
-      <p>Los scripts los hice con ayuda de Claude. Qué medir, las comprobaciones a mano y los números que descarté fueron cosa mía. Si ves algo que no cuadra, escríbeme.</p>
+      <h2>¿Algo no cuadra?</h2>
+      <p>Los scripts los hice con ayuda de Claude. Qué medir, las comprobaciones a mano y los números que descarté fueron cosa mía. Si ves un error, escríbeme.</p>
       <div class="actions">
         <a class="btn" href="mailto:hi.hache.cervera@gmail.com?subject=City%20council%20research">Escríbeme</a>
         <a class="alt" href="../../data/city-councils-2026-10.csv">Descargar los datos</a>
@@ -757,8 +753,7 @@
   </main>
   <footer>
     <div class="wrap">
-      <p class="sign"><svg class="cat" viewBox="0 0 18 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1 0h1v1h-1zM16 0h1v1h-1zM1 1h2v1h-2zM15 1h2v1h-2zM1 2h3v1h-3zM14 2h3v1h-3zM1 3h4v1h-4zM13 3h4v1h-4zM1 4h16v1h-16zM0 5h18v1h-18zM0 6h3v1h-3zM4 6h14v1h-14zM0 7h4v1h-4zM5 7h13v1h-13zM0 8h5v1h-5zM6 8h12v1h-12zM0 9h4v1h-4zM5 9h13v1h-13zM0 10h3v1h-3zM4 10h7v1h-7zM15 10h3v1h-3zM0 11h8v1h-8zM10 11h8v1h-8zM0 12h7v1h-7zM8 12h2v1h-2zM11 12h7v1h-7zM0 13h8v1h-8zM10 13h8v1h-8zM1 14h16v1h-16zM2 15h14v1h-14zM3 16h12v1h-12z"/><path class="acc" d="M11 10h4v1h-4z"/></svg>&copy; 2027 Ada (hache) Cervera. Hecho a mano en Valencia. <a href="#" data-cookies>Cookies</a></p>
-      <p class="path">Infrastructure <span>&rarr;</span> CMS <span>&rarr;</span> Search <span>&rarr;</span> Operations</p>
+      <p class="sign"><svg class="cat" viewBox="0 0 18 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1 0h1v1h-1zM16 0h1v1h-1zM1 1h2v1h-2zM15 1h2v1h-2zM1 2h3v1h-3zM14 2h3v1h-3zM1 3h4v1h-4zM13 3h4v1h-4zM1 4h16v1h-16zM0 5h18v1h-18zM0 6h3v1h-3zM4 6h14v1h-14zM0 7h4v1h-4zM5 7h13v1h-13zM0 8h5v1h-5zM6 8h12v1h-12zM0 9h4v1h-4zM5 9h13v1h-13zM0 10h3v1h-3zM4 10h7v1h-7zM15 10h3v1h-3zM0 11h8v1h-8zM10 11h8v1h-8zM0 12h7v1h-7zM8 12h2v1h-2zM11 12h7v1h-7zM0 13h8v1h-8zM10 13h8v1h-8zM1 14h16v1h-16zM2 15h14v1h-14zM3 16h12v1h-12z"/><path class="acc" d="M11 10h4v1h-4z"/></svg>&copy; 2027 Ada (hache) Cervera. Valencia. <a href="#" data-cookies>Cookies</a></p>
       <p class="social"><a href="https://github.com/hache-cervera">GitHub</a><a href="https://www.npmjs.com/~hache-cervera">npm</a><a href="https://www.linkedin.com/in/hache-cervera">LinkedIn</a></p>
     </div>
   </footer>

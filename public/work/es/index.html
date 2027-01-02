@@ -6,13 +6,13 @@
   <link rel="canonical" href="https://hache-cervera.github.io/work/es/" />
   <link rel="alternate" hreflang="en" href="https://hache-cervera.github.io/work/" />
   <link rel="alternate" hreflang="es" href="https://hache-cervera.github.io/work/es/" />
-  <title>Trabajo · Hache Cervera</title>
+  <title>Trabajo | Hache Cervera</title>
   <meta
     name="description"
     content="Trabajo seleccionado de Ada (hache) Cervera: plataforma web y operativa WordPress, SEO técnico, GEO y rendimiento, y webs para clientes como DECOPAM, Family Park y Football School Cañada Blanch."
   />
   <meta name="robots" content="noindex, nofollow" />
-  <meta property="og:title" content="Hache Cervera · Trabajo seleccionado" />
+  <meta property="og:title" content="Hache Cervera | Trabajo seleccionado" />
   <meta property="og:description" content="Plataforma web y operativa WordPress, SEO técnico, GEO y webs. Una selección de trabajo para clientes." />
   <meta property="og:image" content="https://hache-cervera.github.io/work/img/og.jpg" />
   <meta property="og:type" content="website" />
@@ -66,7 +66,6 @@
     }
     ::selection { background: var(--accent); color: #fff; }
 
-    /* Film grain, same as the main site */
     .grain {
       position: fixed;
       inset: 0;
@@ -77,7 +76,6 @@
       background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%25" height="100%25" filter="url(%23n)"/></svg>');
     }
 
-    /* Soft orange glows and floating accent squares, echoing the home page */
     .glow {
       position: absolute;
       width: 480px;
@@ -102,7 +100,7 @@
 
     a { color: inherit; }
 
-    /* ---------- Header ---------- */
+    /* Header */
     header {
       padding: 24px 0;
       border-bottom: 1px solid var(--line);
@@ -196,7 +194,7 @@
     :root[data-theme="dark"] .tbtn .ray { transform: rotate(var(--r)) translateY(-4px) scale(0.2); opacity: 0; }
     @media (prefers-reduced-motion: reduce) { .tbtn .sky, .tbtn .core, .tbtn .veil, .tbtn .ray { transition: none; } }
 
-    /* ---------- Hero ---------- */
+    /* Hero */
     .hero { position: relative; padding: 96px 24px 64px; }
     .hero > *:not(.glow):not(.deco) { position: relative; z-index: 1; }
     @media (min-width: 768px) { .hero { padding: 128px 48px 96px; } }
@@ -233,7 +231,7 @@
       color: var(--muted);
     }
 
-    /* ---------- Filters ---------- */
+    /* Filters */
     .filters {
       display: flex;
       flex-wrap: wrap;
@@ -258,8 +256,7 @@
     .chip.is-on:hover { background: var(--accent); border-color: var(--accent); }
     section.filtered-out { display: none; }
 
-    /* ---------- Sections ---------- */
-    /* overflow:hidden keeps the bleeding .glow circles from widening the page */
+    /* Sections */
     section, .hero { overflow: hidden; }
     section { position: relative; padding: 64px 0 96px; border-top: 1px solid var(--line); }
     section .wrap { position: relative; z-index: 1; }
@@ -295,8 +292,8 @@
     }
     .note strong { color: var(--ink); font-weight: 600; }
 
-    /* ---------- Web project cards ---------- */
-    /* Infrastructure work does not photograph: this grid states it instead. */
+    /* Web project cards */
+    /* Infrastructure grid */
     .ops { margin-top: 40px; display: grid; gap: 16px; grid-template-columns: 1fr; }
     @media (min-width: 640px) { .ops { grid-template-columns: 1fr 1fr; } }
     @media (min-width: 1000px) { .ops { grid-template-columns: repeat(3, 1fr); } }
@@ -311,9 +308,9 @@
     .ops h3 { font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.3; }
     .ops p { margin-top: 8px; font-size: 0.875rem; line-height: 1.65; color: var(--muted); }
     /* The note sits above the filters so it shows whichever category is on. */
-    .note.confidential { margin-top: 32px; margin-bottom: 8px; }
+    .note.confidential { margin: 32px 0 24px; }
     .note.colophon { margin-top: 8px; margin-bottom: 56px; }
-    /* Migration numbers, stated as numbers rather than buried in the prose. */
+    /* Migration figures */
     .kpis { margin-top: 16px; display: flex; flex-wrap: wrap; border: 1px solid var(--line); }
     .kpis li {
       list-style: none;
@@ -408,7 +405,7 @@
       color: var(--muted);
     }
 
-    /* ---------- Design project blocks ---------- */
+    /* Design project blocks */
     .proj { margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--line); }
     .proj:first-of-type { margin-top: 48px; padding-top: 0; border-top: 0; }
     .proj-head { max-width: 44rem; }
@@ -496,7 +493,7 @@
     .strip img { height: 100%; width: auto; display: block; }
     .strip video { width: auto; display: block; background: #0a0a0a; border: 1px solid var(--line); }
 
-    /* ---------- FSCB template gallery: tight mosaic so the identity reads as one ---------- */
+    /* FSCB template gallery */
     .gallery {
       margin-top: 24px;
       display: grid;
@@ -571,7 +568,7 @@
     }
     .lightbox .close:hover { color: var(--accent); }
 
-    /* ---------- Video & social ---------- */
+    /* Video & social */
     .feature-video {
       margin-top: 48px;
       display: grid;
@@ -662,94 +659,13 @@
       border: 1px solid var(--line);
     }
 
-    /* ---------- Password gate ---------- */
-    body.locked { overflow: hidden; }
-    body.locked main, body.locked footer { visibility: hidden; }
-    .gate {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      background: var(--bg);
-      padding: 24px;
-    }
-    body.locked .gate { display: flex; }
-    .gate form { width: 100%; max-width: 24rem; }
-    .gate .kicker { font-size: 0.75rem; }
-    .gate h2 { margin-top: 16px; font-size: 1.75rem; letter-spacing: -0.03em; }
-    .gate p { margin-top: 8px; font-size: 0.875rem; color: var(--muted); }
-    .gate label {
-      display: block;
-      margin-top: 24px;
-      font-family: var(--font-display);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .gate .row { margin-top: 8px; display: flex; gap: 8px; }
-    .gate .passwrap {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      align-items: center;
-      border: 1px solid var(--line);
-      background: var(--bg);
-    }
-    .gate .passwrap:focus-within { border-color: var(--ink); }
-    .gate input {
-      flex: 1;
-      min-width: 0;
-      height: 46px;
-      padding: 0 16px;
-      font-family: var(--font-body);
-      font-size: 1rem;
-      color: var(--ink);
-      background: none;
-      border: 0;
-      outline: none;
-    }
-    .gate .peek {
-      width: 44px;
-      height: 46px;
-      padding: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: none;
-      border: 0;
-      color: var(--muted);
-      cursor: pointer;
-    }
-    .gate .peek:hover { color: var(--accent); }
-    .gate .peek .strike { display: none; }
-    .gate .peek[aria-pressed="true"] .strike { display: block; }
-    .gate button[type="submit"] {
-      height: 48px;
-      padding: 0 24px;
-      font-family: var(--font-display);
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--bg);
-      background: var(--ink);
-      border: 0;
-      cursor: pointer;
-      transition: background 0.2s ease;
-    }
-    .gate button[type="submit"]:hover { background: var(--accent); color: #fff; }
-    .gate .error { margin-top: 8px; font-size: 0.875rem; color: var(--accent); visibility: hidden; }
-    .gate .error.on { visibility: visible; }
-    .gate .fine { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 0.75rem; color: var(--muted); }
 
     /* Reveal on scroll */
     .rv { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
     .rv.in { opacity: 1; transform: none; }
     @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
 
-    /* ---------- CTA ---------- */
+    /* CTA */
     .cta { background: var(--panel); color: #fff; margin-top: 96px; position: relative; overflow: hidden; }
     .cta .glow { background: radial-gradient(circle, rgba(236, 65, 40, 0.22) 0%, rgba(236, 65, 40, 0) 68%); }
     .cta .wrap { position: relative; z-index: 1; padding-top: 96px; padding-bottom: 96px; }
@@ -787,8 +703,8 @@
     }
     .cta .alt:hover { color: #fff; }
 
-    /* ---------- Footer ---------- */
-    footer { background: var(--panel); color: rgba(255, 255, 255, 0.4); margin-top: 96px; }
+    /* Footer */
+    footer { background: var(--panel); color: rgba(255, 255, 255, 0.4); }
     footer .wrap {
       display: flex;
       flex-direction: column;
@@ -807,7 +723,6 @@
     html:not([data-theme='dark']) .kicker, html:not([data-theme='dark']) .section-label, html:not([data-theme='dark']) main a:not(.btn):not(.alt), html:not([data-theme='dark']) code { color: #AE2812; }
     html:not([data-theme='dark']) .btn { background: #AE2812; border-color: #AE2812; }
     html .cta .kicker { color: var(--accent); }
-    /* hache: cat mark (signature) and profile links */
     .hleft { display: flex; align-items: center; gap: 16px; min-width: 0; }
     .mark { display: inline-flex; flex: none; color: var(--ink); line-height: 0; }
     .mark svg { width: 30px; height: auto; }
@@ -826,7 +741,6 @@
   <script src="/consent.js" defer></script>
   <script src="/stats.js" defer></script>
   <style>
-    /* Solid accent, no gradients: nothing gets clipped at the edges */
     .glow { display: none !important; }
     h1 em { background: none !important; color: var(--accent) !important; -webkit-text-fill-color: currentColor; animation: none !important; padding-right: 0.12em; }
   </style>
@@ -883,13 +797,12 @@
       <button class="chip" data-filter="web" type="button" aria-pressed="false">Webs</button>
     </div>
 
-    <!-- ============ 01 · Infrastructure & Operations ============ -->
     <section id="infra">
       <span class="glow" style="top: 40px; right: -260px;" aria-hidden="true"></span>
       <div class="wrap">
-        <p class="section-label">/ 01 &middot; Infraestructura y Operativa</p>
-        <h2>La parte que no se ve hasta que se rompe</h2>
-        <p class="section-intro">La infraestructura de cliente no se puede enseñar en capturas, así que va en palabras. Esto es lo que hizo falta para mantener 15+ webs en producción entre WordPress, Shopify, Wix y PrestaShop.</p>
+        <p class="section-label">/ 01 / Infraestructura y Operativa</p>
+        <h2>Hosting, DNS, copias y rendimiento</h2>
+        <p class="section-intro">Lo que hizo falta para mantener 15+ webs en producción entre WordPress, Shopify, Wix y PrestaShop.</p>
         <ul class="ops">
           <li>
             <h3>Hosting y servidores</h3>
@@ -905,7 +818,7 @@
           </li>
           <li>
             <h3>Backups y seguridad</h3>
-            <p>Backups programados con restauraciones probadas, hardening, disciplina de actualizaciones y limpieza de malware como rutina, no como urgencia.</p>
+            <p>Backups programados con restauraciones probadas, hardening, disciplina de actualizaciones y limpieza de malware de forma rutinaria.</p>
           </li>
           <li>
             <h3>Rendimiento</h3>
@@ -916,23 +829,21 @@
             <p>Salud de rastreo, cadenas de redirecciones, errores de canonical y de schema, con Screaming Frog, Search Console y Ahrefs.</p>
           </li>
         </ul>
-        <p class="note"><strong>Laboratorio propio:</strong> tengo un servidor Linux en casa con Docker y Nginx. devilfruittcg.com vive ahí, y por eso ese caso puede enseñar las decisiones de infraestructura enteras en vez de contarlas.</p>
-        <a class="caselink" href="homelab/">Ver el caso del homelab <span>&rarr;</span></a>
+        <p class="note"><strong>Laboratorio propio:</strong> tengo un servidor Linux en casa con Docker y Nginx. devilfruittcg.com vive ahí, y su caso explica las decisiones de infraestructura.</p>
+        <a class="caselink" href="homelab/">Ver el caso del homelab</a>
       </div>
     </section>
 
-    <!-- ============ 01 · SEO / GEO / AEO ============ -->
     <section id="seo">
       <span class="glow" style="top: 40px; left: -260px;" aria-hidden="true"></span>
       <div class="wrap">
-        <p class="section-label">/ 02 &middot; SEO, GEO y AEO</p>
-        <h2>Visibilidad org&aacute;nica, montada como sistema</h2>
+        <p class="section-label">/ 02 / SEO, GEO y AEO</p>
+        <h2>Visibilidad en buscadores y en IA</h2>
         <p class="section-intro">
-          Buscar ya no es solo Google. Trabajo tres capas a la vez: SEO cl&aacute;sico, AEO
+          Trabajo tres capas a la vez: SEO cl&aacute;sico, AEO
           (estructurar el contenido para que los motores de respuesta puedan citarlo) y GEO
           (conseguir y medir visibilidad dentro de ChatGPT, Perplexity y las AI Overviews).
-          Aqu&iacute; est&aacute; ese m&eacute;todo aplicado de principio a fin, en un proyecto
-          propio donde cada decisi&oacute;n est&aacute; documentada.
+          Aquí está aplicado en un proyecto propio, con las decisiones documentadas.
         </p>
 
         <div class="projects solo">
@@ -943,13 +854,11 @@
             <div class="body">
               <h3>devilfruittcg.com</h3>
               <p>
-                Web de nicho en espa&ntilde;ol sobre One Piece Card Game, construida de principio a
-                fin como campo de pruebas real: arquitectura de contenido por intenci&oacute;n de
+                Web de nicho en espa&ntilde;ol sobre One Piece Card Game, que uso como campo de pruebas: arquitectura de contenido por intenci&oacute;n de
                 b&uacute;squeda, schema FAQPage generado desde el DOM visible, componentes
                 interactivos como activos de enlace y un protocolo de medici&oacute;n GEO en marcha
                 desde antes de la primera indexaci&oacute;n. Infraestructura self-hosted en
-                servidor propio, hecha sin herramientas de pago a prop&oacute;sito, para aprender
-                la parte t&eacute;cnica desde la ra&iacute;z. En producci&oacute;n desde septiembre de 2026.
+                servidor propio, hecha sin herramientas de pago para aprender la parte técnica. En producci&oacute;n desde septiembre de 2026.
               </p>
               <ul class="tags">
                 <li>SEO</li>
@@ -965,21 +874,18 @@
       </div>
     </section>
 
-    <!-- ============ 02 · WEB ============ -->
     <section id="web">
       <span class="glow" style="top: 60px; left: -260px;" aria-hidden="true"></span>
       <div class="wrap">
-        <p class="section-label">/ 03 &middot; Web</p>
+        <p class="section-label">/ 03 / Web</p>
         <h2>Webs, de principio a fin</h2>
         <p class="section-intro">
           Diseño y desarrollo con plugins premium y configuración multiidioma, más todo lo de
           alrededor: hosting, DNS, SSL y seguridad, rendimiento y Core Web Vitals, marcado
-          schema y SEO on-page. Entregado como una sola pieza.
+          schema y SEO on-page.
         </p>
         <p class="note">
-          <strong>Nota:</strong> todas las webs de aquí se desarrollaron en un subdominio de
-          staging y luego se migraron correctamente a su dominio final, con DNS, SSL y
-          redirecciones cuidadas para que el cambio no rompa nada.
+          <strong>Nota:</strong> todas las webs de aquí se hicieron en un subdominio de staging y luego se pasaron a su dominio final, con su DNS, SSL y redirecciones.
         </p>
 
         <div class="projects">
@@ -1124,8 +1030,7 @@
             <div class="body">
               <h3>A Tu Aire Studio</h3>
               <p>
-                Web para un estudio de foto y vídeo de bodas que captura momentos reales, sin
-                guiones ni poses. Un portfolio limpio que pone su estilo natural en el centro.
+                Web para un estudio de foto y vídeo de bodas que trabaja sin guion ni poses, con su portfolio.
                 Hecha en Neurona Digital.
               </p>
               <ul class="tags">
@@ -1142,7 +1047,6 @@
     </section>
 
 
-  <!-- Lightbox -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de imágenes">
     <button class="close" type="button" aria-label="Cerrar">×</button>
     <button class="nav prev" type="button" aria-label="Imagen anterior">←</button>
@@ -1152,21 +1056,20 @@
 
     <p class="note wrap colophon">
       <strong>Sobre esta p&aacute;gina:</strong> HTML y CSS est&aacute;ticos, escritos a mano. Sin
-      framework, sin page builder, una sola etiqueta de anal&iacute;tica. La home es la de React y
-      WebGL; aqu&iacute; no hac&iacute;a falta, as&iacute; que no lo es.
+      framework, sin page builder, una sola etiqueta de anal&iacute;tica.
     </p>
 
   <section class="cta" id="contact">
     <span class="glow" style="top: -160px; right: -160px;" aria-hidden="true"></span>
     <div class="wrap">
       <p class="kicker">/ Siguiente</p>
-      <h2>Todo conecta.</h2>
+      <h2>¿Dudas?</h2>
       <p>
         Si tienes una duda sobre alguno de estos proyectos, escríbeme. Los que hago en casa están en la portada.
       </p>
       <div class="actions">
         <a class="btn" href="mailto:hi.hache.cervera@gmail.com?subject=Saw%20your%20work">Escríbeme</a>
-        <a class="alt" href="../../">Más sobre mí &rarr;</a>
+        <a class="alt" href="../../">Más sobre mí</a>
       </div>
     </div>
   </section>
@@ -1174,16 +1077,14 @@
 
   <footer>
     <div class="wrap">
-      <p class="sign"><svg class="cat" viewBox="0 0 18 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1 0h1v1h-1zM16 0h1v1h-1zM1 1h2v1h-2zM15 1h2v1h-2zM1 2h3v1h-3zM14 2h3v1h-3zM1 3h4v1h-4zM13 3h4v1h-4zM1 4h16v1h-16zM0 5h18v1h-18zM0 6h3v1h-3zM4 6h14v1h-14zM0 7h4v1h-4zM5 7h13v1h-13zM0 8h5v1h-5zM6 8h12v1h-12zM0 9h4v1h-4zM5 9h13v1h-13zM0 10h3v1h-3zM4 10h7v1h-7zM15 10h3v1h-3zM0 11h8v1h-8zM10 11h8v1h-8zM0 12h7v1h-7zM8 12h2v1h-2zM11 12h7v1h-7zM0 13h8v1h-8zM10 13h8v1h-8zM1 14h16v1h-16zM2 15h14v1h-14zM3 16h12v1h-12z"/><path class="acc" d="M11 10h4v1h-4z"/></svg>&copy; 2027 Ada (hache) Cervera. Hecho a mano en Valencia. <a href="#" data-cookies>Cookies</a></p>
-      <p class="path">Infraestructura <span>&rarr;</span> CMS <span>&rarr;</span> B&uacute;squeda <span>&rarr;</span> Operativa</p>
+      <p class="sign"><svg class="cat" viewBox="0 0 18 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1 0h1v1h-1zM16 0h1v1h-1zM1 1h2v1h-2zM15 1h2v1h-2zM1 2h3v1h-3zM14 2h3v1h-3zM1 3h4v1h-4zM13 3h4v1h-4zM1 4h16v1h-16zM0 5h18v1h-18zM0 6h3v1h-3zM4 6h14v1h-14zM0 7h4v1h-4zM5 7h13v1h-13zM0 8h5v1h-5zM6 8h12v1h-12zM0 9h4v1h-4zM5 9h13v1h-13zM0 10h3v1h-3zM4 10h7v1h-7zM15 10h3v1h-3zM0 11h8v1h-8zM10 11h8v1h-8zM0 12h7v1h-7zM8 12h2v1h-2zM11 12h7v1h-7zM0 13h8v1h-8zM10 13h8v1h-8zM1 14h16v1h-16zM2 15h14v1h-14zM3 16h12v1h-12z"/><path class="acc" d="M11 10h4v1h-4z"/></svg>&copy; 2027 Ada (hache) Cervera. Valencia. <a href="#" data-cookies>Cookies</a></p>
       <p class="social"><a href="https://github.com/hache-cervera">GitHub</a><a href="https://www.npmjs.com/~hache-cervera">npm</a><a href="https://www.linkedin.com/in/hache-cervera">LinkedIn</a></p>
     </div>
   </footer>
 
   <script>
     (function () {
-      /* ---------- Analytics ----------
-         Set GA_ID to a GA4 measurement id ('G-XXXXXXXXXX') to turn tracking on.
+      /* Analytics Set GA_ID to a GA4 measurement id ('G-XXXXXXXXXX') to turn tracking on.
          Until then every track() call is a no-op. Events sent: page_view (auto),
          gate_unlock / gate_fail, section_view, project_click, video_play,
          image_open, scroll_depth. */

@@ -27,9 +27,12 @@ export const CAT_ROWS = [
   '...ffffffffffff...',
 ];
 
-// Hache's cat, the same grid as the favicon and the LinkedIn posters.
+// The cat as SVG, the same grid as the favicon and the LinkedIn posters.
 export const cat = (cls = '') =>
   `<svg class="px ${cls}" viewBox="0 0 18 17" shape-rendering="crispEdges" aria-hidden="true"><path class="f" d="M1 0h1v1h-1zM16 0h1v1h-1zM1 1h2v1h-2zM15 1h2v1h-2zM1 2h3v1h-3zM14 2h3v1h-3zM1 3h4v1h-4zM13 3h4v1h-4zM1 4h16v1h-16zM0 5h18v1h-18zM0 6h3v1h-3zM4 6h14v1h-14zM0 7h4v1h-4zM5 7h13v1h-13zM0 8h5v1h-5zM6 8h12v1h-12zM0 9h4v1h-4zM5 9h13v1h-13zM0 10h3v1h-3zM4 10h7v1h-7zM15 10h3v1h-3zM0 11h8v1h-8zM10 11h8v1h-8zM0 12h7v1h-7zM8 12h2v1h-2zM11 12h7v1h-7zM0 13h8v1h-8zM10 13h8v1h-8zM1 14h16v1h-16zM2 15h14v1h-14zM3 16h12v1h-12z"/><path class="a blink" d="M11 10h4v1h-4z"/></svg>`;
+
+// Arrow of the back to top link.
+export const up = draw(9, 9, [[4, 0, 1, 9], [3, 1, 3, 1], [2, 2, 1, 1], [6, 2, 1, 1], [1, 3, 1, 1], [7, 3, 1, 1], [0, 4, 1, 1], [8, 4, 1, 1]]);
 
 // The drawings as data: [width, height, rectangles]. The page shows them as SVG and the chip in cubes.
 export const shapes = {
@@ -129,7 +132,7 @@ export const art = {
   }).join('')}</svg>`,
 };
 
-// One square per item, the first `hits` in accent: the study's figure, drawn.
+// One square per item, with the first `hits` in red.
 export const field = (total, hits, cols) =>
   `<svg class="px" viewBox="0 0 ${cols * 5 - 1} ${Math.ceil(total / cols) * 5 - 1}" preserveAspectRatio="xMinYMid meet" shape-rendering="crispEdges" aria-hidden="true">${[['a', 0, hits], ['m', hits, total]]
     .map(([c, from, to]) => `<path class="${c}" d="${Array.from({ length: to - from }, (_, k) => `M${((from + k) % cols) * 5} ${Math.floor((from + k) / cols) * 5}h4v4h-4z`).join('')}"/>`)
