@@ -1,7 +1,7 @@
 // Builds dist/: copies public/ and writes the home and /research/ in both languages,
 // plus one noindex copy of the home per reference in alias-codes.json.
 // No framework. three.js only draws the chip (src/chip.js). Content in src/content.mjs, drawings in src/pixels.mjs.
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { buildSync } from 'esbuild';
 import { brands, copy, projects, studies } from '../src/content.mjs';
@@ -197,5 +197,30 @@ for (const lang of ['en', 'es']) {
     .replace(`<html lang="${lang}">`, `<html lang="${lang}" data-ref>`)
     .replace('<link rel="canonical"', '<meta name="robots" content="noindex" />\n  <link rel="canonical"');
   for (const r of refs) write(`${copy[lang].home}${r}/`, ref);
+}
+
+// Content-Security-Policy for every page. GitHub Pages cannot send headers, so it goes in a <meta>.
+// Inline scripts are allowed by hash; Google Analytics only on pages with the cookie banner, YouTube only on /work/.
+const GA = 'https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com';
+function policy(html) {
+  const ga = html.includes('/consent.js') ? ` ${GA}` : '';
+  const hashes = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => ` 'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`).join('');
+  return [
+    "default-src 'none'",
+    `script-src 'self'${hashes}${ga ? ' https://www.googletagmanager.com' : ''}`,
+    "style-src 'self' 'unsafe-inline'",
+    "font-src 'self'", "media-src 'self'", "manifest-src 'self'",
+    `img-src 'self' data: https://hache.goatcounter.com${ga}`,
+    `connect-src 'self' https://hache.goatcounter.com${ga}`,
+    ...(html.includes('youtube-nocookie.com') ? ['frame-src https://www.youtube-nocookie.com'] : []),
+    "base-uri 'none'", "form-action 'none'",
+  ].join('; ');
+}
+for (const f of readdirSync('dist', { recursive: true })) {
+  if (!f.endsWith('.html')) continue;
+  const html = readFileSync(`dist/${f}`, 'utf8');
+  const charset = /<meta charset="[^"]*" ?\/?>/i;
+  if (!charset.test(html)) continue; // Google's verification file
+  writeFileSync(`dist/${f}`, html.replace(charset, (m) => `${m}\n  <meta http-equiv="Content-Security-Policy" content="${policy(html)}" />`));
 }
 console.log(`built dist/ with the home, /research/ and ${refs.length} reference pages per language`);

@@ -22,7 +22,7 @@
 
   var s = document.createElement('script');
   s.async = true;
-  s.src = 'https://gc.zgo.at/count.js';
+  s.src = '/count.js'; // own copy of GoatCounter's script (ISC licence), so no third-party code runs here
   s.setAttribute('data-goatcounter', window.goatcounter.endpoint);
   document.head.appendChild(s);
 

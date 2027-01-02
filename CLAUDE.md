@@ -102,6 +102,14 @@ Chromium is at `/opt/pw-browsers/chromium-1194/chrome-linux/chrome` with
 sections clip. Walk the DOM and compare each element against its parent instead.
 Nothing should overflow. WebGL in headless Chrome needs `--use-gl=swiftshader --enable-unsafe-swiftshader`.
 
+## Security
+
+- The build writes a Content-Security-Policy `<meta>` in every page (`policy()` in `scripts/build.mjs`). Inline scripts
+  go in by hash, so edit them freely, but inline handlers (`onclick="…"`) and new external hosts are blocked until added there.
+- `public/count.js` is our copy of GoatCounter's script. Update it by hand from `arp242/goatcounter`.
+- Actions are pinned to a commit. `public/.well-known/security.txt` expires on 31 December 2027.
+- The repo is public, history and branches included: only site files go in.
+
 ## Visit counts and email references
 
 `public/stats.js` loads GoatCounter (`hache.goatcounter.com`, no cookies) on every

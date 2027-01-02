@@ -1,0 +1,6 @@
+Contact: https://github.com/hache-cervera/hache-cervera.github.io/security/advisories/new
+Contact: mailto:hi.hache.cervera@gmail.com
+Expires: 2027-12-31T23:00:00.000Z
+Preferred-Languages: es, en
+Canonical: https://hache-cervera.github.io/.well-known/security.txt
+Policy: https://github.com/hache-cervera/hache-cervera.github.io/blob/main/SECURITY.md

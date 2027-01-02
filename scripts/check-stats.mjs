@@ -6,7 +6,8 @@
 // That matters: count.js only follows <link rel="canonical"> when it is on the same host as the
 // page, so on localhost the canonical is ignored and the bug this guards against cannot show.
 // Requests to the GoatCounter endpoint are aborted, so nothing reaches the stats.
-import { readFile } from 'node:fs/promises';
+// It also fails if the browser blocks anything on a page because of its Content-Security-Policy.
+import { readFile, readdir } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
@@ -19,7 +20,8 @@ const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 // Each case: page to load, path GoatCounter must record (null: any path that is not a reference).
 const cases = [
   ...refs.flatMap(r => [[`/${r}/`, `/${r}`], [`/es/${r}/`, `/es/${r}`]]),
-  ['/', null], ['/es/', null], ['/research/', null], ['/work/', null],
+  ...(await readdir(dist, { recursive: true })).filter(f => f.endsWith('index.html') && !/ref-\d{4}/.test(f)).map(f => ['/' + f.replaceAll('\\', '/').replace(/index\.html$/, ''), null]),
+  ['/404.html', null],
 ];
 
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' });
@@ -38,13 +40,15 @@ await context.route(origin + '/**', async route => {
 });
 
 const failures = [];
+const blocked = new Set();
 const queue = [...cases];
 await Promise.all(Array.from({ length: 6 }, async () => {
   const page = await context.newPage();
+  page.on('console', m => { if (/Content Security Policy/.test(m.text())) blocked.add(`${page.url()}: ${m.text().slice(0, 240)}`); });
   for (let c; (c = queue.shift());) {
     const [url, want] = c;
     let got = '(count.js did not load)';
-    // count.js comes from gc.zgo.at, so a slow network can miss one load: try twice.
+    // A busy runner can miss one load: try twice.
     for (let attempt = 0; attempt < 2 && got.startsWith('('); attempt++) {
       await page.goto(origin + url);
       got = await page.waitForFunction(() => window.goatcounter && window.goatcounter.get_data && window.goatcounter.get_data().p, null, { timeout: 15000 })
@@ -57,6 +61,10 @@ await Promise.all(Array.from({ length: 6 }, async () => {
 }));
 await browser.close();
 
+if (blocked.size) {
+  console.error('check-stats: blocked by the Content-Security-Policy:\n  ' + [...blocked].join('\n  '));
+  process.exit(1);
+}
 if (failures.length) {
   console.error(`check-stats: ${failures.length} of ${cases.length} pages count under the wrong path:\n  ` + failures.join('\n  '));
   process.exit(1);
