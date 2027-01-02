@@ -309,7 +309,6 @@
     .ops p { margin-top: 8px; font-size: 0.875rem; line-height: 1.65; color: var(--muted); }
     /* The note sits above the filters so it shows whichever category is on. */
     .note.confidential { margin: 32px 0 24px; }
-    .note.colophon { margin-top: 8px; margin-bottom: 56px; }
     /* Migration figures */
     .kpis { margin-top: 16px; display: flex; flex-wrap: wrap; border: 1px solid var(--line); }
     .kpis li {
@@ -784,11 +783,11 @@
     </div>
 
 
-    <p class="note wrap confidential">
+    <div class="wrap"><p class="note confidential">
       <strong>Not everything is here.</strong> A good part of what I build sits behind NDAs, on
       client intranets or on staging that never becomes public, so this page shows what I am
       allowed to show. The rest I can walk through in a conversation.
-    </p>
+    </p></div>
     <div class="filters wrap" role="group" aria-label="Filter the work">
       <button class="chip is-on" data-filter="all" type="button" aria-pressed="true">All work</button>
       <button class="chip" data-filter="infra" type="button" aria-pressed="false">Infrastructure</button>
@@ -1048,10 +1047,6 @@
     <button class="nav next" type="button" aria-label="Next image">→</button>
   </div>
 
-    <p class="note wrap colophon">
-      <strong>About this page:</strong> static HTML and CSS, written by hand. No framework, no
-      page builder, one analytics tag.
-    </p>
 
   <section class="cta" id="contact">
     <span class="glow" style="top: -160px; right: -160px;" aria-hidden="true"></span>

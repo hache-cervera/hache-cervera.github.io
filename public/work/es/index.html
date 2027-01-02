@@ -309,7 +309,6 @@
     .ops p { margin-top: 8px; font-size: 0.875rem; line-height: 1.65; color: var(--muted); }
     /* The note sits above the filters so it shows whichever category is on. */
     .note.confidential { margin: 32px 0 24px; }
-    .note.colophon { margin-top: 8px; margin-bottom: 56px; }
     /* Migration figures */
     .kpis { margin-top: 16px; display: flex; flex-wrap: wrap; border: 1px solid var(--line); }
     .kpis li {
@@ -784,12 +783,12 @@
     </div>
 
 
-    <p class="note wrap confidential">
+    <div class="wrap"><p class="note confidential">
       <strong>No est&aacute; todo.</strong> Buena parte de lo que construyo est&aacute; bajo
       acuerdos de confidencialidad, en intranets de cliente o en entornos de staging que nunca
       se hacen p&uacute;blicos, as&iacute; que esta p&aacute;gina ense&ntilde;a lo que puedo
       ense&ntilde;ar. El resto lo cuento en una conversaci&oacute;n.
-    </p>
+    </p></div>
     <div class="filters wrap" role="group" aria-label="Filter the work">
       <button class="chip is-on" data-filter="all" type="button" aria-pressed="true">Todo</button>
       <button class="chip" data-filter="infra" type="button" aria-pressed="false">Infraestructura</button>
@@ -1054,10 +1053,6 @@
     <button class="nav next" type="button" aria-label="Imagen siguiente">→</button>
   </div>
 
-    <p class="note wrap colophon">
-      <strong>Sobre esta p&aacute;gina:</strong> HTML y CSS est&aacute;ticos, escritos a mano. Sin
-      framework, sin page builder, una sola etiqueta de anal&iacute;tica.
-    </p>
 
   <section class="cta" id="contact">
     <span class="glow" style="top: -160px; right: -160px;" aria-hidden="true"></span>
