@@ -68,6 +68,7 @@ export const copy = {
       ['Studies', ['Graphic design', "Master's in digital marketing and big data"]],
       ['Languages', ['Spanish', 'Valencian', 'English']],
     ],
+    learning: ['Learning', 'Hardware and electronics'],
   },
   es: {
     home: '/es/', research: '/research/es/', work: '/work/es/', other: 'en',
@@ -88,5 +89,6 @@ export const copy = {
       ['Estudios', ['Diseño gráfico', 'Máster en marketing digital y big data']],
       ['Idiomas', ['Castellano', 'Valenciano', 'Inglés']],
     ],
+    learning: ['Aprendiendo', 'Hardware y electrónica'],
   },
 };

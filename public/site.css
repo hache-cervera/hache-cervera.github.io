@@ -113,6 +113,10 @@ dl > div { border-top: 1px solid var(--line); padding-top: 16px; }
 dt { color: var(--soft); font-size: .9375rem; margin-bottom: 8px; }
 dd { font-size: 1.1875rem; font-weight: 550; line-height: 1.35; letter-spacing: -.01em; margin-bottom: 3px; }
 
+.learning { grid-column: 1 / -1; }
+.learning dd { font-size: clamp(1.6rem, 2.7vw, 2.6rem); font-weight: 750; letter-spacing: -.03em; line-height: 1.15; }
+.learning i { display: inline-block; width: .5em; height: .13em; margin-left: .14em; background: var(--red); }
+
 /* contact */
 footer { background: #0F0F10; color: #ECECE9; min-height: 100svh; padding: 0 var(--pad) 28px; display: flex; flex-direction: column; justify-content: flex-end; }
 .mail { align-self: center; text-align: center; font-size: clamp(1.45rem, 4vw, 4.2rem); font-weight: 750; letter-spacing: -.04em; line-height: 1.1; padding: 8px 0; }

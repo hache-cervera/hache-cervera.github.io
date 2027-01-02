@@ -158,7 +158,7 @@ const home = (lang) => {
     </section>
     <section id="about" class="beside" data-chip="about">
       <div class="head"><h2>${t.nav.about}</h2></div>
-      <dl>${t.facts.map(([k, v]) => `<div><dt>${k}</dt>${v.map((x) => `<dd>${x}</dd>`).join('')}</div>`).join('')}</dl>
+      <dl>${t.facts.map(([k, v]) => `<div><dt>${k}</dt>${v.map((x) => `<dd>${x}</dd>`).join('')}</div>`).join('')}<div class="learning"><dt>${t.learning[0]}</dt><dd>${t.learning[1]}<i class="blink" aria-hidden="true"></i></dd></div></dl>
     </section>`,
   });
 };
