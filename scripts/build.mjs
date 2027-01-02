@@ -4,7 +4,7 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { buildSync } from 'esbuild';
-import { copy, projects, studies } from '../src/content.mjs';
+import { brands, copy, projects, studies } from '../src/content.mjs';
 import { art, cat, field } from '../src/pixels.mjs';
 
 const SITE = 'https://hache-cervera.github.io';
@@ -68,14 +68,14 @@ function page({ lang, path, title, desc, main, jsonld, isHome, extraScript = '' 
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#0F0F10" />
+  <meta name="theme-color" content="#FAFAF8" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="preload" href="/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="${css}" />
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) {}</script>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; if (document.documentElement.dataset.theme === 'dark') document.querySelector('[name=theme-color]').content = '#111112'; } catch (e) {}</script>
   <script src="${js}" defer></script>
   <script src="/stats.js" defer></script>
   <script type="module" src="${chip}"></script>${extraScript}
@@ -142,6 +142,10 @@ const home = (lang) => {
       ${projects.map((p) => projectItem(p, lang)).join('\n      ')}
       <li><a class="project client" href="${t.work}"><div class="art">${art.windows}</div><h3>${t.client}</h3><p class="note">${t.clientNote}</p></a></li>
       </ul>
+    </section>
+    <section class="brands">
+      <h2>${t.brands}</h2>
+      <ul>${brands.map(([name, file]) => `<li><img src="/logos/${file}.webp" alt="${name}" width="500" height="200" loading="lazy" /></li>`).join('')}</ul>
     </section>
     <section id="about" class="beside" data-chip="about">
       <div class="head"><h2>${t.nav.about}</h2></div>

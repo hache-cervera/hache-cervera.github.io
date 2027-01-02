@@ -46,6 +46,8 @@ export const projects = [
   { id: 'card', name: 'devilfruittcg', en: { note: 'One Piece TCG site, self-hosted.', href: '/work/devilfruittcg/' }, es: { note: 'Web de One Piece TCG, autoalojada.', href: '/work/es/devilfruittcg/' } },
 ];
 
+export const brands = [['Cofidis', 'cofidis'], ['Benimar', 'benimar'], ['APM Terminals', 'apm-terminals']];
+
 export const copy = {
   en: {
     home: '/', research: '/research/', work: '/work/', other: 'es',
@@ -58,6 +60,7 @@ export const copy = {
     field: 'Web, infrastructure and security',
     all: `See all ${studies.length}`,
     researchNote: 'Each one with its method, its limits and its data.',
+    brands: 'I have worked for brands such as',
     client: 'Client work', clientNote: 'Websites, migrations and tools.',
     facts: [
       ['Work', ['Web platform', 'Infrastructure', 'Security', 'WordPress']],
@@ -77,6 +80,7 @@ export const copy = {
     field: 'Web, infraestructura y seguridad',
     all: `Ver las ${studies.length}`,
     researchNote: 'Cada una con su método, sus límites y sus datos.',
+    brands: 'He trabajado para marcas como',
     client: 'Para clientes', clientNote: 'Webs, migraciones y herramientas.',
     facts: [
       ['Trabajo', ['Plataforma web', 'Infraestructura', 'Seguridad', 'WordPress']],

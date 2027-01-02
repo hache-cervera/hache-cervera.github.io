@@ -95,7 +95,22 @@ export function start(canvas) {
     poses = w >= 900 ? WIDE : NARROW;
     // wide poses are drawn for 16:10; on narrower windows they close in towards the centre
     g.userData.squeeze = w >= 900 ? Math.min(1, w / h / 1.6) : 1;
+    if (w < 900) poses = fit(poses, h);
     tops = stops.map((el) => el.getBoundingClientRect().top + scrollY);
+  }
+
+  // On phones the chip goes in the gap the text leaves, whatever the height of the browser bars:
+  // under the hero text, and above the email at the end of the page.
+  function fit(base, h) {
+    const unit = (2 * camera.position.z * Math.tan(Math.PI / 8)) / h; // world units per pixel
+    const into = (pose, top, bottom) => {
+      const room = (bottom - top) * unit, wide = innerWidth * unit;
+      return { ...pose, y: (h / 2 - (top + bottom) / 2) * unit, scale: Math.max(0.2, Math.min(pose.scale + 0.1, room / 5.3, wide / 5.3)) };
+    };
+    const out = { ...base }, line = document.querySelector('.hero p'), mail = document.querySelector('.mail');
+    if (line) out.hero = into(base.hero, line.getBoundingClientRect().bottom + scrollY + 6, h - 6);
+    if (mail) out.contact = into(base.contact, 20, mail.getBoundingClientRect().top + scrollY - (document.documentElement.scrollHeight - h) - 16);
+    return out;
   }
 
   function target() {
