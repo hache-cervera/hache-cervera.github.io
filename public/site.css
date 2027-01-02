@@ -1,6 +1,6 @@
 /* Home and /research/: white space, thin lines, small pixel drawings and one moving object,
    the chip (src/chip.js). Layers: section backgrounds, then the chip canvas, then the text. */
-@font-face { font-family: 'Archivo'; font-weight: 100 900; font-display: swap; src: url('/fonts/archivo-latin-var.woff2') format('woff2'); }
+@font-face { font-family: 'Archivo'; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url('/fonts/archivo-latin-var.woff2') format('woff2'); }
 
 :root { --bg: #FAFAF8; --fg: #0F0F10; --soft: #5B5D59; --line: #DCDDD9; --red: #EC4128; --red-text: #C42C14; --pad: clamp(20px, 5.5vw, 96px); }
 [data-theme='dark'] { --bg: #111112; --fg: #ECECE9; --soft: #A3A5A0; --line: #2C2D2E; --red-text: #F2563F; }
@@ -21,6 +21,23 @@ main:focus { outline: none; }
 .dots { display: none; }
 .chip { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
 header, main, footer > * { position: relative; z-index: 2; }
+
+/* ---------- motion (fx.js) ---------- */
+.ground { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.cover { position: fixed; inset: 0; z-index: 50; }
+footer { position: relative; }
+footer > .edge { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; z-index: 0; pointer-events: none; }
+.fx #about, .fx .index { padding-bottom: calc(var(--edge, 0px) + 24px); }
+.hero h1 b { display: inline-block; font-weight: inherit; white-space: nowrap; }
+.hero h1 i { display: inline-block; font-style: normal; font-variation-settings: 'wght' 750; }
+.fx .hero h1:not(.ready) i { animation: open .75s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes open { from { opacity: 0; font-variation-settings: 'wght' 120, 'wdth' 62; transform: translateY(.34em); } to { opacity: 1; font-variation-settings: 'wght' 750, 'wdth' 100; transform: none; } }
+.head h1, .head h2 { white-space: nowrap; }
+.fx :is(.study, .project):not(.in) .px :is(rect, path, g) { opacity: 0; }
+.fx :is(.study, .project).in .px :is(rect, path, g):not(.blink, .w2, .w3) { animation: land .3s steps(3) var(--d, 0ms) both; }
+@keyframes land { from { opacity: 0; transform: translateY(-5px); } }
+.fx .study { border-image: linear-gradient(90deg, var(--line) 0 0) 1; }
+.study .stat { font-variant-numeric: tabular-nums; text-align: right; }
 
 /* ---------- drawings ---------- */
 .px { display: block; }
@@ -143,7 +160,7 @@ footer p span { margin-left: auto; }
   .study { grid-template-columns: 64px 1fr; gap: 6px 20px; align-items: start; }
   .study .art { height: 64px; grid-row: span 2; }
   .study .art .px, .study .art img { height: 58px; max-width: 64px; }
-  .study .stat { grid-column: 2; font-size: 1.9rem; margin-top: 6px; }
+  .study .stat { text-align: left; grid-column: 2; font-size: 1.9rem; margin-top: 6px; }
   .brands ul { gap: 16px; justify-content: space-between; flex-wrap: nowrap; }
   .brands img { width: 100%; height: auto; max-width: 150px; }
   .project .art { height: 84px; margin-bottom: 16px; }

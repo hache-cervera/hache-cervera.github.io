@@ -19,6 +19,7 @@ npm run preview  # http://localhost:4173
 ```
 src/content.mjs      # copy, studies and projects, in English and Spanish
 src/pixels.mjs       # the pixel drawings
+public/fx.js         # the other motion: letters, titles, pixels
 src/chip.js          # the 3D chip and where it rests in each section
 scripts/build.mjs    # writes the home and /research/ into dist/
 public/site.css      # styles of the home and /research/

@@ -11,6 +11,7 @@ const SITE = 'https://hache-cervera.github.io';
 const hash = (f) => createHash('sha256').update(readFileSync(f)).digest('hex').slice(0, 8);
 const css = `/site.css?v=${hash('public/site.css')}`;
 const js = `/site.js?v=${hash('public/site.js')}`;
+const fx = `/fx.js?v=${hash('public/fx.js')}`;
 
 rmSync('dist', { recursive: true, force: true });
 cpSync('public', 'dist', { recursive: true });
@@ -80,6 +81,7 @@ function page({ lang, path, title, desc, main, jsonld, isHome, extraScript = '' 
   <link rel="stylesheet" href="${css}" />
   <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; if (document.documentElement.dataset.theme === 'dark') document.querySelector('[name=theme-color]').content = '#111112'; } catch (e) {}</script>
   <script src="${js}" defer></script>
+  <script src="${fx}" defer></script>
   <script src="/stats.js" defer></script>
   <script type="module" src="${chip}"></script>${extraScript}
   <script type="application/ld+json">${JSON.stringify(jsonld)}</script>

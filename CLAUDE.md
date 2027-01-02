@@ -31,6 +31,9 @@ already sent link to them, but no page does.
   Under 900 px it does not travel: the canvas sits in a `.slot` (hero, projects, footer) and scrolls with the page.
   Hero and footer always show the cat; the projects are a swipe carousel and the chip draws the one in the middle.
   A drawing must never change without the reader seeing why.
+- **The rest of the motion** (`public/fx.js`): hero letters, titles that widen, drawings that assemble, pixels under
+  the cursor, the page dissolving into the footer, the theme switch. All decoration: off with reduced motion, and the
+  page must read the same without it. Hache wants it beautiful rather than useful.
 - **Add a study**: first in `studies` in `src/content.mjs`, with its drawing in `studyArt`
   (`scripts/build.mjs`). `home: true` shows it on the home (three at most). Then `sitemap.xml`.
 - **Add a project**: `projects` in `src/content.mjs`, drawing in `shapes` (`src/pixels.mjs`), used both by the

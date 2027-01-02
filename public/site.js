@@ -12,8 +12,13 @@
     a.addEventListener('click', function () { save('lang', a.dataset.lang); });
   });
   document.querySelector('[data-theme-toggle]').addEventListener('click', function () {
-    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    save('theme', root.dataset.theme);
-    document.querySelector('[name=theme-color]').content = root.dataset.theme === 'dark' ? '#111112' : '#FAFAF8';
+    function change() {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      save('theme', root.dataset.theme);
+      document.querySelector('[name=theme-color]').content = root.dataset.theme === 'dark' ? '#111112' : '#FAFAF8';
+    }
+    var r = this.getBoundingClientRect();
+    if (window.pixelSwitch) window.pixelSwitch({ x: r.left + r.width / 2, y: r.top + r.height / 2 }, root.dataset.theme === 'dark' ? '#FAFAF8' : '#111112', change);
+    else change();
   });
 })();
