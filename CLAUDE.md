@@ -6,6 +6,7 @@ how to work in the repo without breaking things that have been broken before.
 ## Build and deploy
 
 ```bash
+npm install
 npm run build    # node scripts/build.mjs: copies public/ and writes the home and /research/
 npm run preview  # serve dist/ on :4173
 ```
@@ -20,12 +21,16 @@ already sent link to them, but no page does.
 
 - **Few words, more picture.** A name, a figure, a short note. No storytelling, no section intros.
   If a block needs a paragraph, it belongs in a study or a case page.
-- **Look**: Hache's LinkedIn posters. Archivo, cold grey, black, one red (`#EC4128`), pixel drawings,
-  flat blocks that touch. Pink only for yogurTLS. No cards, shadows, gradients or rounded corners.
+- **Look**: white space, thin lines, Archivo at moderate sizes, small pixel drawings, one red
+  (`#EC4128`). Pink only for yogurTLS. No cards, shadows, gradients or rounded corners. Hache found
+  full poster-style colour blocks too much for the site; those stay on LinkedIn.
+- **The chip** (`src/chip.js`, bundled with esbuild into `dist/chip.js`) is the one moving object.
+  `data-chip` on a section names its resting pose. Text goes on the left and leaves it room; check that
+  it does not cover copy at 900, 1100 and 1440 wide. Under 900 px it only shows in the hero and the footer.
 - **Add a study**: first in `studies` in `src/content.mjs`, with its drawing in `studyArt`
   (`scripts/build.mjs`). `home: true` shows it on the home (three at most). Then `sitemap.xml`.
-- **Add a project**: `projects` in `src/content.mjs`, drawing in `src/pixels.mjs`. The grid has three
-  columns and the client tile closes the last row, so check it still fills.
+- **Add a project**: `projects` in `src/content.mjs`, drawing in `src/pixels.mjs`. The grid has four
+  columns and client work comes last; eight items fill two rows.
 
 ## Everything ships twice
 
@@ -86,7 +91,7 @@ Chromium is at `/opt/pw-browsers/chromium-1194/chrome-linux/chrome` with
 
 `document.scrollWidth === innerWidth` is not an overflow test here, because
 sections clip. Walk the DOM and compare each element against its parent instead.
-The pixel cat of the hero overflows on purpose; everything else should not.
+Nothing should overflow. WebGL in headless Chrome needs `--use-gl=swiftshader --enable-unsafe-swiftshader`.
 
 ## Visit counts and email references
 

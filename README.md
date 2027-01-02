@@ -4,11 +4,12 @@ My personal site: the studies I publish under `/research/`, the projects I build
 
 ## Stack
 
-Plain HTML, CSS and a few lines of JavaScript. No framework and no runtime dependencies. The drawings are pixels written as rectangles and turned into SVG at build time.
+Plain HTML and CSS, no framework. The microchip with the cat is drawn live with [three.js](https://threejs.org) and moves with the scroll. The small drawings are pixels written as rectangles and turned into SVG at build time.
 
 ## Run it
 
 ```bash
+npm install
 npm run build    # writes dist/
 npm run preview  # http://localhost:4173
 ```
@@ -18,6 +19,7 @@ npm run preview  # http://localhost:4173
 ```
 src/content.mjs      # copy, studies and projects, in English and Spanish
 src/pixels.mjs       # the pixel drawings
+src/chip.js          # the 3D chip and where it rests in each section
 scripts/build.mjs    # writes the home and /research/ into dist/
 public/site.css      # styles of the home and /research/
 public/inner.css     # shared look of the studies and the case pages

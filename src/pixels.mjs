@@ -6,6 +6,27 @@ const draw = (w, h, rects, cls = '') =>
     .map(([x, y, rw, rh, ink = 'f', c]) => `<rect class="${ink}${c ? ' ' + c : ''}" x="${x}" y="${y}" width="${rw}" height="${rh}"/>`)
     .join('')}</svg>`;
 
+// The cat as text, for the relief on the 3D chip (src/chip.js): f is body, r the red cursor.
+export const CAT_ROWS = [
+  '.f..............f.',
+  '.ff............ff.',
+  '.fff..........fff.',
+  '.ffff........ffff.',
+  '.ffffffffffffffff.',
+  'ffffffffffffffffff',
+  'fff.ffffffffffffff',
+  'ffff.fffffffffffff',
+  'fffff.ffffffffffff',
+  'ffff.fffffffffffff',
+  'fff.fffffffrrrrfff',
+  'ffffffff..ffffffff',
+  'fffffff.ff.fffffff',
+  'ffffffff..ffffffff',
+  '.ffffffffffffffff.',
+  '..ffffffffffffff..',
+  '...ffffffffffff...',
+];
+
 // Hache's cat, the same grid as the favicon and the LinkedIn posters.
 export const cat = (cls = '') =>
   `<svg class="px ${cls}" viewBox="0 0 18 17" shape-rendering="crispEdges" aria-hidden="true"><path class="f" d="M1 0h1v1h-1zM16 0h1v1h-1zM1 1h2v1h-2zM15 1h2v1h-2zM1 2h3v1h-3zM14 2h3v1h-3zM1 3h4v1h-4zM13 3h4v1h-4zM1 4h16v1h-16zM0 5h18v1h-18zM0 6h3v1h-3zM4 6h14v1h-14zM0 7h4v1h-4zM5 7h13v1h-13zM0 8h5v1h-5zM6 8h12v1h-12zM0 9h4v1h-4zM5 9h13v1h-13zM0 10h3v1h-3zM4 10h7v1h-7zM15 10h3v1h-3zM0 11h8v1h-8zM10 11h8v1h-8zM0 12h7v1h-7zM8 12h2v1h-2zM11 12h7v1h-7zM0 13h8v1h-8zM10 13h8v1h-8zM1 14h16v1h-16zM2 15h14v1h-14zM3 16h12v1h-12z"/><path class="a blink" d="M11 10h4v1h-4z"/></svg>`;
@@ -36,6 +57,13 @@ export const art = {
     [27, 4, 1, 1, 'b'], [27, 8, 1, 1, 'b'], [25, 6, 1, 1, 'b'], [29, 6, 1, 1, 'b'],
     [3, 11, 3, 1, 'b'], [13, 13, 2, 1, 'b'], [16, 13, 2, 1, 'b'],
   ]),
+  bike: draw(20, 24, [
+    [2, 0, 16, 24], [1, 1, 18, 22], [3, 3, 14, 15, 'b'],
+    // elevation profile on the screen
+    [3, 15, 14, 3], [5, 14, 11, 1], [6, 13, 3, 1], [11, 13, 5, 1], [12, 12, 4, 1], [13, 11, 2, 1], [13, 9, 2, 2, 'a', 'blink'],
+    [5, 5, 3, 1], [7, 6, 1, 4], [5, 7, 2, 1], [5, 9, 2, 1], [9, 5, 3, 1], [11, 6, 1, 1], [9, 7, 3, 1], [9, 8, 1, 1], [9, 9, 3, 1],
+    [4, 20, 3, 1, 'b'], [13, 20, 3, 1, 'b'],
+  ]),
   phone: draw(14, 26, [
     [1, 0, 12, 26], [0, 1, 14, 24],
     [5, 2, 4, 1, 'b'], [1, 4, 12, 17, 'b'], [6, 22, 2, 2, 'b'],
@@ -60,11 +88,20 @@ export const art = {
     [6, 9, 3, 1, 'b'], [6, 10, 1, 2, 'b'], [8, 11, 1, 1, 'b'], [10, 9, 2, 1, 'b'], [11, 10, 1, 2, 'b'],
     [3, 18, 8, 1, 'b'], [3, 20, 11, 1, 'b'],
   ]),
+  windows: draw(26, 21, [
+    [6, 0, 20, 15, 'm'], [0, 5, 21, 16], [1, 8, 19, 12, 'b'], [2, 6, 1, 1, 'a'], [4, 6, 1, 1, 'b'], [6, 6, 1, 1, 'b'],
+    [3, 10, 8, 2], [3, 13, 6, 1, 'm'], [3, 15, 6, 1, 'm'], [3, 17, 4, 1, 'm'], [13, 10, 5, 8, 'a'],
+  ]),
   photo: draw(26, 20, [
     [0, 0, 26, 20], [1, 1, 24, 18, 'b'],
     [4, 4, 4, 4, 'f'], [3, 15, 20, 2], [6, 13, 6, 2], [7, 12, 4, 1], [8, 11, 2, 1], [13, 12, 9, 3], [14, 10, 7, 2], [15, 9, 5, 1], [16, 8, 3, 1],
     // crossed out
     ...Array.from({ length: 20 }, (_, i) => [3 + i, i, 2, 1, 'a']),
+  ]),
+  // a certificate with its seal
+  paper: draw(20, 20, [
+    [1, 0, 14, 18], [2, 1, 12, 16, 'b'], [4, 4, 8, 1], [4, 7, 8, 1], [4, 10, 4, 1],
+    [11, 9, 6, 1, 'a'], [10, 10, 8, 5, 'a'], [11, 15, 6, 1, 'a'], [11, 16, 2, 4, 'a'], [15, 16, 2, 4, 'a'], [13, 11, 2, 3, 'b'],
   ]),
   // 20 padlocks, one per password in the study; the 3 that fell are open
   locks: `<svg class="px" viewBox="0 0 48 38" shape-rendering="crispEdges" aria-hidden="true">${Array.from({ length: 20 }, (_, i) => {

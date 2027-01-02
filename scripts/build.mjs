@@ -1,8 +1,9 @@
 // Builds dist/: copies public/ and writes the home and /research/ in both languages,
 // plus one noindex copy of the home per reference in alias-codes.json.
-// No framework and no dependencies: content in src/content.mjs, drawings in src/pixels.mjs.
+// No framework. three.js only draws the chip (src/chip.js). Content in src/content.mjs, drawings in src/pixels.mjs.
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { buildSync } from 'esbuild';
 import { copy, projects, studies } from '../src/content.mjs';
 import { art, cat, field } from '../src/pixels.mjs';
 
@@ -10,33 +11,37 @@ const SITE = 'https://hache-cervera.github.io';
 const hash = (f) => createHash('sha256').update(readFileSync(f)).digest('hex').slice(0, 8);
 const css = `/site.css?v=${hash('public/site.css')}`;
 const js = `/site.js?v=${hash('public/site.js')}`;
+
+rmSync('dist', { recursive: true, force: true });
+cpSync('public', 'dist', { recursive: true });
+buildSync({ entryPoints: ['src/chip.js'], outfile: 'dist/chip.js', bundle: true, minify: true, format: 'esm', target: 'es2020', legalComments: 'none' });
+const chip = `/chip.js?v=${hash('dist/chip.js')}`;
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 const studyArt = {
   quantum: `<img src="/research/img/qs-card.webp" alt="" width="580" height="810" />`,
   passwords: art.locks,
-  certificates: field(958, 421, 48),
+  certificates: art.paper,
   catalogues: art.photo,
-  councils: field(49, 42, 10),
-  ibex: field(35, 0, 35),
+  councils: field(49, 42, 7),
+  ibex: field(35, 0, 7),
 };
 
-const studyTile = (s, lang, h) => {
-  const d = s[lang], stat = s.stat[lang] ?? s.stat;
-  return `<a class="tile study ${s.tone} s-${s.id}" href="${d.href}">
-        <${h}>${esc(d.title)}</${h}>
+const studyRow = (s, lang, h) => {
+  const d = s[lang];
+  return `<li><a class="study s-${s.id}" href="${d.href}">
         <div class="art">${studyArt[s.id]}</div>
-        <p class="stat">${stat}</p>
-        <p class="note">${esc(d.note)}</p>
-      </a>`;
+        <div><${h}>${esc(d.title)}</${h}><p class="note">${esc(d.note)}</p></div>
+        <p class="stat">${s.stat[lang] ?? s.stat}</p>
+      </a></li>`;
 };
 
-const projectTile = (p, lang) => {
+const projectItem = (p, lang) => {
   const d = p[lang], tag = d.href ? 'a' : 'div';
-  return `<${tag} class="tile project ${p.tone}${p.wide ? ' wide' : ''} p-${p.id}"${d.href ? ` href="${d.href}"` : ''}>
+  return `<li><${tag} class="project p-${p.id}"${d.href ? ` href="${d.href}"` : ''}>
         <div class="art">${art[p.id]}</div>
-        <div class="words"><h3>${p.name}</h3><p class="note">${esc(d.note)}</p>${d.code ? `<code>${d.code}</code>` : ''}</div>
-      </${tag}>`;
+        <h3>${p.name[lang] ?? p.name}</h3><p class="note">${esc(d.note)}</p>
+      </${tag}></li>`;
 };
 
 function page({ lang, path, title, desc, main, jsonld, isHome, extraScript = '' }) {
@@ -72,10 +77,12 @@ function page({ lang, path, title, desc, main, jsonld, isHome, extraScript = '' 
   <link rel="stylesheet" href="${css}" />
   <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) {}</script>
   <script src="${js}" defer></script>
-  <script src="/stats.js" defer></script>${extraScript}
+  <script src="/stats.js" defer></script>
+  <script type="module" src="${chip}"></script>${extraScript}
   <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 </head>
 <body>
+  <canvas class="chip" aria-hidden="true"></canvas>
   <a class="skip" href="#main">${t.skip}</a>
   <header>
     <a class="logo" href="${t.home}">${cat()}<span>Hache Cervera</span></a>
@@ -92,7 +99,7 @@ function page({ lang, path, title, desc, main, jsonld, isHome, extraScript = '' 
   <main id="main" tabindex="-1">
 ${main}
   </main>
-  <footer class="black">
+  <footer data-chip="contact">
     <a class="mail" href="mailto:hi.hache.cervera@gmail.com">hi.hache.cervera<wbr />@gmail.com</a>
     <p>
       <a href="https://www.linkedin.com/in/hache-cervera">LinkedIn</a>
@@ -119,25 +126,24 @@ const home = (lang) => {
   const t = copy[lang];
   return page({
     lang, path: t.home, title: t.title, desc: t.desc, jsonld: person, isHome: true,
-    main: `    <section class="hero">
+    main: `    <section class="hero" data-chip="hero">
       <h1>${t.h1.map((l) => `<span>${l}</span>`).join(' ')}</h1>
       <p>${t.field}</p>
-      ${cat('big')}
     </section>
-    <section id="research">
+    <section id="research" class="beside" data-chip="research">
       <div class="head"><h2>${t.nav.research}</h2><a href="${t.research}">${t.all}</a></div>
-      <div class="mosaic studies">
-      ${studies.filter((s) => s.home).slice(0, 3).map((s) => studyTile(s, lang, 'h3')).join('\n      ')}
-      </div>
+      <ul>
+      ${studies.filter((s) => s.home).slice(0, 3).map((s) => studyRow(s, lang, 'h3')).join('\n      ')}
+      </ul>
     </section>
-    <section id="projects">
+    <section id="projects" data-chip="projects">
       <div class="head"><h2>${t.nav.projects}</h2></div>
-      <div class="mosaic projects">
-      ${projects.map((p) => projectTile(p, lang)).join('\n      ')}
-      <a class="tile client wide black" href="${t.work}"><h3>${t.client}</h3></a>
-      </div>
+      <ul class="grid" data-chip="away">
+      ${projects.map((p) => projectItem(p, lang)).join('\n      ')}
+      <li><a class="project client" href="${t.work}"><div class="art">${art.windows}</div><h3>${t.client}</h3><p class="note">${t.clientNote}</p></a></li>
+      </ul>
     </section>
-    <section id="about">
+    <section id="about" class="beside" data-chip="about">
       <div class="head"><h2>${t.nav.about}</h2></div>
       <dl>${t.facts.map(([k, v]) => `<div><dt>${k}</dt>${v.map((x) => `<dd>${x}</dd>`).join('')}</div>`).join('')}</dl>
     </section>`,
@@ -153,11 +159,11 @@ const research = (lang) => {
       '@context': 'https://schema.org', '@type': 'CollectionPage', name: t.nav.research, description: t.researchDesc, inLanguage: lang, url: SITE + t.research,
       hasPart: studies.map((s) => ({ '@type': 'Article', headline: s[lang].title, url: SITE + s[lang].href, datePublished: s.date })),
     },
-    main: `    <section class="index">
+    main: `    <section class="index beside" data-chip="research">
       <div class="head"><h1>${t.nav.research}</h1><p>${t.researchNote}</p></div>
-      <div class="mosaic studies">
-      ${studies.map((s) => studyTile(s, lang, 'h2')).join('\n      ')}
-      </div>
+      <ul>
+      ${studies.map((s) => studyRow(s, lang, 'h2')).join('\n      ')}
+      </ul>
     </section>`,
   });
 };
@@ -167,8 +173,6 @@ const write = (path, html) => {
   writeFileSync(`dist${path}index.html`, html);
 };
 
-rmSync('dist', { recursive: true, force: true });
-cpSync('public', 'dist', { recursive: true });
 const refs = JSON.parse(readFileSync('scripts/alias-codes.json', 'utf8'));
 for (const lang of ['en', 'es']) {
   const html = home(lang);

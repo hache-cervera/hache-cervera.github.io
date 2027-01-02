@@ -2,7 +2,7 @@
    same look as the home (site.css), flat and without decoration. */
 .glow, .deco, .grain { display: none !important; }
 body { font-weight: 450; }
-h1, .hero h1 { font-weight: 900 !important; letter-spacing: -0.045em !important; line-height: 0.98 !important; }
-h2 { font-weight: 850 !important; letter-spacing: -0.035em !important; }
+h1, .hero h1 { font-weight: 750 !important; letter-spacing: -0.035em !important; line-height: 1.04 !important; }
+h2 { font-weight: 725 !important; letter-spacing: -0.03em !important; }
 h1 em { font-style: normal !important; background: none !important; color: var(--accent) !important; animation: none !important; }
 .kicker, .section-label { text-transform: none !important; letter-spacing: 0 !important; font-weight: 700 !important; font-size: 1rem !important; }

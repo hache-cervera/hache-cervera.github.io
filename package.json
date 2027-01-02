@@ -10,6 +10,10 @@
     "check:stats": "node scripts/check-stats.mjs"
   },
   "devDependencies": {
+    "esbuild": "^0.28.2",
     "playwright-core": "^1.48.2"
+  },
+  "dependencies": {
+    "three": "0.128.0"
   }
 }
